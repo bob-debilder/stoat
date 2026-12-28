@@ -4,7 +4,15 @@ subtitle: "Forty-six years of scientific computing"
 author: "Robbert de Bilder"
 date: 2026-12-28
 toc: true
+format-links:
+  - text: PDF
+    href: ../downloads/from-textform-to-quarto.pdf
+    icon: file-pdf
 ---
+
+**Online edition:** <https://stoat.ca/computing-history/from-textform-to-quarto.html>
+
+[All STOAT essays](https://stoat.ca/essays.html)
 
 ## The mainframe years
 
@@ -169,3 +177,17 @@ After forty-six years, computing continues to provide me with a particularly enj
 The machinery has changed enormously.
 
 The curiosity has not.
+
+## Bibliography and online resources
+
+Apple. (2002, January 7). *Apple Unveils the New iMac*. <https://www.apple.com/newsroom/2002/01/07Apple-Unveils-the-New-iMac/>
+
+*Richard E. Bellman*. Wikipedia. <https://en.wikipedia.org/wiki/Richard_E._Bellman>
+
+*George Dantzig*. Wikipedia. <https://en.wikipedia.org/wiki/George_Dantzig>
+
+*Donald Knuth*. Wikipedia. <https://en.wikipedia.org/wiki/Donald_Knuth>
+
+*John Tukey*. Wikipedia. <https://en.wikipedia.org/wiki/John_Tukey>
+
+*Edward Tufte*. Wikipedia. <https://en.wikipedia.org/wiki/Edward_Tufte>

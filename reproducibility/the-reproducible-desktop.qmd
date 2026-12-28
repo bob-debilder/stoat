@@ -7,20 +7,21 @@ engine: markdown
 format:
   html:
     toc: true
-format-links:
+other-links:
   - text: PDF
     href: ../downloads/the-reproducible-desktop.pdf
     icon: file-pdf
-
-other-links:
   - text: Reproducible example project
     href: ../downloads/stoat-reproducible-desktop.zip
     icon: file-zip
 ---
 
+**Online edition:** <https://stoat.ca/reproducibility/the-reproducible-desktop.html>
+
+[All STOAT essays](https://stoat.ca/essays.html)
+
 *STOAT: Statistical Tools, Optimization and Theory*
 
-[PDF edition](../downloads/the-reproducible-desktop.pdf) · [Quarto source and reproducible example project](../downloads/stoat-reproducible-desktop.zip)
 
 ## Introduction
 
@@ -391,7 +392,9 @@ forest-volume/
     README.md
     data/
     R/
+        ensure-packages.R
         generate-data.R
+    render.sh
     analysis.qmd
     renv.lock
     .gitignore
@@ -402,6 +405,42 @@ The project directory contains everything necessary to identify the investigatio
 I would also initialize a Git repository at this stage, rather than waiting until the investigation was complete.
 
 There is considerable advantage in recording the evolution of an investigation, including the approaches that prove unsuccessful.
+
+### Checking package dependencies
+
+I prefer that an R program should not assume that the packages it requires have already been installed. Each project should declare its dependencies and check them before attempting to run its analysis.
+
+For the forest-volume example, we can place the following in `R/ensure-packages.R`:
+
+```r
+required <- c("ggplot2", "knitr", "rmarkdown")
+
+available <- vapply(required, requireNamespace,
+                    logical(1), quietly = TRUE)
+missing <- required[!available]
+
+if (length(missing)) {
+  install.packages(missing,
+    repos = "https://cloud.r-project.org")
+}
+
+available <- vapply(required, requireNamespace,
+                    logical(1), quietly = TRUE)
+if (any(!available)) {
+  stop("Required packages unavailable: ",
+       paste(required[!available], collapse = ", "))
+}
+```
+
+The complete project includes a reusable version of this check. The data-generation script uses only base R and requires no additional packages.
+
+If a project already has an `renv.lock`, I would restore the recorded environment before proceeding rather than replace its package versions with whatever happens to be current at CRAN.
+
+This distinction is important. Ensuring that dependencies are available is not the same thing as upgrading them.
+
+For an executable Quarto analysis, I run the dependency check before asking Quarto to render the document. The execution engine may need `knitr` and `rmarkdown` before the first R code block can run. The companion project's wrapper, `render.sh`, performs these checks and renders the requested output format.
+
+A package installation may require a network connection, access to a writable R library, or external system dependencies. If installation fails, the analysis should stop rather than proceed with an incomplete computational environment.
 
 ### Obtaining the observations
 
@@ -444,9 +483,10 @@ The coefficient of 0.45 is an assumed simulation parameter, not an empirical est
 
 The random-number seed has been selected for reasons that readers familiar with Douglas Adams will appreciate.
 
-From the project directory, the synthetic dataset can be generated with:
+From the project directory, the dependency check and synthetic dataset generation can be performed with:
 
 ```bash
+Rscript R/ensure-packages.R
 Rscript R/generate-data.R
 ```
 
@@ -619,9 +659,13 @@ It eliminates a substantial class of transcription errors.
 
 From RStudio, I can render the document using the Render button.
 
-Alternatively, I can perform the same operation from the command line:
+Alternatively, I can perform the same operation from the command line, using the supplied wrapper or, after checking dependencies, Quarto directly:
 
 ```bash
+bash render.sh html
+bash render.sh pdf
+
+# Or, after preparing the R environment:
 quarto render analysis.qmd --to html
 quarto render analysis.qmd --to pdf
 ```
