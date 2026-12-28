@@ -1,0 +1,920 @@
+---
+title: "The Reproducible Desktop"
+subtitle: "Why R, Quarto, Pandoc, RStudio, Git, and GitHub constitute my preferred computing environment"
+author: "Robbert de Bilder"
+date: 2026-12-28
+engine: markdown
+format:
+  html:
+    toc: true
+format-links:
+  - text: PDF
+    href: ../downloads/the-reproducible-desktop.pdf
+    icon: file-pdf
+
+other-links:
+  - text: Reproducible example project
+    href: ../downloads/stoat-reproducible-desktop.zip
+    icon: file-zip
+---
+
+*STOAT: Statistical Tools, Optimization and Theory*
+
+[PDF edition](../downloads/the-reproducible-desktop.pdf) · [Quarto source and reproducible example project](../downloads/stoat-reproducible-desktop.zip)
+
+## Introduction
+
+Over the years, I have worked with a considerable variety of programming languages, operating systems, statistical packages, text processors, and mathematical software. My current preferred computing environment consists principally of six complementary tools:
+
+- R
+- Quarto
+- Pandoc
+- RStudio
+- Git
+- GitHub
+
+An important characteristic of this collection is that it is not a single application attempting to satisfy all my requirements. It is an ecosystem of largely independent tools, each performing a particular function rather well.
+
+Together, they provide an environment in which I can investigate a mathematical problem, analyse data, conduct simulations, develop algorithms, prepare scientific graphics, write a manuscript, maintain its revision history, and publish the results.
+
+With a modest amount of additional configuration, I can do much of this without ever leaving the project directory.
+
+For someone interested in both scientific computing and writing, this is an extraordinarily attractive proposition.
+
+## 1. R: The computational laboratory
+
+[R](https://www.r-project.org/) is the foundation of my environment for statistical computing.
+
+Although R is frequently described as a statistical programming language, I find that description somewhat restrictive. R is a general-purpose programming environment particularly well suited to the manipulation, analysis, and visualization of data.
+
+My interests include mathematical optimization, probability, simulation, forestry, economics, and statistics. The boundaries between these disciplines are frequently indistinct. A forest-management problem may involve a mathematical optimization model, a stochastic simulation, a geographical database, and an economic analysis, all within the same investigation.
+
+R accommodates this diversity remarkably well.
+
+Its capabilities include:
+
+- Statistical estimation and inference.
+- Probability distributions and random-number generation.
+- Monte Carlo simulation.
+- Matrix computations and numerical analysis.
+- Mathematical optimization.
+- Spatial analysis.
+- Data manipulation and visualization.
+- The development of reusable functions and packages.
+
+Some of these capabilities are provided by base R; others are available through its extensive package ecosystem.
+
+I particularly appreciate the ease with which an idea can be translated into a computational experiment.
+
+Suppose I am interested in the sampling distribution of a statistic under conditions for which the analytical solution is awkward. In R, I can generate the observations, calculate the statistic repeatedly, examine its empirical distribution, and compare it with a theoretical approximation.
+
+If the approximation proves inadequate, I can modify the experiment and investigate why.
+
+This is computational exploration in much the same spirit as John Tukey's exploratory data analysis.
+
+### Base R and the tidyverse
+
+There is occasionally a tendency to present base R and the [tidyverse](https://www.tidyverse.org/) as competing philosophies.
+
+I see little reason to regard them as mutually exclusive.
+
+Base R provides a remarkably rich set of mathematical and statistical functions. The tidyverse provides a coherent collection of tools for organizing, transforming, and visualizing data.
+
+Among the packages that I consider particularly useful are:
+
+| Package | Purpose |
+|---|---|
+| `dplyr` | Transforming and summarizing data |
+| `tidyr` | Organizing data into useful structures |
+| `ggplot2` | Statistical graphics |
+| `readr` | Reading delimited data files |
+| `purrr` | Applying functions and functional programming |
+| `sf` | Vector spatial data, geometries, and geographical analysis |
+| `terra` | Raster and vector spatial data, spatial modelling, and geographical analysis |
+| `gt` | Preparing publication-quality tables |
+
+For geographical analysis, I particularly appreciate the [`sf`](https://r-spatial.github.io/sf/) and [`terra`](https://rspatial.github.io/terra/) packages. The former provides an elegant environment for working with geographical features, while the latter is especially useful for raster-based analysis involving elevation models, satellite imagery, forest inventories, and spatially explicit mathematical models. Together, they make R a remarkably capable environment for geographical information science, without requiring me to transfer every spatial analysis to a separate GIS application.
+
+The sensible programmer selects the appropriate tool for the problem rather than selecting a problem appropriate to his favourite tool.
+
+That being said, I do rather like R.
+
+## 2. Statistical graphics: Where R meets Tufte
+
+One of the more attractive characteristics of R is the ease with which statistical analysis and graphical exploration can be integrated.
+
+My admiration for Edward Tufte's work has made me particularly sensitive to the extent to which poor graphical presentation can obscure useful information.
+
+I want a statistical graph to help me understand data, not merely accompany a paragraph describing them.
+
+The [ggplot2](https://ggplot2.tidyverse.org/) package, developed around the concept of a grammar of graphics, permits the construction of graphs by specifying relationships between data and visual properties rather than by prescribing every graphical operation individually.
+
+The distinction is important.
+
+I can describe which variable belongs on each axis, which variable determines colour, which observations should be grouped, and which geometrical elements should represent the data.
+
+The resulting graph is a computational object whose construction can be recorded, examined, and revised.
+
+If the data change, the graph can change with them.
+
+If the graph needs to be reproduced for another analysis, the code that generated it is already available.
+
+I am considerably more interested in graphs that reveal patterns, departures from assumptions, and uncertainty than in graphs that merely look impressive.
+
+The best scientific graphics often appear deceptively simple.
+
+## 3. Quarto: The convergence of computation and writing
+
+[Quarto](https://quarto.org/) is perhaps the most important component of my present writing environment.
+
+In an earlier essay, I described my journey from TEXTFORM under the Michigan Terminal System, through ChiWriter, LaTeX, Emacs, and various conventional word processors.
+
+Quarto represents both a continuation of this history and a significant departure from it.
+
+It retains the principle that a document should have a structured source, while permitting the computations underlying its contents to be incorporated directly into that source.
+
+A Quarto document is ordinarily stored as a plain-text file with the extension `.qmd`. It can contain prose, mathematical equations, executable code, tables, figures, citations, and cross-references.
+
+When the document is rendered, Quarto can execute the code and incorporate its results into the finished publication.
+
+Consider a simple scientific report containing an estimate of a population mean, its standard error, a confidence interval, and a graph of the observations.
+
+In a conventional workflow, these results might be calculated in a statistical package and subsequently copied into a word processor.
+
+There are obvious opportunities for error.
+
+One might copy the wrong number, inadvertently use a result from an earlier analysis, or revise the data without updating the graph.
+
+In a properly constructed Quarto document, these results can be generated from the analysis itself.
+
+The distinction is between writing a report *about* an analysis and writing a report that incorporates the analysis.
+
+I much prefer the latter.
+
+### One source, several publications
+
+Quarto is not limited to producing scientific papers.
+
+Depending on the output requirements and document configuration, the same underlying source can be rendered into:
+
+- An HTML document.
+- A typeset PDF.
+- A Microsoft Word document.
+- A presentation.
+- An electronic book.
+- A website.
+
+This is particularly useful for my various publishing projects.
+
+For a scientific investigation, I might wish to produce a PDF suitable for printing, an HTML version accessible through a website, and a source document containing the complete computational methodology.
+
+I see little merit in maintaining three independently edited versions of substantially the same document.
+
+Quarto allows me to maintain a principal source and generate the appropriate publications from it.
+
+This does not mean that every document will look equally good in every output format without adjustment. A table suitable for a wide webpage may require redesign for an A4 sheet of paper. Nevertheless, the underlying principle of maintaining a common source is extremely valuable.
+
+## 4. Pandoc: The remarkably useful intermediary
+
+I have a particular admiration for [Pandoc](https://pandoc.org/), created by John MacFarlane.
+
+Pandoc is a document converter, although that description does not entirely convey the significance of what it does.
+
+It reads documents written in various markup and document formats, represents their structure internally, and writes them in another format.
+
+One might, for example, convert a Markdown document into HTML or a Microsoft Word document with:
+
+```bash
+pandoc manuscript.md -o manuscript.html
+pandoc manuscript.md -o manuscript.docx
+```
+
+Pandoc can also participate in producing PDF documents, provided an appropriate PDF-generation engine and its dependencies are available.
+
+For someone who has spent decades encountering incompatible document formats, the ability to perform such conversions from the command line is liberating.
+
+Pandoc is also a fundamental component of Quarto's publishing machinery.
+
+The distinction between the two is worth understanding.
+
+Quarto coordinates the computational and publishing workflow. Pandoc provides much of the machinery for translating the resulting structured content into the desired publication format. For R documents, an execution engine such as `knitr` normally performs the computations.
+
+Pandoc itself is not a statistical computing environment, nor does it ordinarily execute an R analysis embedded in a document.
+
+The three components have different responsibilities, and the strength of the system is that they complement one another.
+
+### Plain text as an archival format
+
+An additional advantage of Markdown-based writing is that the principal document is human-readable without requiring the original application.
+
+A plain-text manuscript can be inspected with a text editor, searched from the command line, compared with an earlier version, or processed by a program.
+
+In principle, I should still be able to understand its contents even if the application that originally produced the finished document no longer exists.
+
+As someone who has used several document preparation systems that have largely disappeared, I find this aspect of plain text particularly appealing.
+
+## 5. RStudio: A congenial working environment
+
+[RStudio](https://posit.co/download/rstudio-desktop/) is my preferred integrated development environment for much of this work.
+
+It is worth emphasizing that R and RStudio are distinct entities.
+
+R is the programming language and computational environment. RStudio is an application that provides tools for working with R and other aspects of scientific computing.
+
+Within RStudio, I can edit an R program, execute selected instructions, inspect objects, examine graphical output, consult documentation, manage files, work with Git, and render Quarto documents.
+
+This encourages a particularly convenient style of working in which exploratory computation and formal programming complement one another.
+
+I can investigate an idea interactively in the console, develop it into a function in a source file, test its behaviour, and subsequently incorporate it into a more substantial analysis.
+
+### The value of projects
+
+One of the most useful features of RStudio is its support for projects.
+
+I prefer to think of a scientific investigation as a project rather than as a miscellaneous assortment of scripts and documents distributed across my computer.
+
+A project might contain:
+
+```text
+project/
+    README.md
+    project.Rproj
+    data/
+        observations.csv
+    R/
+        functions.R
+    analysis/
+        analysis.qmd
+    references.bib
+    renv.lock
+```
+
+The organization can vary according to the investigation. The principle is that the files have identifiable roles and form a coherent whole.
+
+Where possible, paths within the project should be relative rather than dependent upon the precise location of the project on my own computer.
+
+This facilitates collaboration and makes it considerably easier to transfer the investigation from one computer to another.
+
+I also retain my fondness for the terminal. RStudio provides convenience, but I appreciate that I can perform many of the same operations independently from the command line.
+
+An integrated development environment should facilitate one's work without making itself indispensable to the underlying files.
+
+## 6. Git: Version control for the absent-minded investigator
+
+[Git](https://git-scm.com/) is a distributed version control system.
+
+Its relevance to scientific analysis and writing is perhaps less immediately apparent than that of R or Quarto, but I now regard it as essential.
+
+Scientific investigations and manuscripts evolve.
+
+Equations are revised, assumptions are modified, algorithms are improved, errors are corrected, and entire sections are sometimes abandoned.
+
+Without version control, one can easily accumulate files with names such as:
+
+```text
+manuscript-final.qmd
+manuscript-final-revised.qmd
+manuscript-really-final.qmd
+manuscript-this-time-final.qmd
+```
+
+The difficulty, of course, is that the designation *final* is frequently more an expression of optimism than a description of the state of the manuscript.
+
+Git provides a more systematic approach.
+
+A commit records a version of the tracked project files, together with information about the author, the time, and a description of the changes.
+
+A sequence of commits provides a history of the development of an investigation.
+
+I can compare versions of an analysis, determine when an assumption was changed, recover an earlier formulation, or establish a branch in which to investigate an alternative approach.
+
+A particularly useful feature of Git is its ability to compare plain-text files. A change in an R program, an equation, or a paragraph of a manuscript can be identified directly.
+
+For example, a modest working cycle might consist of:
+
+```bash
+git status
+git diff
+git add analysis.qmd
+git commit -m "Compare alternative model formulations"
+```
+
+The commit message should describe a meaningful change. Months later, my future self may be grateful that I wrote something more informative than "fixed stuff."
+
+Git is valuable even when there is only one investigator.
+
+I frequently disagree with earlier versions of myself, and Git permits me to establish precisely what those earlier versions believed.
+
+## 7. GitHub: Collaboration and publication
+
+[GitHub](https://github.com/) provides hosted Git repositories and facilities for sharing and collaborating on projects.
+
+Git and GitHub should not be confused.
+
+Git is the version control system. GitHub is a service with which Git repositories can be synchronized and through which additional collaboration and publishing facilities are provided.
+
+A Git repository does not require GitHub in order to exist.
+
+Nevertheless, GitHub is particularly convenient for my purposes.
+
+A repository can contain the source of a scientific paper, its computational methodology, documentation, and data that are suitable for distribution.
+
+Readers can inspect the source, report issues, propose improvements, or investigate alternative formulations of the problem.
+
+GitHub also provides facilities for automating repetitive tasks through GitHub Actions.
+
+An automated workflow can, for example, render a Quarto website when a change is made to its source files.
+
+Alternatively, as I often do with my publishing projects, I can render and publish the site from my own computer using Quarto's command-line tools and GitHub Pages.
+
+STOAT itself is an example of the environment discussed in this essay.
+
+The text of this article is maintained as structured source, its revisions can be tracked with Git, its project can be synchronized with GitHub, and its published appearance is generated by Quarto.
+
+There is something rather agreeable about an essay on reproducible publishing being produced using the methods it advocates.
+
+## 8. Reproducibility requires more than software
+
+It would be misleading to suggest that using these tools automatically makes an investigation reproducible.
+
+Reproducibility is a property of the investigation and its documentation, not merely of the software used to undertake it.
+
+A Quarto document can contain a poorly documented analysis just as easily as a conventional word processor can contain a poorly written report.
+
+A Git repository can faithfully preserve an erroneous algorithm.
+
+Git is quite impartial in this respect.
+
+For a reasonably reproducible investigation, I consider the following practices important:
+
+1. Preserve the original data and document their provenance.
+2. Record the procedures used to transform those data.
+3. Make the analytical code available wherever possible.
+4. Generate tables and figures directly from the analysis.
+5. Document assumptions, constraints, and analytical decisions.
+6. Record relevant software and package versions.
+7. Use controlled random-number generation when conducting simulations.
+8. Test whether the complete analysis can be rerun in a fresh computing session.
+9. Maintain an identifiable revision history.
+
+Not all research data can be distributed publicly. Confidential information, access credentials, and other sensitive material should not be placed in public repositories. Where data cannot be shared, the reasons and any conditions of authorized access should be documented.
+
+### Managing package versions
+
+The R package [renv](https://pkgs.rstudio.com/renv/) deserves particular mention.
+
+R packages evolve, and a program that executes successfully today may encounter difficulties after changes to one or more packages.
+
+With `renv`, a project can maintain its own package environment and record package versions in a lockfile.
+
+Other investigators can use that lockfile to attempt to recreate the environment in which the analysis was originally performed.
+
+This does not necessarily reproduce every system dependency, the operating system, or the version of R itself. Those considerations may require additional documentation.
+
+Nevertheless, it is an important step toward ensuring that someone examining an investigation several years later has a reasonable prospect of reproducing it.
+
+## 9. A concrete example: From forest measurements to publication
+
+Consider a modest forest inventory investigation.
+
+Suppose that measurements of basal area, mean stand height, and merchantable timber volume are available for a collection of sample plots. We wish to investigate the extent to which stand volume can be predicted from basal area and height.
+
+The statistical problem is deliberately simple. The purpose of the example is to illustrate the complete computational workflow, from the initial question to a reproducible publication.
+
+### Establishing the project
+
+I would begin by creating an RStudio project with the following structure:
+
+```text
+forest-volume/
+    forest-volume.Rproj
+    README.md
+    data/
+    R/
+        generate-data.R
+    analysis.qmd
+    renv.lock
+    .gitignore
+```
+
+The project directory contains everything necessary to identify the investigation and, with the appropriate software installed, reproduce its computations. The lockfile is created after initializing and recording the R project environment.
+
+I would also initialize a Git repository at this stage, rather than waiting until the investigation was complete.
+
+There is considerable advantage in recording the evolution of an investigation, including the approaches that prove unsuccessful.
+
+### Obtaining the observations
+
+For this demonstration, we shall generate synthetic forest inventory observations rather than use data from an actual forest.
+
+The following R program creates observations for 60 hypothetical sample plots. Stand volume is simulated as a function of basal area, stand height, and a random disturbance.
+
+The program is stored in `R/generate-data.R`.
+
+```r
+set.seed(42)
+
+n <- 60
+
+basal_area <- runif(n, 10, 45)
+height <- runif(n, 12, 28)
+
+volume <- 0.45 * basal_area * height +
+  rnorm(n, mean = 0, sd = 20)
+
+observations <- data.frame(
+  plot = seq_len(n),
+  basal_area = basal_area,
+  height = height,
+  volume = volume
+)
+
+dir.create("data", showWarnings = FALSE)
+
+write.csv(
+  observations,
+  "data/observations.csv",
+  row.names = FALSE
+)
+```
+
+Basal area is expressed in square metres per hectare, height in metres, and volume in cubic metres per hectare.
+
+The coefficient of 0.45 is an assumed simulation parameter, not an empirical estimate or a recommended forestry coefficient.
+
+The random-number seed has been selected for reasons that readers familiar with Douglas Adams will appreciate.
+
+From the project directory, the synthetic dataset can be generated with:
+
+```bash
+Rscript R/generate-data.R
+```
+
+We now have a dataset and a complete record of how it was generated.
+
+For an actual investigation, the original data would instead be preserved, together with documentation describing their source, collection procedures, and units of measurement.
+
+### Exploratory data analysis
+
+Following the philosophy of Tukey, I would resist the temptation to proceed immediately to statistical modelling.
+
+I would first examine the observations.
+
+In R:
+
+```r
+library(ggplot2)
+
+d <- read.csv("data/observations.csv")
+
+d$bh <- d$basal_area * d$height
+
+summary(d)
+```
+
+A preliminary graph might be constructed as follows:
+
+```r
+ggplot(d, aes(x = bh, y = volume)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    x = "Basal area × mean height",
+    y = "Volume (m³/ha)"
+  ) +
+  theme_classic()
+```
+
+The graph shows the synthetic relationship between stand volume and the product of basal area and mean height.
+
+The choice of a simple graphical theme is deliberate. There is little reason to divert attention from the observations themselves.
+
+At this stage, I would look for unusual observations, nonlinearity, changing variability, and other features that might suggest problems with a proposed statistical model.
+
+### Alternative model formulations
+
+Suppose we consider three candidate regression models.
+
+The first uses basal area alone. The second includes basal area and height as separate explanatory variables. The third uses their product.
+
+In R, these models can be expressed quite compactly:
+
+```r
+m1 <- lm(volume ~ basal_area, data = d)
+
+m2 <- lm(
+  volume ~ basal_area + height,
+  data = d
+)
+
+m3 <- lm(volume ~ bh, data = d)
+```
+
+A preliminary comparison might use the Akaike information criterion:
+
+```r
+AIC(m1, m2, m3)
+```
+
+I would also examine the residuals, the estimated coefficients, and the scientific plausibility of the alternative formulations.
+
+For example:
+
+```r
+summary(m3)
+
+par(mfrow = c(2, 2))
+plot(m3)
+par(mfrow = c(1, 1))
+```
+
+Because the observations in this example were simulated using a relationship involving the product of basal area and height, it would not be surprising if the third model performed reasonably well.
+
+Indeed, simulation is particularly useful for investigating whether our analytical methods can recover relationships whose underlying structure is already known.
+
+In an actual scientific investigation, I would be considerably less confident that I knew the true relationship. Predictive performance should also be examined using independent observations or an appropriate validation procedure that accounts for the sampling design.
+
+### Making a prediction
+
+Suppose we are interested in a stand with a basal area of 30 square metres per hectare and a mean height of 22 metres.
+
+Using the third model:
+
+```r
+new_stand <- data.frame(bh = 30 * 22)
+
+predict(
+  m3,
+  newdata = new_stand,
+  interval = "prediction"
+)
+```
+
+This produces a predicted volume and a prediction interval.
+
+The numerical results are computed directly from the observations rather than manually entered into a separate report.
+
+### Writing the investigation in Quarto
+
+We can now incorporate the analysis into a Quarto document named `analysis.qmd`.
+
+The document begins with a metadata section:
+
+```yaml
+---
+title: "Predicting Forest Stand Volume"
+subtitle: "An illustrative statistical investigation"
+author: "Robbert de Bilder"
+format:
+  html:
+    toc: true
+  pdf:
+    toc: true
+    papersize: a4
+execute:
+  echo: true
+---
+```
+
+The body of the document contains the explanation of the problem, the R code, the mathematical models, the graphs, and the interpretation of the results.
+
+For example, the model might be expressed mathematically as:
+
+$$
+V_i = \beta_0 + \beta_1 B_i H_i + \varepsilon_i
+$$
+
+where $V_i$ is stand volume, $B_i$ is basal area, and $H_i$ is mean stand height for observation $i$.
+
+The corresponding R code can be placed in an executable code block:
+
+````markdown
+```{r}
+#| label: fit-volume-model
+
+m3 <- lm(volume ~ bh, data = d)
+summary(m3)
+```
+````
+
+The document can even contain numerical results embedded directly within its prose using inline R expressions.
+
+For example, the source might contain the following sentence:
+
+```markdown
+The analysis uses `r nrow(d)` simulated observations.
+```
+
+When rendered, this becomes:
+
+> The analysis uses 60 simulated observations.
+
+If we subsequently increase the number of simulated observations to 100, the text changes automatically upon rendering.
+
+This seemingly modest capability is extremely valuable in a scientific manuscript containing numerous numerical results.
+
+It eliminates a substantial class of transcription errors.
+
+### Producing the finished documents
+
+From RStudio, I can render the document using the Render button.
+
+Alternatively, I can perform the same operation from the command line:
+
+```bash
+quarto render analysis.qmd --to html
+quarto render analysis.qmd --to pdf
+```
+
+The PDF output requires a suitable PDF-generation environment, such as a LaTeX installation.
+
+Quarto coordinates the execution of the R code and the generation of the report. Pandoc participates in converting the resulting structured document into the requested output formats.
+
+We have consequently specified how to produce two publications from one principal source.
+
+Should the data, analysis, or prose change, both publications can be regenerated.
+
+### Recording the computing environment
+
+Having established the analysis, I would use `renv` to record the R package dependencies.
+
+In a new project, after installing `renv` if necessary:
+
+```r
+renv::init()
+renv::snapshot()
+```
+
+The resulting lockfile records the package versions used by the project.
+
+On another computer, the packages can ordinarily be restored using:
+
+```r
+renv::restore()
+```
+
+The required version of R and any external software dependencies should also be documented.
+
+### Preserving the intellectual history
+
+As the investigation develops, I would record meaningful changes using Git.
+
+The commit history might eventually contain entries such as:
+
+```text
+Establish forest volume investigation
+Generate synthetic inventory observations
+Add exploratory statistical graphics
+Compare three regression formulations
+Examine residuals and model assumptions
+Add prediction intervals
+Prepare manuscript for publication
+```
+
+Each entry represents a stage in the development of the investigation.
+
+If I subsequently discover that a model formulation was inappropriate, I need not attempt to reconstruct the history of the investigation from memory.
+
+The development is recorded.
+
+I would then synchronize the repository with GitHub, preserving the source documents, the synthetic dataset, and the instructions necessary to reproduce the analysis.
+
+### Publication
+
+The final step is to publish the investigation.
+
+A Quarto website configured for GitHub Pages can be published using:
+
+```bash
+quarto publish gh-pages
+```
+
+A reader can then access the HTML report through an ordinary web browser. The PDF and computational source files can also be made available for download.
+
+The reader need not accept the numerical results merely on the authority of the author.
+
+The analysis can be examined, reproduced, criticized, and extended.
+
+### What have we accomplished?
+
+A relatively modest statistical investigation has illustrated the complementary roles of all six components of the ecosystem.
+
+| Component | Role in the investigation |
+|---|---|
+| R | Generates data, fits models, and computes predictions |
+| RStudio | Provides the interactive working environment |
+| Quarto | Integrates computation with mathematical and scientific writing |
+| Pandoc | Helps produce the finished publication formats |
+| Git | Records the development of the investigation |
+| GitHub | Hosts the project and supports its distribution |
+
+The entire investigation, from its initial formulation to its published results, can be maintained within a coherent project.
+
+Should I wish to investigate a different distribution of stand heights, an alternative model of volume, a larger sample size, or a different measurement-error structure, I can modify the relevant source files and regenerate the results.
+
+The manuscript becomes not merely a description of a completed investigation but a computational instrument through which further investigations can be undertaken.
+
+That, to me, is one of the most compelling reasons for adopting this approach.
+
+The companion forest-volume project contains the complete R script and executable Quarto source. The synthetic observations and analytical results are generated when the project is run.
+
+## 10. Where to learn
+
+One of the most attractive characteristics of this computing ecosystem is the wealth of excellent, freely accessible educational material.
+
+It is quite possible to acquire considerable competence without purchasing a single textbook, although I remain fond of physical books.
+
+### R for Data Science
+
+My first recommendation is [*R for Data Science*, second edition](https://r4ds.hadley.nz/), by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+
+The book is freely available online and provides an excellent introduction to modern data analysis using R.
+
+It deals not merely with programming syntax but with the process of working with data: importing them, organizing them, transforming them, visualizing them, and communicating results.
+
+It is also a useful reference for experienced R programmers who wish to become more familiar with contemporary approaches to data analysis.
+
+I would recommend it quite readily to anyone beginning an investigation of the R ecosystem.
+
+### Mine Çetinkaya-Rundel
+
+Mine Çetinkaya-Rundel deserves special mention for the quality and generosity of her educational contributions.
+
+Her materials integrate statistical thinking, computational methods, data analysis, reproducibility, and communication in a way that makes considerable pedagogical sense.
+
+Several particularly useful resources are:
+
+- [Data Science in a Box](https://datasciencebox.org/) - an openly available introductory data science curriculum with lectures, exercises, laboratories, and other teaching material.
+- [Introduction to Data Science at Duke University](https://www.introds.org/) - a collection of supplementary instructional videos and slides.
+- [Teaching (with) Quarto](https://mine-cetinkaya-rundel.github.io/teach-with-quarto/) - presentations and examples concerned with using Quarto in education.
+- [Hello, Quarto!](https://www.youtube.com/watch?v=YVa5cdkypbw) - her keynote presentation at the 2022 Bioconductor conference, available on YouTube.
+- [Hello, Quarto - R-Ladies Bergen and Cologne](https://www.youtube.com/watch?v=l3wKGqm2uYs) - another introductory presentation with practical demonstrations.
+- [Her personal website](https://mine-cr.com/) - an excellent starting point for discovering further teaching materials, presentations, and projects.
+
+For anyone curious about how these tools can be integrated into a coherent learning environment, her work is particularly rewarding.
+
+### Further resources for R
+
+- [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html) - the official introduction to the language, its data structures, and statistical capabilities.
+- [Posit Cheatsheets](https://rstudio.github.io/cheatsheets/) - concise reference sheets covering many frequently used R packages, Quarto, RStudio, and reproducible environments.
+- [RStudio User Guide](https://docs.posit.co/ide/user/) - documentation for the development environment itself.
+
+### Quarto and Pandoc
+
+The [Quarto documentation](https://quarto.org/docs/guide/) is an excellent reference and contains examples of most of the things I regularly wish to accomplish.
+
+For someone beginning with RStudio, the [Hello, Quarto tutorial](https://quarto.org/docs/get-started/hello/rstudio.html) provides a practical introduction to creating and rendering a computational document.
+
+The [Pandoc website](https://pandoc.org/) and its [User's Guide](https://pandoc.org/MANUAL.html) are valuable resources for understanding document conversion, Markdown extensions, citations, templates, and command-line options.
+
+For those interested in establishing their own scientific or literary websites, Quarto's [guide to publishing with GitHub Pages](https://quarto.org/docs/publishing/github-pages.html) is particularly relevant.
+
+### Git and GitHub
+
+My preferred recommendation for an R user wishing to learn version control is [*Happy Git and GitHub for the useR*](https://happygitwithr.com/), by Jenny Bryan and collaborators.
+
+It approaches Git from the perspective of someone conducting data analysis rather than assuming that everyone using version control is developing a substantial software application.
+
+For a more comprehensive understanding of Git, I recommend [*Pro Git*, second edition](https://git-scm.com/book/en/v2), by Scott Chacon and Ben Straub. The complete book is freely available online.
+
+[GitHub Skills](https://skills.github.com/) provides interactive exercises for learning the collaboration and automation features of GitHub.
+
+These resources complement one another nicely.
+
+## 11. A suggested route through the ecosystem
+
+I would not advise a newcomer to attempt to master all six tools simultaneously.
+
+A more congenial approach would be to begin with a modest data analysis problem and gradually introduce additional tools as they become useful.
+
+1. Install R and RStudio and begin exploring a small dataset.
+2. Work through appropriate chapters of *R for Data Science*.
+3. Create a simple Quarto document describing the analysis.
+4. Include executable code, a table, and a statistical graphic.
+5. Render the document as HTML.
+6. Explore alternative publication formats.
+7. Place the project under Git version control.
+8. Synchronize the repository with GitHub.
+9. Publish the analysis as a small website.
+10. Investigate the additional tools required to make the entire process reproducible on another computer.
+
+It is surprisingly satisfying to undertake a small investigation and discover that the complete journey from initial question to published analysis can be managed within a single project.
+
+More importantly, the knowledge acquired in undertaking a modest project transfers readily to more ambitious investigations.
+
+## 12. An ecosystem rather than an application
+
+My preference for this environment is ultimately philosophical as well as technical.
+
+Each component has a distinct responsibility.
+
+| Component | Principal responsibility |
+|---|---|
+| R | Computation and analysis |
+| RStudio | Interactive development and project management |
+| Quarto | Computational writing and publication |
+| Pandoc | Document conversion |
+| Git | Version control |
+| GitHub | Hosting, collaboration, and publication infrastructure |
+
+The components can evolve independently, and many can be replaced without abandoning the entire environment.
+
+I am not obliged to use RStudio to execute an R program. I am not obliged to use GitHub to maintain a Git repository. I can convert a document with Pandoc without using Quarto.
+
+It is precisely this independence that makes their integration so attractive.
+
+There is also something intellectually coherent about the environment.
+
+Tukey's exploratory approach to data analysis, Tufte's emphasis on graphical communication, Knuth's conception of literate programming, and the mathematical traditions represented by Bellman and Dantzig can all find expression within it.
+
+The computational investigation, the mathematical reasoning, and the written explanation need not exist in separate worlds.
+
+## Conclusion
+
+I do not necessarily believe that this is the best computing environment for everyone.
+
+There are excellent alternatives, and different classes of problems may warrant entirely different tools.
+
+It is, however, an environment unusually well suited to the things that interest me.
+
+I can begin with a question, pursue it through mathematical reasoning and computation, investigate its consequences graphically, write about what I have discovered, preserve the history of the investigation, and make the results available to others.
+
+And I can do all this with tools whose underlying documents and programs remain accessible to me.
+
+After several decades of scientific computing, I find that the most satisfying environment is not necessarily the one that performs a calculation most quickly.
+
+It is the one that helps me understand what I have calculated, why I calculated it, and whether I ought to have calculated something else.
+
+The ultimate purpose of a computing environment is not to facilitate computation.
+
+It is to facilitate thought.
+
+## Bibliography and online resources
+
+### Books and intellectual background
+
+Bryan, J., and collaborators. *Happy Git and GitHub for the useR*. Online book. <https://happygitwithr.com/>
+
+Chacon, S., and Straub, B. (2014). *Pro Git*. 2nd ed. Apress. <https://git-scm.com/book/en/v2>
+
+Knuth, D. E. (1992). *Literate Programming*. CSLI Publications. <https://cs.stanford.edu/~knuth/lp.html>
+
+Pebesma, E., and Bivand, R. (2023). *Spatial Data Science: With Applications in R*. Chapman & Hall/CRC. <https://r-spatial.org/book/>
+
+Tufte, E. R. (2001). *The Visual Display of Quantitative Information*. 2nd ed. Graphics Press. <https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/>
+
+Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley. <https://discover.library.unt.edu/catalog/b1229161>
+
+Wickham, H., Çetinkaya-Rundel, M., and Grolemund, G. (2023). *R for Data Science: Import, Tidy, Transform, Visualize, and Model Data*. 2nd ed. O'Reilly Media. <https://r4ds.hadley.nz/>
+
+### Courses and presentations
+
+Çetinkaya-Rundel, M. *Data Science in a Box*. <https://datasciencebox.org/>
+
+Çetinkaya-Rundel, M. (2022). *Hello, Quarto!* Bioconductor Conference keynote, R Consortium. YouTube. <https://www.youtube.com/watch?v=YVa5cdkypbw>
+
+Çetinkaya-Rundel, M. (2023). *Hello, Quarto*. R-Ladies Bergen and Cologne. YouTube. <https://www.youtube.com/watch?v=l3wKGqm2uYs>
+
+Çetinkaya-Rundel, M. *Teaching (with) Quarto*. <https://mine-cetinkaya-rundel.github.io/teach-with-quarto/>
+
+Çetinkaya-Rundel, M. Personal website. <https://mine-cr.com/>
+
+Duke University Department of Statistical Science. *Introduction to Data Science*. <https://www.introds.org/>
+
+### Software and documentation
+
+Git Project. *Git*. <https://git-scm.com/>
+
+GitHub. *GitHub*. <https://github.com/>
+
+GitHub. *GitHub Skills*. <https://skills.github.com/>
+
+Hijmans, R. J. *terra: Spatial Data Analysis*. <https://rspatial.github.io/terra/>
+
+Pebesma, E., and contributors. *sf: Simple Features for R*. <https://r-spatial.github.io/sf/>
+
+Posit. *Posit Cheatsheets*. <https://rstudio.github.io/cheatsheets/>
+
+Posit. *RStudio Desktop*. <https://posit.co/download/rstudio-desktop/>
+
+Posit. *RStudio IDE User Guide*. <https://docs.posit.co/ide/user/>
+
+R Core Team. *An Introduction to R*. <https://cran.r-project.org/doc/manuals/r-release/R-intro.html>
+
+R Foundation. *The R Project for Statistical Computing*. <https://www.r-project.org/>
+
+RStudio/Posit. *renv: Project Environments*. <https://pkgs.rstudio.com/renv/>
+
+MacFarlane, J., and contributors. *Pandoc*. <https://pandoc.org/>
+
+MacFarlane, J., and contributors. *Pandoc User's Guide*. <https://pandoc.org/MANUAL.html>
+
+Quarto. *Quarto Guide*. <https://quarto.org/docs/guide/>
+
+Quarto. *Tutorial: Hello, Quarto (RStudio)*. <https://quarto.org/docs/get-started/hello/rstudio.html>
+
+Quarto. *GitHub Pages*. <https://quarto.org/docs/publishing/github-pages.html>
+
+Tidyverse team. *ggplot2*. <https://ggplot2.tidyverse.org/>
+
+Tidyverse team. *tidyverse*. <https://www.tidyverse.org/>

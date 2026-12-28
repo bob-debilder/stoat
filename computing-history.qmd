@@ -4,4 +4,6 @@ title: "Computing History"
 
 Historical software, programming languages and personal recollections.
 
-No entries published yet.
+## Essays
+
+- [From TEXTFORM to Quarto: Forty-six years of scientific computing](computing-history/from-textform-to-quarto.qmd) — Robbert de Bilder, December 28, 2026.

@@ -1,0 +1,11 @@
+---
+title: "Text Processing"
+---
+
+The history and practice of creating structured documents, from TEXTFORM and TeX to Markdown, Pandoc, and Quarto. Topics include scientific typesetting, text editors, document conversion, literate programming, and automated publishing.
+
+## Essays
+
+- [From TEXTFORM to Quarto: Forty-six years of scientific computing](computing-history/from-textform-to-quarto.qmd) — Robbert de Bilder, December 28, 2026.
+
+- [The Reproducible Desktop](reproducibility/the-reproducible-desktop.qmd) — Robbert de Bilder, December 28, 2026.

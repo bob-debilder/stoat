@@ -4,4 +4,6 @@ title: "Reproducibility"
 
 Quarto, Git and transparent computational workflows.
 
-No entries published yet.
+## Essays
+
+- [The Reproducible Desktop](reproducibility/the-reproducible-desktop.qmd) — Robbert de Bilder, December 28, 2026.

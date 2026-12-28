@@ -10,7 +10,9 @@ toc: false
 ::: {.identity}
 # STOAT {.unnumbered}
 
-Statistical and Programming Explorations
+**Statistical Tools, Optimization and Theory**
+
+*Statistical and Programming Explorations*
 :::
 :::
 

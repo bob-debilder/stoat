@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: _site
   resources:
+    - downloads/the-reproducible-desktop.pdf
+    - downloads/stoat-reproducible-desktop.zip
     - CNAME
 website:
   title: STOAT

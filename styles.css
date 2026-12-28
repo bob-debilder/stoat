@@ -11,3 +11,7 @@ body { background: white; color: #242424; }
 .mascot p, .mascot figure, .mascot .quarto-figure { margin: 0; width: 100%; }
 .mascot img { display: block; width: 100%; height: auto; object-fit: contain; }
 .mascot figcaption { display: none; }
+
+/* Formal STOAT identity */
+.identity p + p { margin-top: .25rem; }
+.identity p em { font-size: .95rem; color: #555; }

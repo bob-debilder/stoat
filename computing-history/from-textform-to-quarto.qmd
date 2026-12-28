@@ -1,0 +1,171 @@
+---
+title: "From TEXTFORM to Quarto"
+subtitle: "Forty-six years of scientific computing"
+author: "Robbert de Bilder"
+date: 2026-12-28
+toc: true
+---
+
+## The mainframe years
+
+My acquaintance with conversational artificial intelligence began in 1980, at the University of Alberta, with a DECwriter terminal and a program named ELIZA.
+
+The university used the Michigan Terminal System (MTS), running, if my memory serves me correctly, on an Amdahl mainframe. I recall invoking ELIZA with something resembling:
+
+```
+$RUN USSR:ELIZA
+```
+
+After forty-six years, I would not stake my professional reputation on the precise command.
+
+The USSR collection also contained such entertainments as Snake, Star Trek, Hunt the Wumpus, and two versions of Lunar Lander. These were welcome distractions from the more legitimate reasons for which one was supposed to be using the university's computing facilities.
+
+It is particularly amusing that, nearly half a century later, I find myself once again conversing with a computer, although the conversation has become considerably more interesting.
+
+## Computing in one's pocket
+
+I did a considerable amount of programming on a Texas Instruments TI-58C programmable calculator.
+
+Programming a calculator with limited memory encouraged an appreciation of computational economy. There was little room for extravagance, either in the program or in the programmer's conception of the problem.
+
+Modern computing has largely relieved us of these constraints. Whether it has relieved us of the need to think carefully about algorithms is another matter.
+
+## Writing without seeing
+
+I prepared almost all my undergraduate papers using TEXTFORM under MTS.
+
+Text processing in those days required a degree of faith. One described the desired appearance of a document through instructions embedded in its source and subsequently discovered whether the computer had interpreted them as intended.
+
+The distinction between the content of a document and its presentation was fundamental. It was also an excellent education in structured writing.
+
+During my master's studies, I used ChiWriter under DOS, and for my doctoral work I used LaTeX and Emacs. Along the way, I encountered WordStar, WordPerfect, and Microsoft Word.
+
+Each represented a different philosophy of document preparation. Some emphasized visual editing, while others treated the document as something to be compiled.
+
+My eventual enthusiasm for Pandoc and Quarto suggests that, after several decades of experimentation, I have returned to a philosophy with which I was already comfortable as an undergraduate.
+
+## The personal computer arrives
+
+In 1983, I purchased an IBM Personal Computer.
+
+Somewhat unusually, my initial operating environment was the UCSD p-System rather than DOS. The p-System's approach to portable software, centred on an intermediate instruction set, was an interesting alternative to tying programs directly to a particular processor.
+
+I also spent some time playing with a Commodore Amiga 2000.
+
+Not all my encounters with computers were motivated by scientific necessity. There has always been considerable pleasure in exploring a different computing environment simply to discover what it could do.
+
+## Programming as a means of thinking
+
+My interests in programming developed alongside my interests in forestry, statistics, economics, and mathematical optimization.
+
+Fortran and Pascal were among the languages I used. Programming was rarely an end in itself. It was a means of investigating questions that could not conveniently be answered with pencil and paper.
+
+A useful consequence of translating a mathematical model into a computer program is that the programmer must confront assumptions that might otherwise remain implicit.
+
+Computers are remarkably intolerant of certain kinds of ambiguity, although they are perfectly willing to compute the consequences of an absurd assumption.
+
+Much of the intellectual pleasure of programming lies in discovering which of those two problems one has created.
+
+## The NeXT step
+
+In the early 1990s, I purchased a NeXTstation.
+
+It remains one of the most memorable computers I have owned. I was already familiar with Unix, and the combination of a Unix environment, a graphical interface, and Mathematica was extraordinarily appealing.
+
+My usual working environment consisted of Mathematica and four terminal windows. I made comparatively little use of the Digital Librarian, despite its being one of the machine's more celebrated features.
+
+Mathematica was transformative, particularly in its ability to produce mathematical graphics.
+
+An equation can describe a relationship with admirable precision, but a well-designed graph can reveal aspects of that relationship that are surprisingly difficult to appreciate from the equation alone.
+
+The ability to move readily between symbolic mathematics, numerical calculation, and graphical representation changed the way I could investigate mathematical problems.
+
+## Four Macs and a desk lamp
+
+My first Macintosh, acquired circa 2002, was the iMac G4, the wonderfully eccentric computer that looked rather like a desk lamp.
+
+I have owned four Macs, beginning with that machine.
+
+For someone who had previously enjoyed the NeXTstation, the arrival of a Unix-based Macintosh operating system was a particularly agreeable development. The graphical desktop and the command line need not be competing philosophies.
+
+There is something reassuring about being able to use an elegant graphical application and, a moment later, retreat into a terminal window.
+
+## R is not merely a letter
+
+My present preference for statistical computing is R.
+
+This is not intended as an indictment of Python, nor of the many other excellent programming languages available today. It reflects the nature of the problems that interest me and the accumulated experience of working with statistical software.
+
+And, of course, R's are super.
+
+R provides a particularly congenial environment for moving between data, statistical models, simulation, and visualization. These activities are not independent stages of an investigation so much as different ways of looking at the same problem.
+
+The most interesting statistical investigations frequently begin when the results of an analysis suggest that one has asked the wrong question.
+
+## A Pi for dessert
+
+My current favourite computer to play with is the Raspberry Pi.
+
+There is something delightful about a small, inexpensive computer that invites experimentation rather than discouraging it.
+
+Having experienced computing through university mainframes, programmable calculators, personal computers, and sophisticated workstations, I find it rather satisfying that one of my favourite computing environments now fits comfortably in the palm of my hand.
+
+The Raspberry Pi reminds me that the enjoyment of computing has never been entirely proportional to the cost of the computer.
+
+## On the Shoulders of Five Giants
+
+Among the people whose work I particularly admire are [Edward Tufte](https://en.wikipedia.org/wiki/Edward_Tufte), [John Tukey](https://en.wikipedia.org/wiki/John_Tukey), [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth), [Richard Bellman](https://en.wikipedia.org/wiki/Richard_E._Bellman), and [George Dantzig](https://en.wikipedia.org/wiki/George_Dantzig).
+
+Tufte demonstrated that the presentation of quantitative information is an intellectual activity in its own right. A statistical graphic should reveal the structure of the data rather than advertise the ingenuity of its designer.
+
+Tukey recognized that data analysis is as much a process of discovery as it is a means of testing hypotheses. His emphasis on exploratory data analysis appeals to my conviction that interesting research questions often emerge from the data rather than precede them.
+
+Knuth brought an extraordinary combination of mathematical rigour, craftsmanship, and aesthetic sensibility to computer programming. His conception of literate programming is particularly appealing: a program should communicate ideas to human beings as well as instructions to a computer.
+
+Bellman's development of dynamic programming demonstrated the power of decomposing formidable optimization problems into manageable subproblems. His principle of optimality is one of those mathematical ideas whose elegance belies its extraordinary practical usefulness.
+
+Dantzig's development of the simplex method transformed linear programming into a practical tool for decision-making. His work exemplifies the remarkable power of mathematical abstraction to address practical problems in economics, resource allocation, forestry, and countless other disciplines.
+
+Together, these five thinkers embody much of what I hope STOAT will represent.
+
+Tukey taught us to explore, Bellman and Dantzig to optimize, Knuth to compute with elegance, and Tufte to communicate with clarity.
+
+## Returning to the source
+
+Quarto brings together several strands of my computing history.
+
+Like TEXTFORM and LaTeX, it permits a document to be developed as a structured source. Unlike the documents I prepared as an undergraduate, however, a Quarto document can contain the computations that generate its results.
+
+A statistical paper need no longer be assembled from a collection of separately generated tables, graphs, and manually transcribed numerical results. The analysis and its presentation can coexist within the same computational workflow.
+
+Source code, data, equations, prose, and figures become components of a reproducible investigation.
+
+There is a certain satisfaction in discovering that an approach to document preparation familiar to me in 1980 has become an integral part of modern computational research.
+
+## From ELIZA to Igor
+
+Perhaps the most unexpected development in this history has been the emergence of artificial intelligence as a collaborator in programming, writing, and scientific exploration.
+
+I now frequently work with an AI assistant whom I have named Igor von Grindstein.
+
+Our collaboration is not without difficulties. Artificial intelligence can produce incorrect answers with considerably greater eloquence than most of its predecessors. It can also generate useful ideas, identify programming errors, suggest alternative approaches, and make it possible to investigate questions that might otherwise remain unexplored.
+
+The responsibility for deciding whether a result is meaningful remains with the investigator.
+
+That responsibility has not changed substantially since the mainframe years.
+
+## The purpose of STOAT
+
+STOAT is a laboratory for computational curiosity.
+
+Its purpose is to explore statistics, probability, optimization, programming, visualization, and the sometimes surprising relationships among them. It will also provide a home for recollections of computing environments that have largely disappeared.
+
+Some investigations will address practical problems. Others will be undertaken simply because a question is interesting.
+
+The intention is to make the methods transparent, the computations reproducible, and the results accessible. Elegance is desirable, but correctness has precedence. Unexpected results are welcome, particularly when they expose weaknesses in our original assumptions.
+
+After forty-six years, computing continues to provide me with a particularly enjoyable means of being surprised.
+
+The machinery has changed enormously.
+
+The curiosity has not.
