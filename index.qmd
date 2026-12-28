@@ -4,7 +4,8 @@ toc: false
 ---
 
 ::: {.masthead}
-::: {.mascot role="img" aria-label="Reserved space for winter stoat illustration"}
+::: {.mascot}
+![Stoat in its white winter coat with a black-tipped tail](assets/ermine.png){fig-alt="Stoat in its white winter coat with a black-tipped tail" fig-cap=""}
 :::
 ::: {.identity}
 # STOAT {.unnumbered}

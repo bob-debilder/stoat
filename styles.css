@@ -5,3 +5,9 @@ body { background: white; color: #242424; }
 .identity p { margin: 0; }
 .site-updated { border-top: 1px solid #ddd; margin-top: 4rem; padding-top: 1rem; color: #666; font-size: .8rem; }
 @media(max-width: 500px) { .mascot { width: 85px; } .masthead { gap: 1rem; } .identity h1 { font-size: 2rem; } }
+
+/* STOAT winter mascot */
+.mascot { border: 0; display: flex; align-items: center; justify-content: center; }
+.mascot p, .mascot figure, .mascot .quarto-figure { margin: 0; width: 100%; }
+.mascot img { display: block; width: 100%; height: auto; object-fit: contain; }
+.mascot figcaption { display: none; }
