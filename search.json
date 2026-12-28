@@ -1,0 +1,65 @@
+[
+  {
+    "objectID": "visualization.html",
+    "href": "visualization.html",
+    "title": "Visualization",
+    "section": "",
+    "text": "Statistical graphics and graphical experiments.\nNo entries published yet."
+  },
+  {
+    "objectID": "optimization.html",
+    "href": "optimization.html",
+    "title": "Optimization",
+    "section": "",
+    "text": "Mathematical programming and operations research.\nNo entries published yet."
+  },
+  {
+    "objectID": "probability.html",
+    "href": "probability.html",
+    "title": "Probability",
+    "section": "",
+    "text": "Simulation, stochastic processes and distributions.\nNo entries published yet."
+  },
+  {
+    "objectID": "explorations.html",
+    "href": "explorations.html",
+    "title": "Explorations",
+    "section": "",
+    "text": "Statistical investigations and computational experiments.\nNo entries published yet."
+  },
+  {
+    "objectID": "computing-history.html",
+    "href": "computing-history.html",
+    "title": "Computing History",
+    "section": "",
+    "text": "Historical software, programming languages and personal recollections.\nNo entries published yet."
+  },
+  {
+    "objectID": "reproducibility.html",
+    "href": "reproducibility.html",
+    "title": "Reproducibility",
+    "section": "",
+    "text": "Quarto, Git and transparent computational workflows.\nNo entries published yet."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "STOAT",
+    "section": "",
+    "text": "Statistical and Programming Explorations"
+  },
+  {
+    "objectID": "index.html#a-laboratory-for-computational-curiosity.",
+    "href": "index.html#a-laboratory-for-computational-curiosity.",
+    "title": "STOAT",
+    "section": "A laboratory for computational curiosity.",
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-28 21:26 UTC"
+  },
+  {
+    "objectID": "programming.html",
+    "href": "programming.html",
+    "title": "Programming",
+    "section": "",
+    "text": "R, Python, algorithms and numerical methods.\nNo entries published yet."
+  }
+]

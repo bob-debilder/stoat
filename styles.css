@@ -1,0 +1,7 @@
+body { background: white; color: #242424; }
+.masthead { display: flex; align-items: center; gap: 2rem; margin: 2rem 0; }
+.mascot { width: 140px; aspect-ratio: 1; border: 1px solid #aaa; flex-shrink: 0; }
+.identity h1 { font-family: Georgia, serif; font-size: 3rem; letter-spacing: .08em; margin: 0; }
+.identity p { margin: 0; }
+.site-updated { border-top: 1px solid #ddd; margin-top: 4rem; padding-top: 1rem; color: #666; font-size: .8rem; }
+@media(max-width: 500px) { .mascot { width: 85px; } .masthead { gap: 1rem; } .identity h1 { font-size: 2rem; } }
