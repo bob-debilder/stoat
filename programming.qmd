@@ -1,0 +1,7 @@
+---
+title: "Programming"
+---
+
+R, Python, algorithms and numerical methods.
+
+No entries published yet.

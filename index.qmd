@@ -1,0 +1,26 @@
+---
+title: ""
+toc: false
+---
+
+::: {.masthead}
+::: {.mascot role="img" aria-label="Reserved space for winter stoat illustration"}
+:::
+::: {.identity}
+# STOAT {.unnumbered}
+
+Statistical and Programming Explorations
+:::
+:::
+
+## A laboratory for computational curiosity.
+
+STOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.
+
+We value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.
+
+*Explore · Compute · Question · Repeat*
+
+::: {.site-updated}
+{{< include _updated.qmd >}}
+:::

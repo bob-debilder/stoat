@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - CNAME
+website:
+  title: STOAT
+  site-url: https://stoat.ca
+  navbar:
+    left:
+      - explorations.qmd
+      - programming.qmd
+      - probability.qmd
+      - optimization.qmd
+      - visualization.qmd
+      - reproducibility.qmd
+      - computing-history.qmd
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
