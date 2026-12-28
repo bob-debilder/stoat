@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Robbert de Bilder">
+<meta name="dcterms.date" content="2026-12-28">
+
+<title>From TEXTFORM to Quarto – STOAT</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">STOAT</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../explorations.html"> 
+<span class="menu-text">Explorations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../programming.html"> 
+<span class="menu-text">Programming</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../probability.html"> 
+<span class="menu-text">Probability</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../optimization.html"> 
+<span class="menu-text">Optimization</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../visualization.html"> 
+<span class="menu-text">Visualization</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../reproducibility.html"> 
+<span class="menu-text">Reproducibility</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../text-processing.html"> 
+<span class="menu-text">Text Processing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../computing-history.html"> 
+<span class="menu-text">Computing History</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-mainframe-years" id="toc-the-mainframe-years" class="nav-link active" data-scroll-target="#the-mainframe-years">The mainframe years</a></li>
+  <li><a href="#computing-in-ones-pocket" id="toc-computing-in-ones-pocket" class="nav-link" data-scroll-target="#computing-in-ones-pocket">Computing in one’s pocket</a></li>
+  <li><a href="#writing-without-seeing" id="toc-writing-without-seeing" class="nav-link" data-scroll-target="#writing-without-seeing">Writing without seeing</a></li>
+  <li><a href="#the-personal-computer-arrives" id="toc-the-personal-computer-arrives" class="nav-link" data-scroll-target="#the-personal-computer-arrives">The personal computer arrives</a></li>
+  <li><a href="#programming-as-a-means-of-thinking" id="toc-programming-as-a-means-of-thinking" class="nav-link" data-scroll-target="#programming-as-a-means-of-thinking">Programming as a means of thinking</a></li>
+  <li><a href="#the-next-step" id="toc-the-next-step" class="nav-link" data-scroll-target="#the-next-step">The NeXT step</a></li>
+  <li><a href="#four-macs-and-a-desk-lamp" id="toc-four-macs-and-a-desk-lamp" class="nav-link" data-scroll-target="#four-macs-and-a-desk-lamp">Four Macs and a desk lamp</a></li>
+  <li><a href="#r-is-not-merely-a-letter" id="toc-r-is-not-merely-a-letter" class="nav-link" data-scroll-target="#r-is-not-merely-a-letter">R is not merely a letter</a></li>
+  <li><a href="#a-pi-for-dessert" id="toc-a-pi-for-dessert" class="nav-link" data-scroll-target="#a-pi-for-dessert">A Pi for dessert</a></li>
+  <li><a href="#on-the-shoulders-of-five-giants" id="toc-on-the-shoulders-of-five-giants" class="nav-link" data-scroll-target="#on-the-shoulders-of-five-giants">On the Shoulders of Five Giants</a></li>
+  <li><a href="#returning-to-the-source" id="toc-returning-to-the-source" class="nav-link" data-scroll-target="#returning-to-the-source">Returning to the source</a></li>
+  <li><a href="#from-eliza-to-igor" id="toc-from-eliza-to-igor" class="nav-link" data-scroll-target="#from-eliza-to-igor">From ELIZA to Igor</a></li>
+  <li><a href="#the-purpose-of-stoat" id="toc-the-purpose-of-stoat" class="nav-link" data-scroll-target="#the-purpose-of-stoat">The purpose of STOAT</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">From TEXTFORM to Quarto</h1>
+<p class="subtitle lead">Forty-six years of scientific computing</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Robbert de Bilder </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 28, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-mainframe-years" class="level2">
+<h2 class="anchored" data-anchor-id="the-mainframe-years">The mainframe years</h2>
+<p>My acquaintance with conversational artificial intelligence began in 1980, at the University of Alberta, with a DECwriter terminal and a program named ELIZA.</p>
+<p>The university used the Michigan Terminal System (MTS), running, if my memory serves me correctly, on an Amdahl mainframe. I recall invoking ELIZA with something resembling:</p>
+<pre><code>$RUN USSR:ELIZA</code></pre>
+<p>After forty-six years, I would not stake my professional reputation on the precise command.</p>
+<p>The USSR collection also contained such entertainments as Snake, Star Trek, Hunt the Wumpus, and two versions of Lunar Lander. These were welcome distractions from the more legitimate reasons for which one was supposed to be using the university’s computing facilities.</p>
+<p>It is particularly amusing that, nearly half a century later, I find myself once again conversing with a computer, although the conversation has become considerably more interesting.</p>
+</section>
+<section id="computing-in-ones-pocket" class="level2">
+<h2 class="anchored" data-anchor-id="computing-in-ones-pocket">Computing in one’s pocket</h2>
+<p>I did a considerable amount of programming on a Texas Instruments TI-58C programmable calculator.</p>
+<p>Programming a calculator with limited memory encouraged an appreciation of computational economy. There was little room for extravagance, either in the program or in the programmer’s conception of the problem.</p>
+<p>Modern computing has largely relieved us of these constraints. Whether it has relieved us of the need to think carefully about algorithms is another matter.</p>
+</section>
+<section id="writing-without-seeing" class="level2">
+<h2 class="anchored" data-anchor-id="writing-without-seeing">Writing without seeing</h2>
+<p>I prepared almost all my undergraduate papers using TEXTFORM under MTS.</p>
+<p>Text processing in those days required a degree of faith. One described the desired appearance of a document through instructions embedded in its source and subsequently discovered whether the computer had interpreted them as intended.</p>
+<p>The distinction between the content of a document and its presentation was fundamental. It was also an excellent education in structured writing.</p>
+<p>During my master’s studies, I used ChiWriter under DOS, and for my doctoral work I used LaTeX and Emacs. Along the way, I encountered WordStar, WordPerfect, and Microsoft Word.</p>
+<p>Each represented a different philosophy of document preparation. Some emphasized visual editing, while others treated the document as something to be compiled.</p>
+<p>My eventual enthusiasm for Pandoc and Quarto suggests that, after several decades of experimentation, I have returned to a philosophy with which I was already comfortable as an undergraduate.</p>
+</section>
+<section id="the-personal-computer-arrives" class="level2">
+<h2 class="anchored" data-anchor-id="the-personal-computer-arrives">The personal computer arrives</h2>
+<p>In 1983, I purchased an IBM Personal Computer.</p>
+<p>Somewhat unusually, my initial operating environment was the UCSD p-System rather than DOS. The p-System’s approach to portable software, centred on an intermediate instruction set, was an interesting alternative to tying programs directly to a particular processor.</p>
+<p>I also spent some time playing with a Commodore Amiga 2000.</p>
+<p>Not all my encounters with computers were motivated by scientific necessity. There has always been considerable pleasure in exploring a different computing environment simply to discover what it could do.</p>
+</section>
+<section id="programming-as-a-means-of-thinking" class="level2">
+<h2 class="anchored" data-anchor-id="programming-as-a-means-of-thinking">Programming as a means of thinking</h2>
+<p>My interests in programming developed alongside my interests in forestry, statistics, economics, and mathematical optimization.</p>
+<p>Fortran and Pascal were among the languages I used. Programming was rarely an end in itself. It was a means of investigating questions that could not conveniently be answered with pencil and paper.</p>
+<p>A useful consequence of translating a mathematical model into a computer program is that the programmer must confront assumptions that might otherwise remain implicit.</p>
+<p>Computers are remarkably intolerant of certain kinds of ambiguity, although they are perfectly willing to compute the consequences of an absurd assumption.</p>
+<p>Much of the intellectual pleasure of programming lies in discovering which of those two problems one has created.</p>
+</section>
+<section id="the-next-step" class="level2">
+<h2 class="anchored" data-anchor-id="the-next-step">The NeXT step</h2>
+<p>In the early 1990s, I purchased a NeXTstation.</p>
+<p>It remains one of the most memorable computers I have owned. I was already familiar with Unix, and the combination of a Unix environment, a graphical interface, and Mathematica was extraordinarily appealing.</p>
+<p>My usual working environment consisted of Mathematica and four terminal windows. I made comparatively little use of the Digital Librarian, despite its being one of the machine’s more celebrated features.</p>
+<p>Mathematica was transformative, particularly in its ability to produce mathematical graphics.</p>
+<p>An equation can describe a relationship with admirable precision, but a well-designed graph can reveal aspects of that relationship that are surprisingly difficult to appreciate from the equation alone.</p>
+<p>The ability to move readily between symbolic mathematics, numerical calculation, and graphical representation changed the way I could investigate mathematical problems.</p>
+</section>
+<section id="four-macs-and-a-desk-lamp" class="level2">
+<h2 class="anchored" data-anchor-id="four-macs-and-a-desk-lamp">Four Macs and a desk lamp</h2>
+<p>My first Macintosh, acquired circa 2002, was the iMac G4, the wonderfully eccentric computer that looked rather like a desk lamp.</p>
+<p>I have owned four Macs, beginning with that machine.</p>
+<p>For someone who had previously enjoyed the NeXTstation, the arrival of a Unix-based Macintosh operating system was a particularly agreeable development. The graphical desktop and the command line need not be competing philosophies.</p>
+<p>There is something reassuring about being able to use an elegant graphical application and, a moment later, retreat into a terminal window.</p>
+</section>
+<section id="r-is-not-merely-a-letter" class="level2">
+<h2 class="anchored" data-anchor-id="r-is-not-merely-a-letter">R is not merely a letter</h2>
+<p>My present preference for statistical computing is R.</p>
+<p>This is not intended as an indictment of Python, nor of the many other excellent programming languages available today. It reflects the nature of the problems that interest me and the accumulated experience of working with statistical software.</p>
+<p>And, of course, R’s are super.</p>
+<p>R provides a particularly congenial environment for moving between data, statistical models, simulation, and visualization. These activities are not independent stages of an investigation so much as different ways of looking at the same problem.</p>
+<p>The most interesting statistical investigations frequently begin when the results of an analysis suggest that one has asked the wrong question.</p>
+</section>
+<section id="a-pi-for-dessert" class="level2">
+<h2 class="anchored" data-anchor-id="a-pi-for-dessert">A Pi for dessert</h2>
+<p>My current favourite computer to play with is the Raspberry Pi.</p>
+<p>There is something delightful about a small, inexpensive computer that invites experimentation rather than discouraging it.</p>
+<p>Having experienced computing through university mainframes, programmable calculators, personal computers, and sophisticated workstations, I find it rather satisfying that one of my favourite computing environments now fits comfortably in the palm of my hand.</p>
+<p>The Raspberry Pi reminds me that the enjoyment of computing has never been entirely proportional to the cost of the computer.</p>
+</section>
+<section id="on-the-shoulders-of-five-giants" class="level2">
+<h2 class="anchored" data-anchor-id="on-the-shoulders-of-five-giants">On the Shoulders of Five Giants</h2>
+<p>Among the people whose work I particularly admire are <a href="https://en.wikipedia.org/wiki/Edward_Tufte">Edward Tufte</a>, <a href="https://en.wikipedia.org/wiki/John_Tukey">John Tukey</a>, <a href="https://en.wikipedia.org/wiki/Donald_Knuth">Donald Knuth</a>, <a href="https://en.wikipedia.org/wiki/Richard_E._Bellman">Richard Bellman</a>, and <a href="https://en.wikipedia.org/wiki/George_Dantzig">George Dantzig</a>.</p>
+<p>Tufte demonstrated that the presentation of quantitative information is an intellectual activity in its own right. A statistical graphic should reveal the structure of the data rather than advertise the ingenuity of its designer.</p>
+<p>Tukey recognized that data analysis is as much a process of discovery as it is a means of testing hypotheses. His emphasis on exploratory data analysis appeals to my conviction that interesting research questions often emerge from the data rather than precede them.</p>
+<p>Knuth brought an extraordinary combination of mathematical rigour, craftsmanship, and aesthetic sensibility to computer programming. His conception of literate programming is particularly appealing: a program should communicate ideas to human beings as well as instructions to a computer.</p>
+<p>Bellman’s development of dynamic programming demonstrated the power of decomposing formidable optimization problems into manageable subproblems. His principle of optimality is one of those mathematical ideas whose elegance belies its extraordinary practical usefulness.</p>
+<p>Dantzig’s development of the simplex method transformed linear programming into a practical tool for decision-making. His work exemplifies the remarkable power of mathematical abstraction to address practical problems in economics, resource allocation, forestry, and countless other disciplines.</p>
+<p>Together, these five thinkers embody much of what I hope STOAT will represent.</p>
+<p>Tukey taught us to explore, Bellman and Dantzig to optimize, Knuth to compute with elegance, and Tufte to communicate with clarity.</p>
+</section>
+<section id="returning-to-the-source" class="level2">
+<h2 class="anchored" data-anchor-id="returning-to-the-source">Returning to the source</h2>
+<p>Quarto brings together several strands of my computing history.</p>
+<p>Like TEXTFORM and LaTeX, it permits a document to be developed as a structured source. Unlike the documents I prepared as an undergraduate, however, a Quarto document can contain the computations that generate its results.</p>
+<p>A statistical paper need no longer be assembled from a collection of separately generated tables, graphs, and manually transcribed numerical results. The analysis and its presentation can coexist within the same computational workflow.</p>
+<p>Source code, data, equations, prose, and figures become components of a reproducible investigation.</p>
+<p>There is a certain satisfaction in discovering that an approach to document preparation familiar to me in 1980 has become an integral part of modern computational research.</p>
+</section>
+<section id="from-eliza-to-igor" class="level2">
+<h2 class="anchored" data-anchor-id="from-eliza-to-igor">From ELIZA to Igor</h2>
+<p>Perhaps the most unexpected development in this history has been the emergence of artificial intelligence as a collaborator in programming, writing, and scientific exploration.</p>
+<p>I now frequently work with an AI assistant whom I have named Igor von Grindstein.</p>
+<p>Our collaboration is not without difficulties. Artificial intelligence can produce incorrect answers with considerably greater eloquence than most of its predecessors. It can also generate useful ideas, identify programming errors, suggest alternative approaches, and make it possible to investigate questions that might otherwise remain unexplored.</p>
+<p>The responsibility for deciding whether a result is meaningful remains with the investigator.</p>
+<p>That responsibility has not changed substantially since the mainframe years.</p>
+</section>
+<section id="the-purpose-of-stoat" class="level2">
+<h2 class="anchored" data-anchor-id="the-purpose-of-stoat">The purpose of STOAT</h2>
+<p>STOAT is a laboratory for computational curiosity.</p>
+<p>Its purpose is to explore statistics, probability, optimization, programming, visualization, and the sometimes surprising relationships among them. It will also provide a home for recollections of computing environments that have largely disappeared.</p>
+<p>Some investigations will address practical problems. Others will be undertaken simply because a question is interesting.</p>
+<p>The intention is to make the methods transparent, the computations reproducible, and the results accessible. Elegance is desirable, but correctness has precedence. Unexpected results are welcome, particularly when they expose weaknesses in our original assumptions.</p>
+<p>After forty-six years, computing continues to provide me with a particularly enjoyable means of being surprised.</p>
+<p>The machinery has changed enormously.</p>
+<p>The curiosity has not.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/stoat\.ca");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

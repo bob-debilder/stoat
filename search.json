@@ -1,10 +1,17 @@
 [
   {
-    "objectID": "probability 2.html",
-    "href": "probability 2.html",
-    "title": "Probability",
+    "objectID": "text-processing.html",
+    "href": "text-processing.html",
+    "title": "Text Processing",
     "section": "",
-    "text": "Simulation, stochastic processes and distributions.\nNo entries published yet."
+    "text": "The history and practice of creating structured documents, from TEXTFORM and TeX to Markdown, Pandoc, and Quarto. Topics include scientific typesetting, text editors, document conversion, literate programming, and automated publishing."
+  },
+  {
+    "objectID": "text-processing.html#essays",
+    "href": "text-processing.html#essays",
+    "title": "Text Processing",
+    "section": "Essays",
+    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
   },
   {
     "objectID": "programming.html",
@@ -18,14 +25,14 @@
     "href": "index.html",
     "title": "STOAT",
     "section": "",
-    "text": "Stoat in its white winter coat with a black-tipped tail\n\n\n\n\n\nStatistical and Programming Explorations"
+    "text": "Stoat in its white winter coat with a black-tipped tail\n\n\n\n\n\nStatistical Tools, Optimization and Theory\nStatistical and Programming Explorations"
   },
   {
     "objectID": "index.html#a-laboratory-for-computational-curiosity.",
     "href": "index.html#a-laboratory-for-computational-curiosity.",
     "title": "STOAT",
     "section": "A laboratory for computational curiosity.",
-    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-28 21:29 UTC"
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-28 22:02 UTC"
   },
   {
     "objectID": "reproducibility.html",
@@ -35,25 +42,123 @@
     "text": "Quarto, Git and transparent computational workflows.\nNo entries published yet."
   },
   {
-    "objectID": "explorations.html",
-    "href": "explorations.html",
-    "title": "Explorations",
+    "objectID": "computing-history/from-textform-to-quarto.html",
+    "href": "computing-history/from-textform-to-quarto.html",
+    "title": "From TEXTFORM to Quarto",
     "section": "",
-    "text": "Statistical investigations and computational experiments.\nNo entries published yet."
+    "text": "My acquaintance with conversational artificial intelligence began in 1980, at the University of Alberta, with a DECwriter terminal and a program named ELIZA.\nThe university used the Michigan Terminal System (MTS), running, if my memory serves me correctly, on an Amdahl mainframe. I recall invoking ELIZA with something resembling:\n$RUN USSR:ELIZA\nAfter forty-six years, I would not stake my professional reputation on the precise command.\nThe USSR collection also contained such entertainments as Snake, Star Trek, Hunt the Wumpus, and two versions of Lunar Lander. These were welcome distractions from the more legitimate reasons for which one was supposed to be using the university’s computing facilities.\nIt is particularly amusing that, nearly half a century later, I find myself once again conversing with a computer, although the conversation has become considerably more interesting."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#the-mainframe-years",
+    "href": "computing-history/from-textform-to-quarto.html#the-mainframe-years",
+    "title": "From TEXTFORM to Quarto",
+    "section": "",
+    "text": "My acquaintance with conversational artificial intelligence began in 1980, at the University of Alberta, with a DECwriter terminal and a program named ELIZA.\nThe university used the Michigan Terminal System (MTS), running, if my memory serves me correctly, on an Amdahl mainframe. I recall invoking ELIZA with something resembling:\n$RUN USSR:ELIZA\nAfter forty-six years, I would not stake my professional reputation on the precise command.\nThe USSR collection also contained such entertainments as Snake, Star Trek, Hunt the Wumpus, and two versions of Lunar Lander. These were welcome distractions from the more legitimate reasons for which one was supposed to be using the university’s computing facilities.\nIt is particularly amusing that, nearly half a century later, I find myself once again conversing with a computer, although the conversation has become considerably more interesting."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#computing-in-ones-pocket",
+    "href": "computing-history/from-textform-to-quarto.html#computing-in-ones-pocket",
+    "title": "From TEXTFORM to Quarto",
+    "section": "Computing in one’s pocket",
+    "text": "Computing in one’s pocket\nI did a considerable amount of programming on a Texas Instruments TI-58C programmable calculator.\nProgramming a calculator with limited memory encouraged an appreciation of computational economy. There was little room for extravagance, either in the program or in the programmer’s conception of the problem.\nModern computing has largely relieved us of these constraints. Whether it has relieved us of the need to think carefully about algorithms is another matter."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#writing-without-seeing",
+    "href": "computing-history/from-textform-to-quarto.html#writing-without-seeing",
+    "title": "From TEXTFORM to Quarto",
+    "section": "Writing without seeing",
+    "text": "Writing without seeing\nI prepared almost all my undergraduate papers using TEXTFORM under MTS.\nText processing in those days required a degree of faith. One described the desired appearance of a document through instructions embedded in its source and subsequently discovered whether the computer had interpreted them as intended.\nThe distinction between the content of a document and its presentation was fundamental. It was also an excellent education in structured writing.\nDuring my master’s studies, I used ChiWriter under DOS, and for my doctoral work I used LaTeX and Emacs. Along the way, I encountered WordStar, WordPerfect, and Microsoft Word.\nEach represented a different philosophy of document preparation. Some emphasized visual editing, while others treated the document as something to be compiled.\nMy eventual enthusiasm for Pandoc and Quarto suggests that, after several decades of experimentation, I have returned to a philosophy with which I was already comfortable as an undergraduate."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#the-personal-computer-arrives",
+    "href": "computing-history/from-textform-to-quarto.html#the-personal-computer-arrives",
+    "title": "From TEXTFORM to Quarto",
+    "section": "The personal computer arrives",
+    "text": "The personal computer arrives\nIn 1983, I purchased an IBM Personal Computer.\nSomewhat unusually, my initial operating environment was the UCSD p-System rather than DOS. The p-System’s approach to portable software, centred on an intermediate instruction set, was an interesting alternative to tying programs directly to a particular processor.\nI also spent some time playing with a Commodore Amiga 2000.\nNot all my encounters with computers were motivated by scientific necessity. There has always been considerable pleasure in exploring a different computing environment simply to discover what it could do."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#programming-as-a-means-of-thinking",
+    "href": "computing-history/from-textform-to-quarto.html#programming-as-a-means-of-thinking",
+    "title": "From TEXTFORM to Quarto",
+    "section": "Programming as a means of thinking",
+    "text": "Programming as a means of thinking\nMy interests in programming developed alongside my interests in forestry, statistics, economics, and mathematical optimization.\nFortran and Pascal were among the languages I used. Programming was rarely an end in itself. It was a means of investigating questions that could not conveniently be answered with pencil and paper.\nA useful consequence of translating a mathematical model into a computer program is that the programmer must confront assumptions that might otherwise remain implicit.\nComputers are remarkably intolerant of certain kinds of ambiguity, although they are perfectly willing to compute the consequences of an absurd assumption.\nMuch of the intellectual pleasure of programming lies in discovering which of those two problems one has created."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#the-next-step",
+    "href": "computing-history/from-textform-to-quarto.html#the-next-step",
+    "title": "From TEXTFORM to Quarto",
+    "section": "The NeXT step",
+    "text": "The NeXT step\nIn the early 1990s, I purchased a NeXTstation.\nIt remains one of the most memorable computers I have owned. I was already familiar with Unix, and the combination of a Unix environment, a graphical interface, and Mathematica was extraordinarily appealing.\nMy usual working environment consisted of Mathematica and four terminal windows. I made comparatively little use of the Digital Librarian, despite its being one of the machine’s more celebrated features.\nMathematica was transformative, particularly in its ability to produce mathematical graphics.\nAn equation can describe a relationship with admirable precision, but a well-designed graph can reveal aspects of that relationship that are surprisingly difficult to appreciate from the equation alone.\nThe ability to move readily between symbolic mathematics, numerical calculation, and graphical representation changed the way I could investigate mathematical problems."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#four-macs-and-a-desk-lamp",
+    "href": "computing-history/from-textform-to-quarto.html#four-macs-and-a-desk-lamp",
+    "title": "From TEXTFORM to Quarto",
+    "section": "Four Macs and a desk lamp",
+    "text": "Four Macs and a desk lamp\nMy first Macintosh, acquired circa 2002, was the iMac G4, the wonderfully eccentric computer that looked rather like a desk lamp.\nI have owned four Macs, beginning with that machine.\nFor someone who had previously enjoyed the NeXTstation, the arrival of a Unix-based Macintosh operating system was a particularly agreeable development. The graphical desktop and the command line need not be competing philosophies.\nThere is something reassuring about being able to use an elegant graphical application and, a moment later, retreat into a terminal window."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#r-is-not-merely-a-letter",
+    "href": "computing-history/from-textform-to-quarto.html#r-is-not-merely-a-letter",
+    "title": "From TEXTFORM to Quarto",
+    "section": "R is not merely a letter",
+    "text": "R is not merely a letter\nMy present preference for statistical computing is R.\nThis is not intended as an indictment of Python, nor of the many other excellent programming languages available today. It reflects the nature of the problems that interest me and the accumulated experience of working with statistical software.\nAnd, of course, R’s are super.\nR provides a particularly congenial environment for moving between data, statistical models, simulation, and visualization. These activities are not independent stages of an investigation so much as different ways of looking at the same problem.\nThe most interesting statistical investigations frequently begin when the results of an analysis suggest that one has asked the wrong question."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#a-pi-for-dessert",
+    "href": "computing-history/from-textform-to-quarto.html#a-pi-for-dessert",
+    "title": "From TEXTFORM to Quarto",
+    "section": "A Pi for dessert",
+    "text": "A Pi for dessert\nMy current favourite computer to play with is the Raspberry Pi.\nThere is something delightful about a small, inexpensive computer that invites experimentation rather than discouraging it.\nHaving experienced computing through university mainframes, programmable calculators, personal computers, and sophisticated workstations, I find it rather satisfying that one of my favourite computing environments now fits comfortably in the palm of my hand.\nThe Raspberry Pi reminds me that the enjoyment of computing has never been entirely proportional to the cost of the computer."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#on-the-shoulders-of-five-giants",
+    "href": "computing-history/from-textform-to-quarto.html#on-the-shoulders-of-five-giants",
+    "title": "From TEXTFORM to Quarto",
+    "section": "On the Shoulders of Five Giants",
+    "text": "On the Shoulders of Five Giants\nAmong the people whose work I particularly admire are Edward Tufte, John Tukey, Donald Knuth, Richard Bellman, and George Dantzig.\nTufte demonstrated that the presentation of quantitative information is an intellectual activity in its own right. A statistical graphic should reveal the structure of the data rather than advertise the ingenuity of its designer.\nTukey recognized that data analysis is as much a process of discovery as it is a means of testing hypotheses. His emphasis on exploratory data analysis appeals to my conviction that interesting research questions often emerge from the data rather than precede them.\nKnuth brought an extraordinary combination of mathematical rigour, craftsmanship, and aesthetic sensibility to computer programming. His conception of literate programming is particularly appealing: a program should communicate ideas to human beings as well as instructions to a computer.\nBellman’s development of dynamic programming demonstrated the power of decomposing formidable optimization problems into manageable subproblems. His principle of optimality is one of those mathematical ideas whose elegance belies its extraordinary practical usefulness.\nDantzig’s development of the simplex method transformed linear programming into a practical tool for decision-making. His work exemplifies the remarkable power of mathematical abstraction to address practical problems in economics, resource allocation, forestry, and countless other disciplines.\nTogether, these five thinkers embody much of what I hope STOAT will represent.\nTukey taught us to explore, Bellman and Dantzig to optimize, Knuth to compute with elegance, and Tufte to communicate with clarity."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#returning-to-the-source",
+    "href": "computing-history/from-textform-to-quarto.html#returning-to-the-source",
+    "title": "From TEXTFORM to Quarto",
+    "section": "Returning to the source",
+    "text": "Returning to the source\nQuarto brings together several strands of my computing history.\nLike TEXTFORM and LaTeX, it permits a document to be developed as a structured source. Unlike the documents I prepared as an undergraduate, however, a Quarto document can contain the computations that generate its results.\nA statistical paper need no longer be assembled from a collection of separately generated tables, graphs, and manually transcribed numerical results. The analysis and its presentation can coexist within the same computational workflow.\nSource code, data, equations, prose, and figures become components of a reproducible investigation.\nThere is a certain satisfaction in discovering that an approach to document preparation familiar to me in 1980 has become an integral part of modern computational research."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#from-eliza-to-igor",
+    "href": "computing-history/from-textform-to-quarto.html#from-eliza-to-igor",
+    "title": "From TEXTFORM to Quarto",
+    "section": "From ELIZA to Igor",
+    "text": "From ELIZA to Igor\nPerhaps the most unexpected development in this history has been the emergence of artificial intelligence as a collaborator in programming, writing, and scientific exploration.\nI now frequently work with an AI assistant whom I have named Igor von Grindstein.\nOur collaboration is not without difficulties. Artificial intelligence can produce incorrect answers with considerably greater eloquence than most of its predecessors. It can also generate useful ideas, identify programming errors, suggest alternative approaches, and make it possible to investigate questions that might otherwise remain unexplored.\nThe responsibility for deciding whether a result is meaningful remains with the investigator.\nThat responsibility has not changed substantially since the mainframe years."
+  },
+  {
+    "objectID": "computing-history/from-textform-to-quarto.html#the-purpose-of-stoat",
+    "href": "computing-history/from-textform-to-quarto.html#the-purpose-of-stoat",
+    "title": "From TEXTFORM to Quarto",
+    "section": "The purpose of STOAT",
+    "text": "The purpose of STOAT\nSTOAT is a laboratory for computational curiosity.\nIts purpose is to explore statistics, probability, optimization, programming, visualization, and the sometimes surprising relationships among them. It will also provide a home for recollections of computing environments that have largely disappeared.\nSome investigations will address practical problems. Others will be undertaken simply because a question is interesting.\nThe intention is to make the methods transparent, the computations reproducible, and the results accessible. Elegance is desirable, but correctness has precedence. Unexpected results are welcome, particularly when they expose weaknesses in our original assumptions.\nAfter forty-six years, computing continues to provide me with a particularly enjoyable means of being surprised.\nThe machinery has changed enormously.\nThe curiosity has not."
   },
   {
     "objectID": "computing-history.html",
     "href": "computing-history.html",
     "title": "Computing History",
     "section": "",
-    "text": "Historical software, programming languages and personal recollections.\nNo entries published yet."
+    "text": "Historical software, programming languages and personal recollections."
   },
   {
-    "objectID": "visualization 2.html",
-    "href": "visualization 2.html",
-    "title": "Visualization",
+    "objectID": "computing-history.html#essays",
+    "href": "computing-history.html#essays",
+    "title": "Computing History",
+    "section": "Essays",
+    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
+  },
+  {
+    "objectID": "explorations.html",
+    "href": "explorations.html",
+    "title": "Explorations",
     "section": "",
-    "text": "Statistical graphics and graphical experiments.\nNo entries published yet."
+    "text": "Statistical investigations and computational experiments.\nNo entries published yet."
   },
   {
     "objectID": "probability.html",
