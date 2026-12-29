@@ -22,6 +22,8 @@ STOAT explores statistics, mathematics and programming through reproducible expe
 
 We value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.
 
+All of our work on STOAT is done on a Mac, but Git Bash does a wonderful job of providing a Unix-like command-line environment on Windows machines. [Download Git for Windows (includes Git Bash)](https://git-scm.com/download/win).
+
 *Explore · Compute · Question · Repeat*
 
 ::: {.site-updated}
