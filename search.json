@@ -39,7 +39,7 @@
     "href": "index.html#a-laboratory-for-computational-curiosity.",
     "title": "STOAT",
     "section": "A laboratory for computational curiosity.",
-    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 18:45 UTC"
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nAll of our work on STOAT is done on a Mac, but Git Bash does a wonderful job of providing a Unix-like command-line environment on Windows machines. Download Git for Windows (includes Git Bash).\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 19:02 UTC"
   },
   {
     "objectID": "reproducibility/the-reproducible-desktop.html",
