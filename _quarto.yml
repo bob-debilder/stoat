@@ -19,7 +19,6 @@ website:
       - reproducibility.qmd
       - text-processing.qmd
       - essays.qmd
-      - computing-history.qmd
 format:
   html:
     theme: cosmo
