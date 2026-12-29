@@ -39,7 +39,7 @@
     "href": "index.html#a-laboratory-for-computational-curiosity.",
     "title": "STOAT",
     "section": "A laboratory for computational curiosity.",
-    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 08:57 UTC"
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 09:02 UTC"
   },
   {
     "objectID": "reproducibility/the-reproducible-desktop.html",
@@ -158,7 +158,7 @@
     "href": "probability.html",
     "title": "Probability",
     "section": "",
-    "text": "Simulation, stochastic processes and distributions.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29\nThe Beta Distribution: An alternative model for simulated tree diameters — 2026-12-29\nComparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots — 2026-12-29\nLeft-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations — 2026-12-29"
+    "text": "Simulation, stochastic processes and distributions.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29\nThe Beta Distribution: An alternative model for simulated tree diameters — 2026-12-29\nComparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots — 2026-12-29\nLeft-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations — 2026-12-29\nInteractive Forest Sampling: Explore two artificial DBH populations and plot-level inference — 2026-12-29"
   },
   {
     "objectID": "explorations/truncated-dbh/index.html",
@@ -207,7 +207,7 @@
     "href": "explorations/truncated-dbh/index.html#reproduce-the-analysis",
     "title": "Left-Truncated Diameter Distributions",
     "section": "Reproduce the analysis",
-    "text": "Reproduce the analysis\n\nOriginal Population 1 tree diameters and Population 2 tree diameters\nMeasured DBH at or above 9.1 cm (CSV), threshold summaries (CSV), and plot-level QMDs (CSV)\nMeasured-plot Welch test (CSV) and truncated model fits (CSV)\nSimulation results (CSV) and simulation summary (CSV)\nComplete analysis script (R)\nArtificial-population and inventory generator (R)\nDemonstration files: complete plot frame, census, selected inventory plot frame, and inventory measurements.\n\nThe scripts use base R. Download the original two DBH data files and analysis script to the same directory, and run Rscript analyze-truncated-dbh.R. Run Rscript generate-artificial-population.R to create the separate artificial forest and inventory demonstration; generation and sampling use distinct fixed seeds.\nCite as: von Grindstein, I., and de Bilder, R. (2026). Left-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations. STOAT. https://stoat.ca/explorations/truncated-dbh/"
+    "text": "Reproduce the analysis\n\nOriginal Population 1 tree diameters and Population 2 tree diameters\nMeasured DBH at or above 9.1 cm (CSV), threshold summaries (CSV), and plot-level QMDs (CSV)\nMeasured-plot Welch test (CSV) and truncated model fits (CSV)\nSimulation results (CSV) and simulation summary (CSV)\nComplete analysis script (R)\nArtificial-population and inventory generator (R)\nDemonstration files: complete plot frame, census, selected inventory plot frame, and inventory measurements.\n\nThe scripts use base R. Download the original two DBH data files and analysis script to the same directory, and run Rscript analyze-truncated-dbh.R. Run Rscript generate-artificial-population.R to create the separate artificial forest and inventory demonstration; generation and sampling use distinct fixed seeds.\nInteractive example: Interactive Forest Sampling.\nCite as: von Grindstein, I., and de Bilder, R. (2026). Left-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations. STOAT. https://stoat.ca/explorations/truncated-dbh/"
   },
   {
     "objectID": "explorations/normal-dbh/index.html",
@@ -263,28 +263,56 @@
     "href": "explorations/normal-dbh/index.html#a-second-population",
     "title": "The Normal Distribution",
     "section": "A second population",
-    "text": "A second population\nTo provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from \\(\\mathcal{N}(29,8^2)\\) cm and use seed 20261230. The seed is unchanged from the initial 25 cm scenario so the updated experiment reuses the candidate plot counts and standardized random draws. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.\n\nSummary of the two separately simulated populations.\n\n\nQuantity\nPopulation 1\nPopulation 2\n\n\n\n\nGenerating mean (cm)\n30\n29\n\n\nGenerating SD (cm)\n10\n8\n\n\nPlots\n50\n50\n\n\nCandidate trees\n1,004\n1,003\n\n\nNegative values deleted\n1\n1\n\n\nRetained trees\n1,003\n1,002\n\n\nMean retained trees per plot\n20.06\n20.04\n\n\nSample mean DBH (cm)\n29.77\n28.81\n\n\nSample SD of DBH (cm)\n10.10\n7.81\n\n\nMinimum DBH (cm)\n2.55\n2.14\n\n\nMaximum DBH (cm)\n61.93\n52.30\n\n\n\n\n\n\n\n\n\nFigure 4: Distribution of the 1,002 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.\n\n\n\nPopulation 2 supplementary files:\n\nTree-level measurements (CSV)\nPlot-level summaries (CSV)\nReproducible R simulation script (R)\n\nThe files for population 1 above remain unchanged.\nRelated exploration: The Beta Distribution: An alternative model for simulated tree diameters.\nRelated comparison: Comparing Quadratic Mean Diameters.\nRelated exploration: Left-Truncated Diameter Distributions.\nCite as: von Grindstein, I., and de Bilder, R. (2026). The Normal Distribution: Simulated tree diameters across 50 forest plots. STOAT. https://stoat.ca/explorations/normal-dbh/"
+    "text": "A second population\nTo provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from \\(\\mathcal{N}(29,8^2)\\) cm and use seed 20261230. The seed is unchanged from the initial 25 cm scenario so the updated experiment reuses the candidate plot counts and standardized random draws. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.\n\nSummary of the two separately simulated populations.\n\n\nQuantity\nPopulation 1\nPopulation 2\n\n\n\n\nGenerating mean (cm)\n30\n29\n\n\nGenerating SD (cm)\n10\n8\n\n\nPlots\n50\n50\n\n\nCandidate trees\n1,004\n1,003\n\n\nNegative values deleted\n1\n1\n\n\nRetained trees\n1,003\n1,002\n\n\nMean retained trees per plot\n20.06\n20.04\n\n\nSample mean DBH (cm)\n29.77\n28.81\n\n\nSample SD of DBH (cm)\n10.10\n7.81\n\n\nMinimum DBH (cm)\n2.55\n2.14\n\n\nMaximum DBH (cm)\n61.93\n52.30\n\n\n\n\n\n\n\n\n\nFigure 4: Distribution of the 1,002 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.\n\n\n\nPopulation 2 supplementary files:\n\nTree-level measurements (CSV)\nPlot-level summaries (CSV)\nReproducible R simulation script (R)\n\nThe files for population 1 above remain unchanged.\nRelated exploration: The Beta Distribution: An alternative model for simulated tree diameters.\nRelated comparison: Comparing Quadratic Mean Diameters.\nRelated exploration: Left-Truncated Diameter Distributions.\nInteractive example: Interactive Forest Sampling.\nCite as: von Grindstein, I., and de Bilder, R. (2026). The Normal Distribution: Simulated tree diameters across 50 forest plots. STOAT. https://stoat.ca/explorations/normal-dbh/"
   },
   {
-    "objectID": "explorations.html",
-    "href": "explorations.html",
-    "title": "Explorations",
+    "objectID": "explorations/beta-dbh/index.html",
+    "href": "explorations/beta-dbh/index.html",
+    "title": "The Beta Distribution",
     "section": "",
-    "text": "Statistical investigations and computational experiments.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29\nThe Beta Distribution: An alternative model for simulated tree diameters — 2026-12-29\nComparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots — 2026-12-29\nLeft-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations — 2026-12-29"
+    "text": "In The Normal Distribution, we generated tree diameters at breast height (DBH) from a normal distribution with a mean of 30 cm and a standard deviation of 10 cm. One negative diameter was deleted. The remaining 1,003 synthetic measurements from 50 plots had a mean of 29.77 cm and a sample standard deviation of 10.10 cm; the observed range was 2.55–61.93 cm.\nCan a beta distribution characterize these same diameters? We use the original retained measurements without generating any additional trees. The appeal of the beta distribution is its flexibility and bounded support: with suitable shape parameters and an appropriate scale it can represent a bell-shaped, asymmetric, or markedly skewed distribution without assigning probability to negative diameters."
   },
   {
-    "objectID": "computing-history.html",
-    "href": "computing-history.html",
-    "title": "Computing History",
+    "objectID": "explorations/beta-dbh/index.html#the-question",
+    "href": "explorations/beta-dbh/index.html#the-question",
+    "title": "The Beta Distribution",
     "section": "",
-    "text": "Historical software, programming languages and personal recollections."
+    "text": "In The Normal Distribution, we generated tree diameters at breast height (DBH) from a normal distribution with a mean of 30 cm and a standard deviation of 10 cm. One negative diameter was deleted. The remaining 1,003 synthetic measurements from 50 plots had a mean of 29.77 cm and a sample standard deviation of 10.10 cm; the observed range was 2.55–61.93 cm.\nCan a beta distribution characterize these same diameters? We use the original retained measurements without generating any additional trees. The appeal of the beta distribution is its flexibility and bounded support: with suitable shape parameters and an appropriate scale it can represent a bell-shaped, asymmetric, or markedly skewed distribution without assigning probability to negative diameters."
   },
   {
-    "objectID": "computing-history.html#essays",
-    "href": "computing-history.html#essays",
-    "title": "Computing History",
-    "section": "Essays",
-    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
+    "objectID": "explorations/beta-dbh/index.html#scaling-the-beta-distribution",
+    "href": "explorations/beta-dbh/index.html#scaling-the-beta-distribution",
+    "title": "The Beta Distribution",
+    "section": "Scaling the beta distribution",
+    "text": "Scaling the beta distribution\nThe usual beta distribution is defined on the unit interval. Let \\(U\\) denote an assumed maximum possible DBH in centimetres and transform each positive diameter \\(D\\) to \\(Y=D/U\\). Then our model is\n\\[Y\\sim\\operatorname{Beta}(\\alpha,\\beta),\\qquad D=UY,\\]\nwith \\(\\alpha&gt;0\\), \\(\\beta&gt;0\\), and \\(0&lt;D&lt;U\\). To express the density on the original DBH scale, we must account for the change of variable:\n\\[f_D(d)=\\frac{1}{U B(\\alpha,\\beta)}\\left(\\frac{d}{U}\\right)^{\\alpha-1}\\left(1-\\frac{d}{U}\\right)^{\\beta-1},\\quad 0&lt;d&lt;U,\\]\nwhere \\(B(\\alpha,\\beta)\\) is the beta function. The density is zero outside the interval. The mean and variance in centimetres and square centimetres are\n\\[E[D]=U\\frac{\\alpha}{\\alpha+\\beta},\\]\n\\[\\operatorname{Var}(D)=U^2\\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)}.\\]\nThe choice of \\(U\\) is fundamental. Using the observed minimum and maximum as fitted bounds would place extreme observations exactly on the endpoints and make the likelihood problematic for common beta shapes. More importantly, the largest tree in a sample is not necessarily the largest tree possible in a population. Instead, we use zero as a fixed lower bound and compare five illustrative upper bounds: 65, 70, 80, 100, and 150 cm. Each exceeds the observed maximum; none is asserted to be a biological limit."
+  },
+  {
+    "objectID": "explorations/beta-dbh/index.html#estimating-the-shape-parameters",
+    "href": "explorations/beta-dbh/index.html#estimating-the-shape-parameters",
+    "title": "The Beta Distribution",
+    "section": "Estimating the shape parameters",
+    "text": "Estimating the shape parameters\nFor a given \\(U\\), the method of moments provides a useful starting point. With \\(m\\) the sample mean of \\(Y\\) and \\(v\\) its empirical variance calculated with divisor \\(n\\),\n\\[k=\\frac{m(1-m)}{v}-1,\\qquad \\widehat{\\alpha}_{\\rm MOM}=mk,\\qquad \\widehat{\\beta}_{\\rm MOM}=(1-m)k.\\]\nWe then obtain maximum-likelihood estimates using numerical optimization in R. The log-likelihood for DBH in centimetres is\n\\[\\ell(\\alpha,\\beta)=\\sum_{j=1}^{n}\\log f_{\\rm Beta}(d_j/U;\\alpha,\\beta)-n\\log U.\\]\nThe last term is essential when comparing upper bounds or comparing the scaled beta with another distribution on the original measurement scale. For \\(U=65\\) cm, the moment estimates are \\(\\alpha=4.258\\), \\(\\beta=5.040\\), and the maximum-likelihood estimates are \\(\\alpha=4.115\\), \\(\\beta=4.878\\). Both parameters exceed one, giving a unimodal, slightly right-skewed density."
+  },
+  {
+    "objectID": "explorations/beta-dbh/index.html#comparing-the-fitted-distributions",
+    "href": "explorations/beta-dbh/index.html#comparing-the-fitted-distributions",
+    "title": "The Beta Distribution",
+    "section": "Comparing the fitted distributions",
+    "text": "Comparing the fitted distributions\nThe simulation’s known generating mechanism suggests two useful reference models: an ordinary normal with fitted mean and standard deviation and a normal distribution fitted conditional on DBH being nonnegative. The latter is the correct parametric family for the way the retained measurements were produced. We do not fix either reference model at its generating parameter values; each has two fitted parameters.\n\nMaximum-likelihood fits to the same 1,003 DBH measurements. Lower AIC indicates a better relative fit. Fitted mean and SD for the truncated normal describe the retained distribution, rather than its latent untruncated normal. AIC is conditional on each specified beta upper bound and uses two fitted parameters per model.\n\n\n\n\n\n\n\n\n\n\n\n\nModel\nUpper bound (cm)\n\\(\\hat\\alpha\\)\n\\(\\hat\\beta\\)\nFitted mean (cm)\nFitted SD (cm)\nAIC\n\\(\\Delta\\) AIC\n\n\n\n\nLeft-truncated normal\n—\n—\n—\n29.77\n10.09\n7484.34\n0.00\n\n\nOrdinary normal\n—\n—\n—\n29.77\n10.09\n7487.69\n3.35\n\n\nScaled beta\n65\n4.115\n4.878\n29.74\n10.24\n7496.63\n12.28\n\n\nScaled beta\n70\n4.416\n5.990\n29.71\n10.24\n7496.98\n12.63\n\n\nScaled beta\n80\n4.846\n8.214\n29.69\n10.31\n7504.81\n20.46\n\n\nScaled beta\n100\n5.387\n12.760\n29.68\n10.44\n7519.45\n35.11\n\n\nScaled beta\n150\n6.045\n24.480\n29.70\n10.65\n7539.63\n55.29\n\n\n\nThe 65 cm scaled beta reproduces the sample mean and dispersion quite closely, but slightly flattens the peak of the density relative to the left-truncated normal. Although the 65 cm and 70 cm fits are almost indistinguishable in AIC, both have an AIC about 12 points higher than the left-truncated normal.\n\n\n\n\n\n\nFigure 1: Histogram of the same 1,003 observed DBH values, with the fitted scaled beta (upper bound 65 cm) and the fitted left-truncated normal density.\n\n\n\n\nQuantile–quantile comparison\n\n\n\n\n\n\nFigure 2: Q–Q plots for the scaled beta with 65 cm upper bound and the left-truncated normal model, using fitted quantiles and the same ordered DBH measurements. The dashed lines are identity lines.\n\n\n\nBoth models fit the central quantiles reasonably well. The beta distribution shows more pronounced discrepancies in the lower and upper tails. The maximum absolute differences between the empirical and fitted cumulative distribution functions (Kolmogorov–Smirnov distances) are 0.0245 for the 65 cm beta and 0.0137 for the left-truncated normal. These are descriptive, in-sample discrepancies, not hypothesis-test \\(p\\)-values; parameters were estimated from the same observations.\n\n\nSensitivity to the upper bound\n\n\n\n\n\n\nFigure 3: AIC differences relative to the left-truncated normal for each illustrative beta upper bound. The horizontal line indicates the best-fitting reference model.\n\n\n\nAs the assumed upper bound increases, the distribution has to become increasingly asymmetric to accommodate a mean near 30 cm. Model fit deteriorates. The smallest AIC among the examined beta models occurs at 65 cm, but that does not establish a maximum attainable tree diameter of 65 cm. These bounds were compared after inspection of the data; the comparison of fixed-bound AICs is exploratory and does not include a penalty for selecting an upper bound from the grid. No upper endpoint has been estimated as a third parameter."
+  },
+  {
+    "objectID": "explorations/beta-dbh/index.html#what-does-this-tell-us",
+    "href": "explorations/beta-dbh/index.html#what-does-this-tell-us",
+    "title": "The Beta Distribution",
+    "section": "What does this tell us?",
+    "text": "What does this tell us?\nA scaled beta distribution could be useful when the lower and upper bounds of a forestry measurement are independently justified. Its flexibility also makes it a useful descriptive model for variables such as relative crown length or canopy cover, which naturally lie between zero and one. For DBH, however, imposing a finite upper limit without independent justification introduces an additional assumption. In this particular experiment, the left-truncated normal provides a better fit and is consistent with the known data-generating mechanism.\nThis is a demonstration of pooled, tree-level distribution fitting in a synthetic dataset with no simulated plot effects. A real forestry analysis should consider plot-level dependence, species, stand age, sampling design, and the possibility of other distributions (for example, Weibull or gamma) before interpreting the fit biologically."
+  },
+  {
+    "objectID": "explorations/beta-dbh/index.html#reproduce-the-analysis",
+    "href": "explorations/beta-dbh/index.html#reproduce-the-analysis",
+    "title": "The Beta Distribution",
+    "section": "Reproduce the analysis",
+    "text": "Reproduce the analysis\n\nOriginal tree-level DBH data (CSV)\nOriginal plot summaries (CSV)\nModel estimates and fit statistics (CSV)\nComplete R fitting and plotting script (R)\n\nDownload the tree-level file and the script to the same directory and run Rscript fit-beta.R, or supply the path to the tree-level CSV as a command-line argument. The script uses base R only.\nRelated exploration: Left-Truncated Diameter Distributions.\nCite as: von Grindstein, I., and de Bilder, R. (2026). The Beta Distribution: An alternative model for simulated tree diameters. STOAT. https://stoat.ca/explorations/beta-dbh/"
   },
   {
     "objectID": "computing-history/from-textform-to-quarto.html",
@@ -392,53 +420,39 @@
     "text": "Bibliography and online resources\nApple. (2002, January 7). Apple Unveils the New iMac. https://www.apple.com/newsroom/2002/01/07Apple-Unveils-the-New-iMac/\nRichard E. Bellman. Wikipedia. https://en.wikipedia.org/wiki/Richard_E._Bellman\nGeorge Dantzig. Wikipedia. https://en.wikipedia.org/wiki/George_Dantzig\nDonald Knuth. Wikipedia. https://en.wikipedia.org/wiki/Donald_Knuth\nJohn Tukey. Wikipedia. https://en.wikipedia.org/wiki/John_Tukey\nEdward Tufte. Wikipedia. https://en.wikipedia.org/wiki/Edward_Tufte\nCite as: de Bilder, R. (2026). From TEXTFORM to Quarto: Forty-six years of scientific computing. STOAT. https://stoat.ca/computing-history/from-textform-to-quarto.html"
   },
   {
-    "objectID": "explorations/beta-dbh/index.html",
-    "href": "explorations/beta-dbh/index.html",
-    "title": "The Beta Distribution",
+    "objectID": "computing-history.html",
+    "href": "computing-history.html",
+    "title": "Computing History",
     "section": "",
-    "text": "In The Normal Distribution, we generated tree diameters at breast height (DBH) from a normal distribution with a mean of 30 cm and a standard deviation of 10 cm. One negative diameter was deleted. The remaining 1,003 synthetic measurements from 50 plots had a mean of 29.77 cm and a sample standard deviation of 10.10 cm; the observed range was 2.55–61.93 cm.\nCan a beta distribution characterize these same diameters? We use the original retained measurements without generating any additional trees. The appeal of the beta distribution is its flexibility and bounded support: with suitable shape parameters and an appropriate scale it can represent a bell-shaped, asymmetric, or markedly skewed distribution without assigning probability to negative diameters."
+    "text": "Historical software, programming languages and personal recollections."
   },
   {
-    "objectID": "explorations/beta-dbh/index.html#the-question",
-    "href": "explorations/beta-dbh/index.html#the-question",
-    "title": "The Beta Distribution",
+    "objectID": "computing-history.html#essays",
+    "href": "computing-history.html#essays",
+    "title": "Computing History",
+    "section": "Essays",
+    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
+  },
+  {
+    "objectID": "explorations.html",
+    "href": "explorations.html",
+    "title": "Explorations",
     "section": "",
-    "text": "In The Normal Distribution, we generated tree diameters at breast height (DBH) from a normal distribution with a mean of 30 cm and a standard deviation of 10 cm. One negative diameter was deleted. The remaining 1,003 synthetic measurements from 50 plots had a mean of 29.77 cm and a sample standard deviation of 10.10 cm; the observed range was 2.55–61.93 cm.\nCan a beta distribution characterize these same diameters? We use the original retained measurements without generating any additional trees. The appeal of the beta distribution is its flexibility and bounded support: with suitable shape parameters and an appropriate scale it can represent a bell-shaped, asymmetric, or markedly skewed distribution without assigning probability to negative diameters."
+    "text": "Statistical investigations and computational experiments.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29\nThe Beta Distribution: An alternative model for simulated tree diameters — 2026-12-29\nComparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots — 2026-12-29\nLeft-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations — 2026-12-29\nInteractive Forest Sampling: Explore two artificial DBH populations and plot-level inference — 2026-12-29"
   },
   {
-    "objectID": "explorations/beta-dbh/index.html#scaling-the-beta-distribution",
-    "href": "explorations/beta-dbh/index.html#scaling-the-beta-distribution",
-    "title": "The Beta Distribution",
-    "section": "Scaling the beta distribution",
-    "text": "Scaling the beta distribution\nThe usual beta distribution is defined on the unit interval. Let \\(U\\) denote an assumed maximum possible DBH in centimetres and transform each positive diameter \\(D\\) to \\(Y=D/U\\). Then our model is\n\\[Y\\sim\\operatorname{Beta}(\\alpha,\\beta),\\qquad D=UY,\\]\nwith \\(\\alpha&gt;0\\), \\(\\beta&gt;0\\), and \\(0&lt;D&lt;U\\). To express the density on the original DBH scale, we must account for the change of variable:\n\\[f_D(d)=\\frac{1}{U B(\\alpha,\\beta)}\\left(\\frac{d}{U}\\right)^{\\alpha-1}\\left(1-\\frac{d}{U}\\right)^{\\beta-1},\\quad 0&lt;d&lt;U,\\]\nwhere \\(B(\\alpha,\\beta)\\) is the beta function. The density is zero outside the interval. The mean and variance in centimetres and square centimetres are\n\\[E[D]=U\\frac{\\alpha}{\\alpha+\\beta},\\]\n\\[\\operatorname{Var}(D)=U^2\\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)}.\\]\nThe choice of \\(U\\) is fundamental. Using the observed minimum and maximum as fitted bounds would place extreme observations exactly on the endpoints and make the likelihood problematic for common beta shapes. More importantly, the largest tree in a sample is not necessarily the largest tree possible in a population. Instead, we use zero as a fixed lower bound and compare five illustrative upper bounds: 65, 70, 80, 100, and 150 cm. Each exceeds the observed maximum; none is asserted to be a biological limit."
+    "objectID": "explorations/interactive-sampling/index.html",
+    "href": "explorations/interactive-sampling/index.html",
+    "title": "Interactive Forest Sampling",
+    "section": "",
+    "text": "Change the generating distributions, the sampling intensity, or the minimum diameter. Each simulated population contains an independent set of plots, with Poisson-distributed candidate tree counts and normal candidate diameters. Negative candidates are deleted, and only trees meeting the inventory threshold are measured. The same seed keeps the underlying random draws stable as parameters change; choose New sample for an independent draw."
   },
   {
-    "objectID": "explorations/beta-dbh/index.html#estimating-the-shape-parameters",
-    "href": "explorations/beta-dbh/index.html#estimating-the-shape-parameters",
-    "title": "The Beta Distribution",
-    "section": "Estimating the shape parameters",
-    "text": "Estimating the shape parameters\nFor a given \\(U\\), the method of moments provides a useful starting point. With \\(m\\) the sample mean of \\(Y\\) and \\(v\\) its empirical variance calculated with divisor \\(n\\),\n\\[k=\\frac{m(1-m)}{v}-1,\\qquad \\widehat{\\alpha}_{\\rm MOM}=mk,\\qquad \\widehat{\\beta}_{\\rm MOM}=(1-m)k.\\]\nWe then obtain maximum-likelihood estimates using numerical optimization in R. The log-likelihood for DBH in centimetres is\n\\[\\ell(\\alpha,\\beta)=\\sum_{j=1}^{n}\\log f_{\\rm Beta}(d_j/U;\\alpha,\\beta)-n\\log U.\\]\nThe last term is essential when comparing upper bounds or comparing the scaled beta with another distribution on the original measurement scale. For \\(U=65\\) cm, the moment estimates are \\(\\alpha=4.258\\), \\(\\beta=5.040\\), and the maximum-likelihood estimates are \\(\\alpha=4.115\\), \\(\\beta=4.878\\). Both parameters exceed one, giving a unimodal, slightly right-skewed density."
-  },
-  {
-    "objectID": "explorations/beta-dbh/index.html#comparing-the-fitted-distributions",
-    "href": "explorations/beta-dbh/index.html#comparing-the-fitted-distributions",
-    "title": "The Beta Distribution",
-    "section": "Comparing the fitted distributions",
-    "text": "Comparing the fitted distributions\nThe simulation’s known generating mechanism suggests two useful reference models: an ordinary normal with fitted mean and standard deviation and a normal distribution fitted conditional on DBH being nonnegative. The latter is the correct parametric family for the way the retained measurements were produced. We do not fix either reference model at its generating parameter values; each has two fitted parameters.\n\nMaximum-likelihood fits to the same 1,003 DBH measurements. Lower AIC indicates a better relative fit. Fitted mean and SD for the truncated normal describe the retained distribution, rather than its latent untruncated normal. AIC is conditional on each specified beta upper bound and uses two fitted parameters per model.\n\n\n\n\n\n\n\n\n\n\n\n\nModel\nUpper bound (cm)\n\\(\\hat\\alpha\\)\n\\(\\hat\\beta\\)\nFitted mean (cm)\nFitted SD (cm)\nAIC\n\\(\\Delta\\) AIC\n\n\n\n\nLeft-truncated normal\n—\n—\n—\n29.77\n10.09\n7484.34\n0.00\n\n\nOrdinary normal\n—\n—\n—\n29.77\n10.09\n7487.69\n3.35\n\n\nScaled beta\n65\n4.115\n4.878\n29.74\n10.24\n7496.63\n12.28\n\n\nScaled beta\n70\n4.416\n5.990\n29.71\n10.24\n7496.98\n12.63\n\n\nScaled beta\n80\n4.846\n8.214\n29.69\n10.31\n7504.81\n20.46\n\n\nScaled beta\n100\n5.387\n12.760\n29.68\n10.44\n7519.45\n35.11\n\n\nScaled beta\n150\n6.045\n24.480\n29.70\n10.65\n7539.63\n55.29\n\n\n\nThe 65 cm scaled beta reproduces the sample mean and dispersion quite closely, but slightly flattens the peak of the density relative to the left-truncated normal. Although the 65 cm and 70 cm fits are almost indistinguishable in AIC, both have an AIC about 12 points higher than the left-truncated normal.\n\n\n\n\n\n\nFigure 1: Histogram of the same 1,003 observed DBH values, with the fitted scaled beta (upper bound 65 cm) and the fitted left-truncated normal density.\n\n\n\n\nQuantile–quantile comparison\n\n\n\n\n\n\nFigure 2: Q–Q plots for the scaled beta with 65 cm upper bound and the left-truncated normal model, using fitted quantiles and the same ordered DBH measurements. The dashed lines are identity lines.\n\n\n\nBoth models fit the central quantiles reasonably well. The beta distribution shows more pronounced discrepancies in the lower and upper tails. The maximum absolute differences between the empirical and fitted cumulative distribution functions (Kolmogorov–Smirnov distances) are 0.0245 for the 65 cm beta and 0.0137 for the left-truncated normal. These are descriptive, in-sample discrepancies, not hypothesis-test \\(p\\)-values; parameters were estimated from the same observations.\n\n\nSensitivity to the upper bound\n\n\n\n\n\n\nFigure 3: AIC differences relative to the left-truncated normal for each illustrative beta upper bound. The horizontal line indicates the best-fitting reference model.\n\n\n\nAs the assumed upper bound increases, the distribution has to become increasingly asymmetric to accommodate a mean near 30 cm. Model fit deteriorates. The smallest AIC among the examined beta models occurs at 65 cm, but that does not establish a maximum attainable tree diameter of 65 cm. These bounds were compared after inspection of the data; the comparison of fixed-bound AICs is exploratory and does not include a penalty for selecting an upper bound from the grid. No upper endpoint has been estimated as a third parameter."
-  },
-  {
-    "objectID": "explorations/beta-dbh/index.html#what-does-this-tell-us",
-    "href": "explorations/beta-dbh/index.html#what-does-this-tell-us",
-    "title": "The Beta Distribution",
-    "section": "What does this tell us?",
-    "text": "What does this tell us?\nA scaled beta distribution could be useful when the lower and upper bounds of a forestry measurement are independently justified. Its flexibility also makes it a useful descriptive model for variables such as relative crown length or canopy cover, which naturally lie between zero and one. For DBH, however, imposing a finite upper limit without independent justification introduces an additional assumption. In this particular experiment, the left-truncated normal provides a better fit and is consistent with the known data-generating mechanism.\nThis is a demonstration of pooled, tree-level distribution fitting in a synthetic dataset with no simulated plot effects. A real forestry analysis should consider plot-level dependence, species, stand age, sampling design, and the possibility of other distributions (for example, Weibull or gamma) before interpreting the fit biologically."
-  },
-  {
-    "objectID": "explorations/beta-dbh/index.html#reproduce-the-analysis",
-    "href": "explorations/beta-dbh/index.html#reproduce-the-analysis",
-    "title": "The Beta Distribution",
-    "section": "Reproduce the analysis",
-    "text": "Reproduce the analysis\n\nOriginal tree-level DBH data (CSV)\nOriginal plot summaries (CSV)\nModel estimates and fit statistics (CSV)\nComplete R fitting and plotting script (R)\n\nDownload the tree-level file and the script to the same directory and run Rscript fit-beta.R, or supply the path to the tree-level CSV as a command-line argument. The script uses base R only.\nRelated exploration: Left-Truncated Diameter Distributions.\nCite as: von Grindstein, I., and de Bilder, R. (2026). The Beta Distribution: An alternative model for simulated tree diameters. STOAT. https://stoat.ca/explorations/beta-dbh/"
+    "objectID": "explorations/interactive-sampling/index.html#what-is-being-tested",
+    "href": "explorations/interactive-sampling/index.html#what-is-being-tested",
+    "title": "Interactive Forest Sampling",
+    "section": "What is being tested?",
+    "text": "What is being tested?\nThe quadratic mean diameter in each nonempty measured plot is \\(D_q=\\sqrt{\\sum d_j^2/n}\\). The two-sample Welch test compares the arithmetic mean of those plot-level QMDs across populations; it does not compare individual trees as independent plot replicates. A plot with no eligible trees has undefined QMD and is excluded from that test, but remains in the plot download. Thus the estimand is mean QMD among plots containing at least one eligible tree. With small or severely truncated samples, the Welch approximation may be unreliable.\nThe browser uses its own deterministic pseudorandom number generator, rather than R’s generator, so the default inputs match the current fixed-data experiment but the realised samples differ. Simulations and the CSV downloads are generated entirely in your browser. The default means are 30 and 29 cm, with standard deviations 10 and 8 cm.\nRelated explorations: The Normal Distribution, Comparing Quadratic Mean Diameters, and Left-Truncated Diameter Distributions."
   },
   {
     "objectID": "explorations/qmd-t-test/index.html",
@@ -480,7 +494,7 @@
     "href": "explorations/qmd-t-test/index.html#reproduce-the-analysis",
     "title": "Comparing Quadratic Mean Diameters",
     "section": "Reproduce the analysis",
-    "text": "Reproduce the analysis\n\nPopulation 1 tree diameters (CSV)\nPopulation 2 tree diameters (CSV)\nQMD for each of the 100 plots (CSV)\nPopulation summaries (CSV)\nWelch test results (CSV)\nIllustrative beta likelihood-ratio test results (CSV)\nComplete R script\n\nDownload the script and both tree-level CSVs into one directory, then run Rscript compare-qmd.R with base R.\nRelated exploration: Left-Truncated Diameter Distributions.\nCite as: von Grindstein, I., and de Bilder, R. (2026). Comparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots. STOAT. https://stoat.ca/explorations/qmd-t-test/"
+    "text": "Reproduce the analysis\n\nPopulation 1 tree diameters (CSV)\nPopulation 2 tree diameters (CSV)\nQMD for each of the 100 plots (CSV)\nPopulation summaries (CSV)\nWelch test results (CSV)\nIllustrative beta likelihood-ratio test results (CSV)\nComplete R script\n\nDownload the script and both tree-level CSVs into one directory, then run Rscript compare-qmd.R with base R.\nRelated exploration: Left-Truncated Diameter Distributions.\nInteractive example: Interactive Forest Sampling.\nCite as: von Grindstein, I., and de Bilder, R. (2026). Comparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots. STOAT. https://stoat.ca/explorations/qmd-t-test/"
   },
   {
     "objectID": "reproducibility.html",
@@ -648,6 +662,6 @@
     "href": "visualization.html",
     "title": "Visualization",
     "section": "",
-    "text": "Statistical graphics and graphical experiments.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29\nThe Beta Distribution: An alternative model for simulated tree diameters — 2026-12-29\nComparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots — 2026-12-29\nLeft-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations — 2026-12-29"
+    "text": "Statistical graphics and graphical experiments.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29\nThe Beta Distribution: An alternative model for simulated tree diameters — 2026-12-29\nComparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots — 2026-12-29\nLeft-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations — 2026-12-29\nInteractive Forest Sampling: Explore two artificial DBH populations and plot-level inference — 2026-12-29"
   }
 ]
