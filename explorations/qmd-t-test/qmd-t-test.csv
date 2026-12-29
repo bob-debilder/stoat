@@ -1,0 +1,2 @@
+"test","comparison","mean_difference_cm","standard_error_cm","t_statistic","degrees_of_freedom","p_value","confidence_level","ci_lower_cm","ci_upper_cm"
+"Welch two-sample t-test","Population 1 - Population 2",5.34941994497015,0.412212397995874,12.9773387966456,90.1306319271742,2.45110087232932e-22,0.95,4.53050423870457,6.16833565123574
