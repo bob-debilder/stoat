@@ -18,6 +18,8 @@ other-links:
 
 **Online edition:** <https://stoat.ca/reproducibility/the-reproducible-desktop.html>
 
+**Revision date:** 2026-12-28
+
 [All STOAT essays](https://stoat.ca/essays.html)
 
 *STOAT: Statistical Tools, Optimization and Theory*

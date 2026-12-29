@@ -12,6 +12,8 @@ format-links:
 
 **Online edition:** <https://stoat.ca/computing-history/from-textform-to-quarto.html>
 
+**Revision date:** 2026-12-28
+
 [All STOAT essays](https://stoat.ca/essays.html)
 
 ## The mainframe years
