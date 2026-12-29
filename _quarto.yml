@@ -6,6 +6,8 @@ project:
     - downloads/the-reproducible-desktop.pdf
     - downloads/from-an-empty-directory-to-stoat.pdf
     - downloads/stoat-reproducible-desktop.zip
+    - explorations/normal-dbh/*.csv
+    - explorations/normal-dbh/*.R
     - CNAME
 website:
   title: STOAT

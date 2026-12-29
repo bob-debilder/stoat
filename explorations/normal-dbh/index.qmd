@@ -1,0 +1,98 @@
+---
+title: "The Normal Distribution"
+subtitle: "Simulated tree diameters across 50 forest plots"
+author: "Igor von Grindstein and Robbert de Bilder"
+date: 2026-12-29
+toc: true
+---
+
+## The experiment
+
+Diameter at breast height (DBH) is a familiar forest measurement. For this exploration, we simulate DBH in centimetres for trees in 50 hypothetical forest plots. These are synthetic observations, not measurements from a real forest.
+
+We assume there are about 20 trees per plot, with independent tree diameters drawn from a normal distribution with mean 30 cm and standard deviation 10 cm. Since a real tree cannot have a negative diameter, we delete any candidate tree with a negative simulated DBH. Deleted trees are not replaced.
+
+## Simulation design
+
+For plot $i=1,\ldots,50$, independently generate the initial tree count
+
+$$N_i \sim \operatorname{Poisson}(20).$$
+
+For each candidate tree $j$ within that plot, generate
+
+$$D_{ij} \sim \mathcal{N}(30,10^2),$$
+
+where the second parameter is the variance, in square centimetres. Retain a record if $D_{ij}\geq 0$. All trees share the same generating distribution; no plot effects, spatial autocorrelation, or measurement error are simulated. Tree IDs are unique within their plot and are not renumbered after deletion.
+
+The experiment uses R's `set.seed(20261229)` for reproducibility. The core calculation is:
+
+```{.r}
+set.seed(20261229)
+n <- rpois(50, lambda = 20)
+dbh <- rnorm(sum(n), mean = 30, sd = 10)
+keep <- dbh >= 0
+```
+
+The complete script also assigns plot and tree identifiers, creates plot summaries, and produces the figures.
+
+## Results
+
+| Quantity | Value |
+|:---|---:|
+| Number of plots | 50 |
+| Candidate trees | 1,004 |
+| Deleted negative DBH values | 1 |
+| Retained trees | 1,003 |
+| Mean retained tree count per plot | 20.06 |
+| Range of retained tree counts per plot | 10–30 |
+| Mean DBH | 29.77 cm |
+| Sample standard deviation of DBH | 10.10 cm |
+| Minimum DBH | 2.55 cm |
+| Maximum DBH | 61.93 cm |
+
+: Summary of one reproducible simulation.
+
+The single deleted tree occurred in plot P09. The sampling unit for the distribution analysis is the individual retained tree; the plot summaries preserve the grouping of measurements.
+
+![Histogram of the 1,003 retained tree diameters, using 5 cm classes, with the generating normal density overlaid. The vertical dotted line indicates the deletion threshold at zero; the dashed line indicates the sample mean.](figures/dbh-histogram.png){#fig-dbh-histogram}
+
+Despite the finite sample and deletion of a negative value, the distribution closely resembles the generating bell-shaped normal curve.
+
+![Normal quantile–quantile plot of the retained diameters against the generating normal distribution. The dashed line is the identity line.](figures/dbh-qq.png){#fig-dbh-qq}
+
+The Q–Q plot shows close agreement over most of the distribution, with some deviations in the tails. The very lowest theoretical quantiles can be negative, but the corresponding retained observations cannot be.
+
+## Variation among plots
+
+The plot means range from 23.12 to 33.57 cm. Even though the tree-level parameters are identical across plots, means fluctuate because the number of trees is finite and varies from plot to plot. Under the untruncated normal model, the standard deviation of a mean of $n$ independent trees is $10/\sqrt{n}$ cm: about 2.24 cm when $n=20$.
+
+![Mean DBH for all 50 simulated plots. The pale vertical lines show a pointwise approximate 95% sampling band under the original normal model, using each plot's retained tree count; they are not confidence intervals estimated from the measurements. The dashed line is the generating mean of 30 cm.](figures/dbh-plot-means.png){#fig-dbh-plot-means}
+
+## Are the retained diameters actually normal?
+
+Strictly speaking, no. A normal random variable can take any real value. Deleting values below zero produces a **left-truncated normal distribution**, not an ordinary normal distribution. For the parameters chosen here,
+
+$$P(D<0)=\Phi\left(\frac{0-30}{10}\right)=\Phi(-3)\approx 0.001350,$$
+
+where $\Phi$ is the standard normal cumulative distribution function. About 0.135% of candidate diameters are expected to be negative: approximately 1.35 deletions per 1,000 candidate trees.
+
+The theoretical effect of truncation at zero is small because zero lies three standard deviations below the generating mean.
+
+| Statistic | Generating normal | Truncated normal | Simulated retained sample |
+|:---|---:|---:|---:|
+| Mean (cm) | 30.000 | 30.044 | 29.766 |
+| Standard deviation (cm) | 10.000 | 9.933 | 10.097 |
+
+The retained sample can differ from either theoretical distribution because of ordinary sampling variation. The discrepancy in this simulation should not be interpreted as evidence of an underlying forest process. Real forests need not follow a normal DBH distribution, and tree size within a plot need not be independent.
+
+## Reproduce the experiment
+
+All data and code are available below. The tree-level file contains only retained observations. The plot-level file includes all 50 plots, initial and retained tree counts, the number deleted, and means and standard deviations calculated from retained DBH values. Values in the files retain simulation precision; displayed summaries are rounded.
+
+- [Tree-level measurements (CSV)](dbh-tree-data.csv)
+- [Plot-level summaries (CSV)](dbh-plot-summary.csv)
+- [Complete R simulation and plotting script (R)](simulate-dbh.R)
+
+Run `Rscript simulate-dbh.R` in the script's directory to recreate the data and figures using base R.
+
+**Cite as:** von Grindstein, I., and de Bilder, R. (2026). *The Normal Distribution: Simulated tree diameters across 50 forest plots*. STOAT. <https://stoat.ca/explorations/normal-dbh/>
