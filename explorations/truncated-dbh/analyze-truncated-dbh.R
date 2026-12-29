@@ -90,7 +90,7 @@ set.seed(20261231)
 B <- 200L
 out <- vector('list',B*2L*(length(models)+1L)); k <- 0L
 for(rep in seq_len(B)) for(g in 1:2) {
-  counts <- rpois(50,20); x <- rnorm(sum(counts),c(30,25)[g],c(10,8)[g]); x <- x[x>=0]; y <- x[x>=L]
+  counts <- rpois(50,20); x <- rnorm(sum(counts),c(30,29)[g],c(10,8)[g]); x <- x[x>=0]; y <- x[x>=L]
   truth <- qmd(x); frac <- mean(x<L)
   for(model in c('Naive measured', models)) {
     r <- if(model=='Naive measured') data.frame(recovered_qmd_cm=qmd(y),estimated_fraction_below_threshold=0) else fit_one(model,y)

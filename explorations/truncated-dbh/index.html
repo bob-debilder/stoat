@@ -264,7 +264,7 @@ window.Quarto = {
 <section id="the-inventory-problem" class="level2">
 <h2 class="anchored" data-anchor-id="the-inventory-problem">The inventory problem</h2>
 <p>In a forest inventory, a minimum diameter threshold determines which trees are measured. Here we suppose trees with DBH below 9.1 cm are not measured at all. These observations are <strong>left-truncated</strong>, not left-censored: the measurement records contain no information about the individual excluded trees or their number. A tally of excluded stems, if available, would provide additional information and require a different likelihood.</p>
-<p>We return to the two artificial populations in <a href="../../explorations/normal-dbh/index.html">The Normal Distribution</a>, each comprising 50 independently simulated plots with approximately 20 trees per plot. Their latent normal distributions had means of 30 and 25 cm, and standard deviations of 10 and 8 cm. Negative candidate diameters were already removed. The complete positive-diameter samples are retained as validation truth; we then create separate inventory records by concealing every tree with DBH below 9.1 cm. The excluded values and counts are not supplied to the model fitting procedure.</p>
+<p>We return to the two artificial populations in <a href="../../explorations/normal-dbh/index.html">The Normal Distribution</a>, each comprising 50 independently simulated plots with approximately 20 trees per plot. Their latent normal distributions had means of 30 and 29 cm, and standard deviations of 10 and 8 cm. Negative candidate diameters were already removed. The complete positive-diameter samples are retained as validation truth; we then create separate inventory records by concealing every tree with DBH below 9.1 cm. The excluded values and counts are not supplied to the model fitting procedure.</p>
 </section>
 <section id="what-does-the-threshold-change" class="level2">
 <h2 class="anchored" data-anchor-id="what-does-the-threshold-change">What does the threshold change?</h2>
@@ -280,56 +280,56 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;">Complete positive trees</td>
 <td style="text-align: right;">1,003</td>
-<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,002</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Measured trees at DBH ≥ 9.1 cm</td>
 <td style="text-align: right;">988</td>
-<td style="text-align: right;">979</td>
+<td style="text-align: right;">993</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Unmeasured smaller trees</td>
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">21</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Percentage unmeasured</td>
 <td style="text-align: right;">1.50%</td>
-<td style="text-align: right;">2.10%</td>
+<td style="text-align: right;">0.90%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Complete-sample mean DBH (cm)</td>
 <td style="text-align: right;">29.77</td>
-<td style="text-align: right;">24.86</td>
+<td style="text-align: right;">28.81</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Measured-sample mean DBH (cm)</td>
 <td style="text-align: right;">30.13</td>
-<td style="text-align: right;">25.26</td>
+<td style="text-align: right;">29.01</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Complete-sample QMD, pooled trees (cm)</td>
 <td style="text-align: right;">31.43</td>
-<td style="text-align: right;">26.03</td>
+<td style="text-align: right;">29.85</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Measured-sample QMD, pooled trees (cm)</td>
 <td style="text-align: right;">31.66</td>
-<td style="text-align: right;">26.29</td>
+<td style="text-align: right;">29.97</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Mean of complete plot QMDs (cm)</td>
 <td style="text-align: right;">31.27</td>
-<td style="text-align: right;">25.92</td>
+<td style="text-align: right;">29.74</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Mean of measured plot QMDs (cm)</td>
 <td style="text-align: right;">31.52</td>
-<td style="text-align: right;">26.20</td>
+<td style="text-align: right;">29.87</td>
 </tr>
 </tbody>
 </table>
-<p>The threshold increases mean diameter and QMD because the smallest trees are excluded. All 100 plots have at least one measured tree. If the objective is comparison of trees <strong>at or above the threshold</strong>, Welch’s t-test on the measured plot QMDs, with a common inventory threshold, is a suitable analysis. The result is a difference of 5.324 cm (Population 1 minus Population 2), <span class="math inline">\(t=12.866\)</span>, 94.723 degrees of freedom, and <span class="math inline">\(p=1.66\times10^{-22}\)</span>. The 95% confidence interval is 4.503–6.146 cm. This tests the expected plot QMD for <em>eligible</em> trees, not all trees. See <a href="../../explorations/qmd-t-test/index.html">Comparing Quadratic Mean Diameters</a> for the unfiltered comparison.</p>
+<p>The threshold increases mean diameter and QMD because the smallest trees are excluded. All 100 plots have at least one measured tree. If the objective is comparison of trees <strong>at or above the threshold</strong>, Welch’s t-test on the measured plot QMDs, with a common inventory threshold, is a suitable analysis. The result is a difference of 1.649 cm (Population 1 minus Population 2), <span class="math inline">\(t=4.040\)</span>, 93.501 degrees of freedom, and <span class="math inline">\(p=1.10\times10^{-4}\)</span>. The 95% confidence interval is 0.838–2.459 cm. This tests the expected plot QMD for <em>eligible</em> trees, not all trees. See <a href="../../explorations/qmd-t-test/index.html">Comparing Quadratic Mean Diameters</a> for the unfiltered comparison.</p>
 <p>If the objective is to recover the diameter distribution of <strong>all positive-diameter trees</strong>, a different estimand and method are required. In the following fits, QMD denotes the root-mean-square diameter of the complete tree population, <span class="math inline">\(\sqrt{E[D^2]}\)</span>, not the unweighted average of plot QMDs. They are distinct quantities.</p>
 </section>
 <section id="fitting-a-truncated-distribution" class="level2">
@@ -364,54 +364,54 @@ window.Quarto = {
 <td style="text-align: left;">Complete sample (validation truth)</td>
 <td style="text-align: right;">31.431</td>
 <td style="text-align: right;">1.50%</td>
-<td style="text-align: right;">26.032</td>
-<td style="text-align: right;">2.10%</td>
+<td style="text-align: right;">29.846</td>
+<td style="text-align: right;">0.90%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Naive measured sample</td>
 <td style="text-align: right;">31.660</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">26.293</td>
+<td style="text-align: right;">29.974</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Positive normal</td>
 <td style="text-align: right;">31.325</td>
 <td style="text-align: right;">2.20%</td>
-<td style="text-align: right;">26.051</td>
-<td style="text-align: right;">1.97%</td>
+<td style="text-align: right;">29.904</td>
+<td style="text-align: right;">0.49%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Weibull</td>
 <td style="text-align: right;">31.444</td>
 <td style="text-align: right;">1.46%</td>
-<td style="text-align: right;">26.080</td>
-<td style="text-align: right;">1.83%</td>
+<td style="text-align: right;">29.907</td>
+<td style="text-align: right;">0.57%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Gamma</td>
 <td style="text-align: right;">31.766</td>
 <td style="text-align: right;">0.24%</td>
-<td style="text-align: right;">26.326</td>
-<td style="text-align: right;">0.25%</td>
+<td style="text-align: right;">30.040</td>
+<td style="text-align: right;">0.02%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Lognormal</td>
 <td style="text-align: right;">32.200</td>
 <td style="text-align: right;">0.06%</td>
-<td style="text-align: right;">26.536</td>
-<td style="text-align: right;">0.07%</td>
+<td style="text-align: right;">30.230</td>
+<td style="text-align: right;">0.003%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Scaled beta (80 cm)</td>
 <td style="text-align: right;">31.549</td>
 <td style="text-align: right;">0.68%</td>
-<td style="text-align: right;">26.228</td>
-<td style="text-align: right;">0.54%</td>
+<td style="text-align: right;">29.960</td>
+<td style="text-align: right;">0.08%</td>
 </tr>
 </tbody>
 </table>
-<p>In Population 1 the Weibull model has the lowest AIC (7262.12), closely followed by the positive normal (7262.37) and scaled beta (7264.16). In Population 2, the positive normal has the lowest AIC (6639.68), closely followed by the scaled beta (6640.40). The gamma and lognormal distributions estimate much smaller missing fractions. A model that describes measured trees well need not reliably extrapolate below the threshold; validation against complete data is valuable.</p>
+<p>In Population 1 the Weibull model has the lowest AIC (7262.12), closely followed by the positive normal (7262.37) and scaled beta (7264.16). In Population 2, the positive normal has the lowest AIC (6825.47), closely followed by the scaled beta (6828.40). The gamma and lognormal distributions estimate much smaller missing fractions. A model that describes measured trees well need not reliably extrapolate below the threshold; validation against complete data is valuable.</p>
 <div id="fig-threshold-recovery" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-threshold-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -450,43 +450,43 @@ Figure&nbsp;1: Histograms of the two full samples (light gray) and the measured 
 <td style="text-align: left;">Naive measured QMD</td>
 <td style="text-align: right;">0.256</td>
 <td style="text-align: right;">0.263</td>
-<td style="text-align: right;">0.280</td>
-<td style="text-align: right;">0.287</td>
+<td style="text-align: right;">0.091</td>
+<td style="text-align: right;">0.098</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Positive normal</td>
 <td style="text-align: right;">−0.005</td>
 <td style="text-align: right;">0.073</td>
-<td style="text-align: right;">−0.003</td>
-<td style="text-align: right;">0.080</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.042</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Weibull</td>
 <td style="text-align: right;">0.080</td>
 <td style="text-align: right;">0.103</td>
-<td style="text-align: right;">0.044</td>
-<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">0.041</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Gamma</td>
 <td style="text-align: right;">0.369</td>
 <td style="text-align: right;">0.374</td>
-<td style="text-align: right;">0.324</td>
-<td style="text-align: right;">0.330</td>
+<td style="text-align: right;">0.172</td>
+<td style="text-align: right;">0.177</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Lognormal</td>
 <td style="text-align: right;">0.774</td>
 <td style="text-align: right;">0.779</td>
-<td style="text-align: right;">0.578</td>
-<td style="text-align: right;">0.582</td>
+<td style="text-align: right;">0.400</td>
+<td style="text-align: right;">0.404</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Scaled beta (80 cm)</td>
 <td style="text-align: right;">0.179</td>
 <td style="text-align: right;">0.190</td>
-<td style="text-align: right;">0.199</td>
-<td style="text-align: right;">0.209</td>
+<td style="text-align: right;">0.070</td>
+<td style="text-align: right;">0.080</td>
 </tr>
 </tbody>
 </table>
@@ -500,7 +500,7 @@ Figure&nbsp;2: Distribution of QMD recovery errors in the 200 simulations per po
 </figcaption>
 </figure>
 </div>
-<p>For this specific normal-generated experiment, the correctly specified positive-normal model essentially eliminates systematic QMD bias. Weibull also performs well. Gamma and lognormal underestimate the omitted lower tail and overestimate complete-population QMD even more than the naive measured estimator. The beta performs better than naive QMD but is sensitive to its imposed upper bound. These rankings are not universal: if the true forest were generated by a gamma, Weibull, mixture, or other distribution, the results could differ. Recovery below an unobserved threshold is model-dependent.</p>
+<p>For this specific normal-generated experiment, the correctly specified positive-normal model essentially eliminates systematic QMD bias. Weibull also performs well; its RMSE is marginally smaller for Population 2, a difference too small to establish a meaningful superiority from these 200 repetitions. Population 2 now loses fewer small trees, and its recovery errors are smaller across all six approaches. Gamma and lognormal underestimate the omitted lower tail and overestimate complete-population QMD even more than the naive measured estimator. The beta performs better than naive QMD but is sensitive to its imposed upper bound. These rankings are not universal: if the true forest were generated by a gamma, Weibull, mixture, or other distribution, the results could differ. Recovery below an unobserved threshold is model-dependent.</p>
 </section>
 <section id="generating-artificial-populations-for-sampling-experiments" class="level2">
 <h2 class="anchored" data-anchor-id="generating-artificial-populations-for-sampling-experiments">Generating artificial populations for sampling experiments</h2>

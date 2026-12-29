@@ -257,7 +257,7 @@ window.Quarto = {
 
 <section id="the-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="the-comparison">The comparison</h2>
-<p>We use the two independent simulated populations from <a href="../../explorations/normal-dbh/index.html">The Normal Distribution</a>. Each population contains 50 plots with approximately 20 trees per plot. The initial tree diameters were drawn from normal distributions with means and standard deviations of 30 and 10 cm (Population 1) and 25 and 8 cm (Population 2), respectively. Negative diameters were deleted before calculating any summary.</p>
+<p>We use the two independent simulated populations from <a href="../../explorations/normal-dbh/index.html">The Normal Distribution</a>. Each population contains 50 plots with approximately 20 trees per plot. The initial tree diameters were drawn from normal distributions with means and standard deviations of 30 and 10 cm (Population 1) and 29 and 8 cm (Population 2), respectively. Negative diameters were deleted before calculating any summary.</p>
 <p>For plot <span class="math inline">\(i\)</span>, with <span class="math inline">\(n_i\)</span> retained trees, quadratic mean diameter (QMD) is</p>
 <p><span class="math display">\[D_{q,i}=\sqrt{\frac{1}{n_i}\sum_{j=1}^{n_i}d_{ij}^{2}}.\]</span></p>
 <p>It is the diameter of a tree with the mean individual-tree basal area in the plot. Larger trees receive more weight than they do in the arithmetic mean diameter because the diameters are squared. We calculate one QMD per plot, then compare the unweighted means of the 50 plot QMDs in each population. This differs from pooling all trees within a population and computing a single QMD. Matching plot identifiers across the two files do not indicate paired or repeated observations.</p>
@@ -281,17 +281,17 @@ window.Quarto = {
 <tr class="even">
 <td style="text-align: left;">Retained trees</td>
 <td style="text-align: right;">1,003</td>
-<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,002</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Mean plot QMD (cm)</td>
 <td style="text-align: right;">31.27</td>
-<td style="text-align: right;">25.92</td>
+<td style="text-align: right;">29.74</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">SD of plot QMD (cm)</td>
 <td style="text-align: right;">2.35</td>
-<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">1.71</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SE of mean plot QMD (cm)</td>
@@ -301,12 +301,12 @@ window.Quarto = {
 <tr class="even">
 <td style="text-align: left;">Range of plot QMD (cm)</td>
 <td style="text-align: right;">25.81–35.61</td>
-<td style="text-align: right;">21.25–28.96</td>
+<td style="text-align: right;">25.13–32.82</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">95% CI for mean plot QMD (cm)</td>
 <td style="text-align: right;">30.60–31.94</td>
-<td style="text-align: right;">25.43–26.41</td>
+<td style="text-align: right;">29.26–30.23</td>
 </tr>
 </tbody>
 </table>
@@ -337,42 +337,42 @@ Figure&nbsp;1: Quadratic mean diameter for all 100 plots, grouped by population.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Mean difference: Population 1 − Population 2</td>
-<td style="text-align: right;">5.349 cm</td>
+<td style="text-align: right;">1.527 cm</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Standard error of difference</td>
-<td style="text-align: right;">0.412 cm</td>
+<td style="text-align: right;">0.411 cm</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Welch <span class="math inline">\(t\)</span></td>
-<td style="text-align: right;">12.977</td>
+<td style="text-align: right;">3.716</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Degrees of freedom</td>
-<td style="text-align: right;">90.131</td>
+<td style="text-align: right;">89.676</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Two-sided <span class="math inline">\(p\)</span>-value</td>
-<td style="text-align: right;"><span class="math inline">\(2.4511\times 10^{-22}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.5112\times 10^{-4}\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">95% CI for mean difference</td>
-<td style="text-align: right;">4.531–6.168 cm</td>
+<td style="text-align: right;">0.710–2.343 cm</td>
 </tr>
 </tbody>
 </table>
-<p>Population 1 has a substantially greater mean plot QMD than Population 2 in this simulation. We reject the null of equal expected plot QMD. This is unsurprising because we intentionally generated populations with different diameter distributions; it does not constitute evidence about two real forests.</p>
-<p>For comparison, the untruncated tree-level population root-mean-square diameters are <span class="math inline">\(\sqrt{30^2+10^2}=31.62\)</span> cm and <span class="math inline">\(\sqrt{25^2+8^2}=26.25\)</span> cm. These are not exactly the expected finite-sample plot QMDs, because taking a square root is nonlinear and we removed negative values before calculation.</p>
+<p>Population 1 has a greater mean plot QMD than Population 2, and we reject the null of equal expected plot QMD at the 5% level. The difference is much smaller than in the original 25 cm Population 2 scenario: a one-centimetre difference in generating arithmetic means, combined with different standard deviations, produces a QMD difference of about 1.53 cm in this sample. This is a simulation, not evidence about two real forests.</p>
+<p>For comparison, the untruncated tree-level population root-mean-square diameters are <span class="math inline">\(\sqrt{30^2+10^2}=31.62\)</span> cm and <span class="math inline">\(\sqrt{29^2+8^2}=30.08\)</span> cm. These are not exactly the expected finite-sample plot QMDs, because taking a square root is nonlinear and we removed negative values before calculation.</p>
 </section>
 <section id="assumptions-and-alternative-models" class="level2">
 <h2 class="anchored" data-anchor-id="assumptions-and-alternative-models">Assumptions and alternative models</h2>
-<p>The test treats plots as independent sampling units and relies on approximate normality of the sampling distribution of each sample mean, not on exact normality of individual DBH values. With 50 independent plots per group, Welch’s test is a reasonable approximation here; neither paired testing nor a test treating 2,003 individual trees as independent plot replicates is appropriate for this question.</p>
+<p>The test treats plots as independent sampling units and relies on approximate normality of the sampling distribution of each sample mean, not on exact normality of individual DBH values. With 50 independent plots per group, Welch’s test is a reasonable approximation here; neither paired testing nor a test treating 2,005 individual trees as independent plot replicates is appropriate for this question.</p>
 <section id="an-illustrative-beta-regression-test" class="level3">
 <h3 class="anchored" data-anchor-id="an-illustrative-beta-regression-test">An illustrative beta-regression test</h3>
 <p>Suppose instead that independent <strong>plot QMDs themselves</strong> follow a beta distribution on a common fixed interval <span class="math inline">\((0,U)\)</span>. Write <span class="math inline">\(Y=D_q/U\)</span> and parameterize the beta using mean <span class="math inline">\(m\)</span> and precision <span class="math inline">\(\phi\)</span>:</p>
 <p><span class="math display">\[Y_g\sim\operatorname{Beta}(m_g\phi_g,(1-m_g)\phi_g).\]</span></p>
 <p>The alternative model estimates a separate mean and precision for each population. The null model constrains the means to be equal but still allows separate precision parameters. The likelihood-ratio statistic is <span class="math inline">\(2(\ell_{A}-\ell_0)\)</span>, approximately chi-square distributed with one degree of freedom under the null. This is a beta-regression analogue of the two-sample test; using different precisions is analogous to Welch’s choice not to force equal variability. Because the scale is common, equality of scaled means implies equality of mean QMD in cm.</p>
-<p>Using 65 cm as an illustrative shared upper bound, the scaled beta fit estimates mean QMDs of <strong>31.27 cm and 25.92 cm</strong>, and the likelihood-ratio statistic is <span class="math inline">\(89.99\)</span> (1 df, <span class="math inline">\(p\approx2.39\times10^{-21}\)</span>). We also examine two further bounds to illustrate sensitivity:</p>
+<p>Using 65 cm as an illustrative shared upper bound, the scaled beta fit estimates mean QMDs of <strong>31.27 cm and 29.74 cm</strong>, and the likelihood-ratio statistic is <span class="math inline">\(13.08\)</span> (1 df, <span class="math inline">\(p\approx2.98\times10^{-4}\)</span>). We also examine two further bounds to illustrate sensitivity:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -384,18 +384,18 @@ Figure&nbsp;1: Quadratic mean diameter for all 100 plots, grouped by population.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">45</td>
-<td style="text-align: right;">82.61</td>
-<td style="text-align: right;"><span class="math inline">\(9.98\times10^{-20}\)</span></td>
+<td style="text-align: right;">12.98</td>
+<td style="text-align: right;"><span class="math inline">\(3.15\times10^{-4}\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">65</td>
-<td style="text-align: right;">89.99</td>
-<td style="text-align: right;"><span class="math inline">\(2.39\times10^{-21}\)</span></td>
+<td style="text-align: right;">13.08</td>
+<td style="text-align: right;"><span class="math inline">\(2.98\times10^{-4}\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">100</td>
-<td style="text-align: right;">92.73</td>
-<td style="text-align: right;"><span class="math inline">\(6.00\times10^{-22}\)</span></td>
+<td style="text-align: right;">13.06</td>
+<td style="text-align: right;"><span class="math inline">\(3.02\times10^{-4}\)</span></td>
 </tr>
 </tbody>
 </table>

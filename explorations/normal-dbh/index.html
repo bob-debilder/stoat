@@ -414,7 +414,7 @@ Figure&nbsp;3: Mean DBH for all 50 simulated plots. The pale vertical lines show
 </section>
 <section id="a-second-population" class="level2">
 <h2 class="anchored" data-anchor-id="a-second-population">A second population</h2>
-<p>To provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from <span class="math inline">\(\mathcal{N}(25,8^2)\)</span> cm and use seed <code>20261230</code>. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.</p>
+<p>To provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from <span class="math inline">\(\mathcal{N}(29,8^2)\)</span> cm and use seed <code>20261230</code>. The seed is unchanged from the initial 25 cm scenario so the updated experiment reuses the candidate plot counts and standardized random draws. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.</p>
 <table class="caption-top table">
 <caption>Summary of the two separately simulated populations.</caption>
 <thead>
@@ -428,7 +428,7 @@ Figure&nbsp;3: Mean DBH for all 50 simulated plots. The pale vertical lines show
 <tr class="odd">
 <td style="text-align: left;">Generating mean (cm)</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">25</td>
+<td style="text-align: right;">29</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Generating SD (cm)</td>
@@ -448,37 +448,37 @@ Figure&nbsp;3: Mean DBH for all 50 simulated plots. The pale vertical lines show
 <tr class="odd">
 <td style="text-align: left;">Negative values deleted</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Retained trees</td>
 <td style="text-align: right;">1,003</td>
-<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,002</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Mean retained trees per plot</td>
 <td style="text-align: right;">20.06</td>
-<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">20.04</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sample mean DBH (cm)</td>
 <td style="text-align: right;">29.77</td>
-<td style="text-align: right;">24.86</td>
+<td style="text-align: right;">28.81</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sample SD of DBH (cm)</td>
 <td style="text-align: right;">10.10</td>
-<td style="text-align: right;">7.73</td>
+<td style="text-align: right;">7.81</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Minimum DBH (cm)</td>
 <td style="text-align: right;">2.55</td>
-<td style="text-align: right;">1.44</td>
+<td style="text-align: right;">2.14</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Maximum DBH (cm)</td>
 <td style="text-align: right;">61.93</td>
-<td style="text-align: right;">48.30</td>
+<td style="text-align: right;">52.30</td>
 </tr>
 </tbody>
 </table>
@@ -488,7 +488,7 @@ Figure&nbsp;3: Mean DBH for all 50 simulated plots. The pale vertical lines show
 <img src="population-2/dbh-histogram-2.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dbh-histogram-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Distribution of the 1,000 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.
+Figure&nbsp;4: Distribution of the 1,002 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.
 </figcaption>
 </figure>
 </div>
