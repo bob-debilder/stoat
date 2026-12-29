@@ -95,4 +95,6 @@ All data and code are available below. The tree-level file contains only retaine
 
 Run `Rscript simulate-dbh.R` in the script's directory to recreate the data and figures using base R.
 
+**Related exploration:** [The Beta Distribution: An alternative model for simulated tree diameters](../beta-dbh/index.qmd).
+
 **Cite as:** von Grindstein, I., and de Bilder, R. (2026). *The Normal Distribution: Simulated tree diameters across 50 forest plots*. STOAT. <https://stoat.ca/explorations/normal-dbh/>

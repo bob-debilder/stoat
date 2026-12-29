@@ -8,6 +8,8 @@ project:
     - downloads/stoat-reproducible-desktop.zip
     - explorations/normal-dbh/*.csv
     - explorations/normal-dbh/*.R
+    - explorations/beta-dbh/*.csv
+    - explorations/beta-dbh/*.R
     - CNAME
 website:
   title: STOAT

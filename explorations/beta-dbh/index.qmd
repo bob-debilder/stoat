@@ -1,0 +1,92 @@
+---
+title: "The Beta Distribution"
+subtitle: "An alternative model for simulated tree diameters"
+author: "Igor von Grindstein and Robbert de Bilder"
+date: 2026-12-29
+toc: true
+---
+
+## The question
+
+In [The Normal Distribution](../normal-dbh/index.qmd), we generated tree diameters at breast height (DBH) from a normal distribution with a mean of 30 cm and a standard deviation of 10 cm. One negative diameter was deleted. The remaining 1,003 synthetic measurements from 50 plots had a mean of 29.77 cm and a sample standard deviation of 10.10 cm; the observed range was 2.55–61.93 cm.
+
+Can a beta distribution characterize these same diameters? We use the original retained measurements without generating any additional trees. The appeal of the beta distribution is its flexibility and bounded support: with suitable shape parameters and an appropriate scale it can represent a bell-shaped, asymmetric, or markedly skewed distribution without assigning probability to negative diameters.
+
+## Scaling the beta distribution
+
+The usual beta distribution is defined on the unit interval. Let $U$ denote an assumed maximum possible DBH in centimetres and transform each positive diameter $D$ to $Y=D/U$. Then our model is
+
+$$Y\sim\operatorname{Beta}(\alpha,\beta),\qquad D=UY,$$
+
+with $\alpha>0$, $\beta>0$, and $0<D<U$. To express the density on the original DBH scale, we must account for the change of variable:
+
+$$f_D(d)=\frac{1}{U B(\alpha,\beta)}\left(\frac{d}{U}\right)^{\alpha-1}\left(1-\frac{d}{U}\right)^{\beta-1},\quad 0<d<U,$$
+
+where $B(\alpha,\beta)$ is the beta function. The density is zero outside the interval. The mean and variance in centimetres and square centimetres are
+
+$$E[D]=U\frac{\alpha}{\alpha+\beta},$$
+
+$$\operatorname{Var}(D)=U^2\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}.$$
+
+The choice of $U$ is fundamental. Using the observed minimum and maximum as fitted bounds would place extreme observations exactly on the endpoints and make the likelihood problematic for common beta shapes. More importantly, the largest tree in a sample is not necessarily the largest tree possible in a population. Instead, we use zero as a fixed lower bound and compare five illustrative upper bounds: 65, 70, 80, 100, and 150 cm. Each exceeds the observed maximum; none is asserted to be a biological limit.
+
+## Estimating the shape parameters
+
+For a given $U$, the method of moments provides a useful starting point. With $m$ the sample mean of $Y$ and $v$ its empirical variance calculated with divisor $n$,
+
+$$k=\frac{m(1-m)}{v}-1,\qquad \widehat{\alpha}_{\rm MOM}=mk,\qquad \widehat{\beta}_{\rm MOM}=(1-m)k.$$
+
+We then obtain maximum-likelihood estimates using numerical optimization in R. The log-likelihood for DBH in centimetres is
+
+$$\ell(\alpha,\beta)=\sum_{j=1}^{n}\log f_{\rm Beta}(d_j/U;\alpha,\beta)-n\log U.$$
+
+The last term is essential when comparing upper bounds or comparing the scaled beta with another distribution on the original measurement scale. For $U=65$ cm, the moment estimates are $\alpha=4.258$, $\beta=5.040$, and the maximum-likelihood estimates are $\alpha=4.115$, $\beta=4.878$. Both parameters exceed one, giving a unimodal, slightly right-skewed density.
+
+## Comparing the fitted distributions
+
+The simulation's known generating mechanism suggests two useful reference models: an ordinary normal with fitted mean and standard deviation and a normal distribution fitted conditional on DBH being nonnegative. The latter is the correct parametric family for the way the retained measurements were produced. We do not fix either reference model at its generating parameter values; each has two fitted parameters.
+
+| Model | Upper bound (cm) | $\hat\alpha$ | $\hat\beta$ | Fitted mean (cm) | Fitted SD (cm) | AIC | $\Delta$ AIC |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| Left-truncated normal | — | — | — | 29.77 | 10.09 | 7484.34 | 0.00 |
+| Ordinary normal | — | — | — | 29.77 | 10.09 | 7487.69 | 3.35 |
+| Scaled beta | 65 | 4.115 | 4.878 | 29.74 | 10.24 | 7496.63 | 12.28 |
+| Scaled beta | 70 | 4.416 | 5.990 | 29.71 | 10.24 | 7496.98 | 12.63 |
+| Scaled beta | 80 | 4.846 | 8.214 | 29.69 | 10.31 | 7504.81 | 20.46 |
+| Scaled beta | 100 | 5.387 | 12.760 | 29.68 | 10.44 | 7519.45 | 35.11 |
+| Scaled beta | 150 | 6.045 | 24.480 | 29.70 | 10.65 | 7539.63 | 55.29 |
+
+: Maximum-likelihood fits to the same 1,003 DBH measurements. Lower AIC indicates a better relative fit. Fitted mean and SD for the truncated normal describe the retained distribution, rather than its latent untruncated normal. AIC is conditional on each specified beta upper bound and uses two fitted parameters per model.
+
+The 65 cm scaled beta reproduces the sample mean and dispersion quite closely, but slightly flattens the peak of the density relative to the left-truncated normal. Although the 65 cm and 70 cm fits are almost indistinguishable in AIC, both have an AIC about 12 points higher than the left-truncated normal.
+
+![Histogram of the same 1,003 observed DBH values, with the fitted scaled beta (upper bound 65 cm) and the fitted left-truncated normal density.](figures/beta-density.png){#fig-beta-density}
+
+### Quantile–quantile comparison
+
+![Q–Q plots for the scaled beta with 65 cm upper bound and the left-truncated normal model, using fitted quantiles and the same ordered DBH measurements. The dashed lines are identity lines.](figures/beta-qq.png){#fig-beta-qq}
+
+Both models fit the central quantiles reasonably well. The beta distribution shows more pronounced discrepancies in the lower and upper tails. The maximum absolute differences between the empirical and fitted cumulative distribution functions (Kolmogorov–Smirnov distances) are 0.0245 for the 65 cm beta and 0.0137 for the left-truncated normal. These are descriptive, in-sample discrepancies, not hypothesis-test $p$-values; parameters were estimated from the same observations.
+
+### Sensitivity to the upper bound
+
+![AIC differences relative to the left-truncated normal for each illustrative beta upper bound. The horizontal line indicates the best-fitting reference model.](figures/beta-bound-sensitivity.png){#fig-beta-bound-sensitivity}
+
+As the assumed upper bound increases, the distribution has to become increasingly asymmetric to accommodate a mean near 30 cm. Model fit deteriorates. The smallest AIC among the examined beta models occurs at 65 cm, but that does not establish a maximum attainable tree diameter of 65 cm. These bounds were compared after inspection of the data; the comparison of fixed-bound AICs is exploratory and does not include a penalty for selecting an upper bound from the grid. No upper endpoint has been estimated as a third parameter.
+
+## What does this tell us?
+
+A scaled beta distribution could be useful when the lower and upper bounds of a forestry measurement are independently justified. Its flexibility also makes it a useful descriptive model for variables such as relative crown length or canopy cover, which naturally lie between zero and one. For DBH, however, imposing a finite upper limit without independent justification introduces an additional assumption. In this particular experiment, the left-truncated normal provides a better fit and is consistent with the known data-generating mechanism.
+
+This is a demonstration of pooled, tree-level distribution fitting in a synthetic dataset with no simulated plot effects. A real forestry analysis should consider plot-level dependence, species, stand age, sampling design, and the possibility of other distributions (for example, Weibull or gamma) before interpreting the fit biologically.
+
+## Reproduce the analysis
+
+- [Original tree-level DBH data (CSV)](../normal-dbh/dbh-tree-data.csv)
+- [Original plot summaries (CSV)](../normal-dbh/dbh-plot-summary.csv)
+- [Model estimates and fit statistics (CSV)](beta-model-fits.csv)
+- [Complete R fitting and plotting script (R)](fit-beta.R)
+
+Download the tree-level file and the script to the same directory and run `Rscript fit-beta.R`, or supply the path to the tree-level CSV as a command-line argument. The script uses base R only.
+
+**Cite as:** von Grindstein, I., and de Bilder, R. (2026). *The Beta Distribution: An alternative model for simulated tree diameters*. STOAT. <https://stoat.ca/explorations/beta-dbh/>
