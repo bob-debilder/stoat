@@ -39,7 +39,7 @@
     "href": "index.html#a-laboratory-for-computational-curiosity.",
     "title": "STOAT",
     "section": "A laboratory for computational curiosity.",
-    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 00:49 UTC"
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 01:04 UTC"
   },
   {
     "objectID": "reproducibility/the-reproducible-desktop.html",
@@ -154,18 +154,32 @@
     "text": "Bibliography and online resources\n\nBooks and intellectual background\nBryan, J., and collaborators. Happy Git and GitHub for the useR. Online book. https://happygitwithr.com/\nChacon, S., and Straub, B. (2014). Pro Git. 2nd ed. Apress. https://git-scm.com/book/en/v2\nKnuth, D. E. (1992). Literate Programming. CSLI Publications. https://cs.stanford.edu/~knuth/lp.html\nPebesma, E., and Bivand, R. (2023). Spatial Data Science: With Applications in R. Chapman & Hall/CRC. https://r-spatial.org/book/\nTufte, E. R. (2001). The Visual Display of Quantitative Information. 2nd ed. Graphics Press. https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/\nTukey, J. W. (1977). Exploratory Data Analysis. Addison-Wesley. https://discover.library.unt.edu/catalog/b1229161\nWickham, H., Çetinkaya-Rundel, M., and Grolemund, G. (2023). R for Data Science: Import, Tidy, Transform, Visualize, and Model Data. 2nd ed. O’Reilly Media. https://r4ds.hadley.nz/\n\n\nCourses and presentations\nÇetinkaya-Rundel, M. Data Science in a Box. https://datasciencebox.org/\nÇetinkaya-Rundel, M. (2022). Hello, Quarto! Bioconductor Conference keynote, R Consortium. YouTube. https://www.youtube.com/watch?v=YVa5cdkypbw\nÇetinkaya-Rundel, M. (2023). Hello, Quarto. R-Ladies Bergen and Cologne. YouTube. https://www.youtube.com/watch?v=l3wKGqm2uYs\nÇetinkaya-Rundel, M. Teaching (with) Quarto. https://mine-cetinkaya-rundel.github.io/teach-with-quarto/\nÇetinkaya-Rundel, M. Personal website. https://mine-cr.com/\nDuke University Department of Statistical Science. Introduction to Data Science. https://www.introds.org/\n\n\nSoftware and documentation\nGit Project. Git. https://git-scm.com/\nGitHub. GitHub. https://github.com/\nGitHub. GitHub Skills. https://skills.github.com/\nHijmans, R. J. terra: Spatial Data Analysis. https://rspatial.github.io/terra/\nPebesma, E., and contributors. sf: Simple Features for R. https://r-spatial.github.io/sf/\nPosit. Posit Cheatsheets. https://rstudio.github.io/cheatsheets/\nPosit. RStudio Desktop. https://posit.co/download/rstudio-desktop/\nPosit. RStudio IDE User Guide. https://docs.posit.co/ide/user/\nR Core Team. An Introduction to R. https://cran.r-project.org/doc/manuals/r-release/R-intro.html\nR Foundation. The R Project for Statistical Computing. https://www.r-project.org/\nRStudio/Posit. renv: Project Environments. https://pkgs.rstudio.com/renv/\nMacFarlane, J., and contributors. Pandoc. https://pandoc.org/\nMacFarlane, J., and contributors. Pandoc User’s Guide. https://pandoc.org/MANUAL.html\nQuarto. Quarto Guide. https://quarto.org/docs/guide/\nQuarto. Tutorial: Hello, Quarto (RStudio). https://quarto.org/docs/get-started/hello/rstudio.html\nQuarto. GitHub Pages. https://quarto.org/docs/publishing/github-pages.html\nTidyverse team. ggplot2. https://ggplot2.tidyverse.org/\nTidyverse team. tidyverse. https://www.tidyverse.org/\nTidyverse team. Easily Install and Load the Tidyverse. https://tidyverse.tidyverse.org/"
   },
   {
-    "objectID": "reproducibility.html",
-    "href": "reproducibility.html",
-    "title": "Reproducibility",
+    "objectID": "probability.html",
+    "href": "probability.html",
+    "title": "Probability",
     "section": "",
-    "text": "Quarto, Git and transparent computational workflows."
+    "text": "Simulation, stochastic processes and distributions.\nNo entries published yet."
   },
   {
-    "objectID": "reproducibility.html#essays",
-    "href": "reproducibility.html#essays",
-    "title": "Reproducibility",
+    "objectID": "explorations.html",
+    "href": "explorations.html",
+    "title": "Explorations",
+    "section": "",
+    "text": "Statistical investigations and computational experiments.\nNo entries published yet."
+  },
+  {
+    "objectID": "computing-history.html",
+    "href": "computing-history.html",
+    "title": "Computing History",
+    "section": "",
+    "text": "Historical software, programming languages and personal recollections."
+  },
+  {
+    "objectID": "computing-history.html#essays",
+    "href": "computing-history.html#essays",
+    "title": "Computing History",
     "section": "Essays",
-    "text": "Essays\n\nThe Reproducible Desktop — Robbert de Bilder, December 28, 2026."
+    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
   },
   {
     "objectID": "computing-history/from-textform-to-quarto.html",
@@ -273,39 +287,158 @@
     "text": "Bibliography and online resources\nApple. (2002, January 7). Apple Unveils the New iMac. https://www.apple.com/newsroom/2002/01/07Apple-Unveils-the-New-iMac/\nRichard E. Bellman. Wikipedia. https://en.wikipedia.org/wiki/Richard_E._Bellman\nGeorge Dantzig. Wikipedia. https://en.wikipedia.org/wiki/George_Dantzig\nDonald Knuth. Wikipedia. https://en.wikipedia.org/wiki/Donald_Knuth\nJohn Tukey. Wikipedia. https://en.wikipedia.org/wiki/John_Tukey\nEdward Tufte. Wikipedia. https://en.wikipedia.org/wiki/Edward_Tufte"
   },
   {
-    "objectID": "computing-history.html",
-    "href": "computing-history.html",
-    "title": "Computing History",
+    "objectID": "reproducibility.html",
+    "href": "reproducibility.html",
+    "title": "Reproducibility",
     "section": "",
-    "text": "Historical software, programming languages and personal recollections."
+    "text": "Quarto, Git and transparent computational workflows."
   },
   {
-    "objectID": "computing-history.html#essays",
-    "href": "computing-history.html#essays",
-    "title": "Computing History",
+    "objectID": "reproducibility.html#essays",
+    "href": "reproducibility.html#essays",
+    "title": "Reproducibility",
     "section": "Essays",
-    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
+    "text": "Essays\n\nThe Reproducible Desktop — Robbert de Bilder, December 28, 2026.\nFrom an Empty Directory to STOAT — Igor von Grindstein and Robbert de Bilder, December 28, 2026."
   },
   {
-    "objectID": "explorations.html",
-    "href": "explorations.html",
-    "title": "Explorations",
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html",
+    "title": "From an Empty Directory to STOAT",
     "section": "",
-    "text": "Statistical investigations and computational experiments.\nNo entries published yet."
+    "text": "Online edition: https://stoat.ca/reproducibility/from-an-empty-directory-to-stoat.html\nAll STOAT essays"
   },
   {
-    "objectID": "probability.html",
-    "href": "probability.html",
-    "title": "Probability",
-    "section": "",
-    "text": "Simulation, stochastic processes and distributions.\nNo entries published yet."
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#introduction",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#introduction",
+    "title": "From an Empty Directory to STOAT",
+    "section": "1. Introduction",
+    "text": "1. Introduction\nOn December 28, 2026, a human and an artificial intelligence set out to construct a website devoted to statistical and programming explorations.\nThe human owned a domain name, had considerable experience with scientific computing, and possessed reasonably definite opinions about how scientific information ought to be presented. The artificial intelligence possessed a considerable quantity of information about software development, an enthusiasm for generating configuration files, and an occasionally unjustified confidence that everything would work on the first attempt.\nThe result of their collaboration was STOAT — Statistical Tools, Optimization and Theory.\nThe purpose of this essay is to describe how we constructed the website, why we selected particular technologies, what went wrong, and what we learned in the process.\nIt is not a description of the theoretically perfect way to construct a website. It is a description of how we actually constructed one."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#what-we-wanted-to-build",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#what-we-wanted-to-build",
+    "title": "From an Empty Directory to STOAT",
+    "section": "2. What we wanted to build",
+    "text": "2. What we wanted to build\nSTOAT was conceived as a home for investigations involving statistics, probability, optimization, programming, reproducibility, visualization, and text processing.\nWe also wanted a place for essays reflecting upon the history of computing and the intellectual traditions underlying modern computational science.\nSeveral requirements emerged during development:\n\nScientific documents should be readable in an ordinary web browser.\nEssays should also be available as downloadable PDFs.\nMathematical notation should be properly rendered.\nStatistical examples should be reproducible.\nSource code and supplementary materials should be accessible.\nPublications should have permanent online addresses.\nChanges should be recorded through version control.\nThe website should be relatively inexpensive and straightforward to maintain.\n\nWe did not require a database, a content management system, or a conventional web server under our direct administration.\nConsequently, a static website was an attractive solution."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#choosing-the-technology",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#choosing-the-technology",
+    "title": "From an Empty Directory to STOAT",
+    "section": "3. Choosing the technology",
+    "text": "3. Choosing the technology\nWe selected a combination of tools that Robbert already used, or wished to use more extensively.\n\n\n\nTechnology\nFunction\n\n\n\n\nQuarto\nWebsite construction and scientific publishing\n\n\nMarkdown\nStructured writing\n\n\nYAML\nProject and document configuration\n\n\nPandoc\nDocument conversion\n\n\nR\nStatistical analysis and computational examples\n\n\nRStudio\nInteractive development and writing\n\n\nCSS\nVisual presentation\n\n\nGit\nVersion control\n\n\nGitHub\nRemote repository hosting\n\n\nGitHub Pages\nWebsite hosting\n\n\nCloudflare\nDNS management\n\n\n\nOne attraction of this arrangement is that the intellectual content of the website is largely independent of its visual presentation and hosting service.\nAn essay written in Markdown does not cease to be useful if a particular web hosting company disappears. Its content can be converted to another format, moved to another server, or incorporated into a book.\nWe regard this independence as an important characteristic of a sustainable scientific publishing system."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#creating-the-website",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#creating-the-website",
+    "title": "From an Empty Directory to STOAT",
+    "section": "4. Creating the website",
+    "text": "4. Creating the website\nA Quarto website consists principally of a collection of documents and a project configuration file.\nA simplified example of the STOAT directory structure is:\nstoat.ca/\n├── _quarto.yml\n├── index.qmd\n├── essays.qmd\n├── probability.qmd\n├── optimization.qmd\n├── programming.qmd\n├── reproducibility.qmd\n├── visualization.qmd\n├── text-processing.qmd\n├── computing-history/\n│   └── from-textform-to-quarto.qmd\n├── reproducibility/\n│   └── the-reproducible-desktop.qmd\n├── downloads/\n├── styles.css\n├── CNAME\n└── publish.sh\nThe .qmd files contain the source documents. The _quarto.yml file describes the project as a whole.\nA minimal illustrative configuration would be:\nproject:\n  type: website\n\nwebsite:\n  title: \"STOAT\"\n  site-url: https://stoat.ca\n  navbar:\n    left:\n      - href: index.qmd\n        text: Home\n      - href: programming.qmd\n        text: Programming\n      - href: essays.qmd\n        text: Essays\n\nformat:\n  html:\n    theme: cosmo\n    css: styles.css\n    toc: true\nThis relatively small file establishes the project type, the website’s identity, its navigation, and its general visual appearance.\nThe entire website can subsequently be generated with:\nquarto render\nQuarto converts the source documents into interconnected HTML pages and places the resulting website in an output directory, normally _site.\nDuring development, we found the following command especially useful:\nquarto preview\nThis starts a local web server and allows us to inspect the website before making it publicly accessible."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#a-stoat-becomes-an-ermine",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#a-stoat-becomes-an-ermine",
+    "title": "From an Empty Directory to STOAT",
+    "section": "5. A stoat becomes an ermine",
+    "text": "5. A stoat becomes an ermine\nA website devoted to statistical computing does not strictly require a mascot.\nNevertheless, STOAT acquired one.\nWe initially considered an illustration of a stoat, then decided that a stoat in its white winter coat would be particularly suitable. An empty square temporarily occupied the intended location of the illustration while we developed the rest of the website.\nThis seemingly minor episode illustrates a useful principle of collaborative development: unresolved aesthetic decisions need not prevent progress on the functional components of a project.\nThe illustration could be added independently of the mathematical and computational content."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#git-and-github",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#git-and-github",
+    "title": "From an Empty Directory to STOAT",
+    "section": "6. Git and GitHub",
+    "text": "6. Git and GitHub\nOnce we had created the initial files, we placed the project under Git version control.\nA typical sequence for a new project is:\ngit init -b main\ngit add .\ngit commit -m \"Initial STOAT website\"\nThe first commit establishes a recoverable starting point.\nSubsequent changes can be inspected with:\ngit status\ngit diff\nThe history of the project can be examined with:\ngit log --oneline\nWe subsequently connected the local repository to GitHub:\nhttps://github.com/bob-debilder/stoat\nThis gave us a remotely stored copy of the committed source material and a history of its development.\nCreating a GitHub repository and connecting an existing local repository are related but distinct operations. We were reminded of this distinction rather early in the project.\nOur initial publication attempt reported that the local Git repository had no remote named origin. An attempt to create the GitHub repository subsequently failed because a repository with the requested name already existed.\nThe appropriate response was not to create another repository, but to establish the connection to the existing one after verifying its identity and history.\nFor an existing local repository, the relevant command is:\ngit remote -v\nIf no remote has been configured, and the remote repository is the intended destination, it can be added with:\ngit remote add origin \\\n  https://github.com/bob-debilder/stoat.git\nOne should inspect any existing remote history before pushing, especially if the repository already contains files."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#authentication-is-not-the-same-as-configuration",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#authentication-is-not-the-same-as-configuration",
+    "title": "From an Empty Directory to STOAT",
+    "section": "7. Authentication is not the same as configuration",
+    "text": "7. Authentication is not the same as configuration\nWe also encountered an HTTP 401 authentication error from the GitHub command-line application.\nThis was an authentication problem, not a Quarto problem and not a defect in our website.\nThe GitHub CLI provides commands for examining and establishing authentication:\ngh auth status\ngh auth login\nThis experience reinforced the importance of identifying which component of a system has actually failed.\nChanging HTML, reinstalling R, or modifying a Quarto configuration file would not have corrected invalid GitHub credentials.\nA good diagnostic procedure begins by establishing what is known to work."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#publishing-the-website",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#publishing-the-website",
+    "title": "From an Empty Directory to STOAT",
+    "section": "8. Publishing the website",
+    "text": "8. Publishing the website\nWe selected GitHub Pages as the hosting service and Quarto’s gh-pages publication method.\nquarto publish gh-pages\nOur arrangement uses two branches for different purposes:\n\n\n\nBranch\nContents\n\n\n\n\nmain\nEditable source documents and project configuration\n\n\ngh-pages\nRendered website ready for public distribution\n\n\n\nThis separation is particularly useful.\nThe source repository contains the intellectual and computational material from which the website is constructed. The publication branch contains the finished product.\nOne might compare the distinction to that between the manuscript of a book and its printed edition.\nAn ordinary publication cycle therefore consists of editing the source, inspecting the changes, committing them, pushing the source commit, and publishing the rendered website.\nWe eventually incorporated the publication procedure into a shell script named publish.sh."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#giving-the-website-its-own-address",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#giving-the-website-its-own-address",
+    "title": "From an Empty Directory to STOAT",
+    "section": "9. Giving the website its own address",
+    "text": "9. Giving the website its own address\nA GitHub Pages website can initially be accessed through a GitHub-provided address.\nWe wanted STOAT to have its own identity:\nhttps://stoat.ca\nThere are two separate components involved in connecting a custom domain:\n\nDNS must direct requests for the domain to the appropriate hosting infrastructure.\nThe hosting service must associate that domain with the correct website.\n\nThe domain’s DNS records were managed through Cloudflare.\nWe used standard diagnostic commands to examine the existing configuration:\ndig +short NS stoat.ca\ndig +short A stoat.ca\ndig +short AAAA stoat.ca\nThese commands respectively examine the authoritative name servers, IPv4 addresses, and IPv6 addresses associated with the domain.\nOur original configuration returned Cloudflare proxy addresses, and visitors were seeing a registrar’s parking page rather than STOAT.\nAfter correcting the DNS configuration, we encountered a different problem:\n\n404 — There isn’t a GitHub Pages site here\n\nAlthough this might initially appear discouraging, it represented useful diagnostic progress. We were no longer being served the registrar’s parking page."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#the-website-that-had-been-published-but-was-not-there",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#the-website-that-had-been-published-but-was-not-there",
+    "title": "From an Empty Directory to STOAT",
+    "section": "10. The website that had been published but was not there",
+    "text": "10. The website that had been published but was not there\nQuarto had reported:\n[✓] Published to https://stoat.ca\nGit had successfully pushed the generated files to the gh-pages branch.\nNevertheless, the browser continued to display an error.\nThe explanation was eventually discovered in the GitHub Pages repository settings. GitHub had been configured to publish from the main branch, whereas Quarto was placing the generated website in gh-pages.\nThe appropriate configuration for our method was:\n\n\n\nSetting\nValue\n\n\n\n\nPublishing source\nDeploy from a branch\n\n\nBranch\ngh-pages\n\n\nDirectory\n/ (root)\n\n\nCustom domain\nstoat.ca\n\n\nHTTPS\nEnabled\n\n\n\nAfter correcting the publishing branch, the DNS check succeeded, and STOAT became accessible.\nThis was perhaps the most educational mistake in the entire development process.\nEvery individual command can execute successfully while the overall system remains incorrectly configured."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#publishing-scientific-essays",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#publishing-scientific-essays",
+    "title": "From an Empty Directory to STOAT",
+    "section": "11. Publishing scientific essays",
+    "text": "11. Publishing scientific essays\nSTOAT is intended to be more than a collection of ordinary webpages.\nScientific essays benefit from mathematical typesetting, properly structured tables, executable examples, citations, bibliographies, and downloadable editions.\nQuarto provides a common writing environment for these requirements.\nFor example:\n---\ntitle: \"An Example Scientific Essay\"\nauthor: \"Robbert de Bilder\"\ndate: 2026-12-28\nformat:\n  html:\n    toc: true\n  pdf:\n    papersize: letter\n---\nThe intention is that HTML and PDF editions should derive from the same intellectual content.\nWe also established that each essay should contain its permanent online address, making it possible for a reader of a downloaded PDF to return to the corresponding webpage.\nBibliographies should contain complete URLs where appropriate. Revision dates should reflect actual committed changes rather than merely the date on which a document happens to be rendered."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#keeping-examples-reproducible",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#keeping-examples-reproducible",
+    "title": "From an Empty Directory to STOAT",
+    "section": "12. Keeping examples reproducible",
+    "text": "12. Keeping examples reproducible\nA website containing statistical examples is considerably more useful if its readers can reproduce them.\nWe established a convention that R programs should check whether their required packages are available.\nA simple example is:\nrequired &lt;- c(\"ggplot2\", \"dplyr\")\n\nmissing &lt;- required[\n  !vapply(required, requireNamespace,\n          logical(1), quietly = TRUE)\n]\n\nif (length(missing)) {\n  install.packages(\n    missing,\n    repos = \"https://cloud.r-project.org\"\n  )\n}\nFor projects that depend upon particular package versions, an environment recorded through renv provides additional protection against changes in software dependencies.\nAn important distinction must also be maintained between an essay that describes a computational procedure and a Quarto document that executes that procedure.\nWe discovered this when Quarto attempted to evaluate an illustrative R expression embedded in an explanatory essay. The expression referred to an object that did not exist in the essay’s execution environment.\nThe solution was to treat the essay as a Markdown document containing examples and to provide the executable analysis separately."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#when-were-the-contents-last-changed",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#when-were-the-contents-last-changed",
+    "title": "From an Empty Directory to STOAT",
+    "section": "13. When were the contents last changed?",
+    "text": "13. When were the contents last changed?\nRobbert introduced a publication convention for the websites belonging to The Menagerie.\nEach website should display an unobtrusive timestamp on its landing page indicating the most recent actual change to its published content.\nA website should not claim to have been updated merely because its existing contents have been rendered again.\nOur approach was to record a cryptographic hash representing the relevant source content and to associate a publication timestamp with changes to that content.\nThe STOAT Git history consequently contains commits recording the publication timestamp.\nThis provides a more meaningful interpretation of the expression updated on."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#dividing-the-work-between-a-human-and-an-ai",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#dividing-the-work-between-a-human-and-an-ai",
+    "title": "From an Empty Directory to STOAT",
+    "section": "14. Dividing the work between a human and an AI",
+    "text": "14. Dividing the work between a human and an AI\nThe construction of STOAT involved a division of responsibilities.\nRobbert established the intellectual purpose of the website, selected its content, made aesthetic and editorial decisions, evaluated previews, and operated the local development environment.\nIgor proposed the architecture, prepared source documents and configuration changes, generated explanatory material, and assisted in interpreting errors.\nNeither participant was infallible.\nThe artificial intelligence could prepare a convincing update package without being able to establish that the package had been installed on Robbert’s computer. Conversely, Robbert could successfully publish a repository without realizing that GitHub Pages was configured to serve a different branch.\nThe most productive exchanges frequently began when Robbert returned the actual output of a command.\nAn error message is considerably more informative than the statement that something does not work.\nIt also constrains the AI’s reasoning by specifying what actually happened rather than what might have happened."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#a-recommended-workflow",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#a-recommended-workflow",
+    "title": "From an Empty Directory to STOAT",
+    "section": "15. A recommended workflow",
+    "text": "15. A recommended workflow\nFor the continuing development of STOAT, we have adopted a deliberately straightforward procedure.\n\nIdentify and discuss the proposed change.\nPrepare the source files.\nInstall the changes in the local project.\nInspect the website with quarto preview.\nCheck the relevant PDF and supplementary files.\nExamine the changes with git status and git diff.\nCommit the approved changes.\nRecord revision dates where appropriate.\nPush the source repository.\nPublish the rendered website.\nInspect the publicly accessible website.\n\nThe final step is important.\nA successful publication message is encouraging, but it is not a substitute for inspecting the published result."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#what-we-learned",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#what-we-learned",
+    "title": "From an Empty Directory to STOAT",
+    "section": "16. What we learned",
+    "text": "16. What we learned\nOur experience suggests several general principles for the construction of scientific websites.\n\nPrefer open and portable document formats.\nSeparate source material from generated output.\nKeep a recoverable history of changes.\nAutomate repetitive operations, but understand what the automation does.\nMake computational dependencies explicit.\nInspect local previews before publishing.\nTreat DNS, authentication, rendering, and hosting as separate diagnostic problems.\nNever confuse a successful command with a successful overall outcome.\n\nPerhaps the most interesting lesson concerns human–AI collaboration itself.\nThe artificial intelligence substantially reduced the amount of typing involved in constructing the website. The human supplied purpose, judgement, criticism, and continuity.\nNeither participant needed to understand every detail simultaneously. Both, however, benefited from an increasingly accurate understanding of how the components fitted together.\nThe resulting website is not simply a product of artificial intelligence.\nIt is a product of conversation, experimentation, correction, and accumulated human experience.\nAnd it has an ermine."
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#bibliography-and-online-resources",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#bibliography-and-online-resources",
+    "title": "From an Empty Directory to STOAT",
+    "section": "Bibliography and online resources",
+    "text": "Bibliography and online resources\nChacon, S., and Straub, B. Pro Git, second edition. https://git-scm.com/book/en/v2\nGitHub. Configuring a publishing source for your GitHub Pages site. https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site\nGitHub. Managing a custom domain for your GitHub Pages site. https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site\nGitHub. GitHub CLI manual. https://cli.github.com/manual/\nPandoc. Pandoc User’s Guide. https://pandoc.org/MANUAL.html\nQuarto. Creating a website. https://quarto.org/docs/websites/\nQuarto. Publishing to GitHub Pages. https://quarto.org/docs/publishing/github-pages.html\nSTOAT. Source repository. https://github.com/bob-debilder/stoat\nSTOAT. Statistical Tools, Optimization and Theory. https://stoat.ca"
+  },
+  {
+    "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#related-stoat-essays",
+    "href": "reproducibility/from-an-empty-directory-to-stoat.html#related-stoat-essays",
+    "title": "From an Empty Directory to STOAT",
+    "section": "Related STOAT essays",
+    "text": "Related STOAT essays\n\nThe Reproducible Desktop. https://stoat.ca/reproducibility/the-reproducible-desktop.html\nFrom TEXTFORM to Quarto. https://stoat.ca/computing-history/from-textform-to-quarto.html"
   },
   {
     "objectID": "essays.html",
     "href": "essays.html",
     "title": "Essays",
     "section": "",
-    "text": "Essay\nAuthor\nInitial date\n\n\n\n\nThe Reproducible Desktop\nRobbert de Bilder\n2026-12-28\n\n\nFrom TEXTFORM to Quarto\nRobbert de Bilder\n2026-12-28\n\n\n\nEach essay contains its canonical online address and, where available, a PDF edition and supplementary source files."
+    "text": "Essay\nAuthor\nInitial date\n\n\n\n\nThe Reproducible Desktop\nRobbert de Bilder\n2026-12-28\n\n\nFrom an Empty Directory to STOAT\nIgor von Grindstein and Robbert de Bilder\n2026-12-28\n\n\nFrom TEXTFORM to Quarto\nRobbert de Bilder\n2026-12-28\n\n\n\nEach essay contains its canonical online address and, where available, a PDF edition and supplementary source files."
   },
   {
     "objectID": "optimization.html",
