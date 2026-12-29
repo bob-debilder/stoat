@@ -97,25 +97,25 @@ Run `Rscript simulate-dbh.R` in the script's directory to recreate the data and 
 
 ## A second population
 
-To provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from $\mathcal{N}(25,8^2)$ cm and use seed `20261230`. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.
+To provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from $\mathcal{N}(29,8^2)$ cm and use seed `20261230`. The seed is unchanged from the initial 25 cm scenario so the updated experiment reuses the candidate plot counts and standardized random draws. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.
 
 | Quantity | Population 1 | Population 2 |
 |:---|---:|---:|
-| Generating mean (cm) | 30 | 25 |
+| Generating mean (cm) | 30 | 29 |
 | Generating SD (cm) | 10 | 8 |
 | Plots | 50 | 50 |
 | Candidate trees | 1,004 | 1,003 |
-| Negative values deleted | 1 | 3 |
-| Retained trees | 1,003 | 1,000 |
-| Mean retained trees per plot | 20.06 | 20.00 |
-| Sample mean DBH (cm) | 29.77 | 24.86 |
-| Sample SD of DBH (cm) | 10.10 | 7.73 |
-| Minimum DBH (cm) | 2.55 | 1.44 |
-| Maximum DBH (cm) | 61.93 | 48.30 |
+| Negative values deleted | 1 | 1 |
+| Retained trees | 1,003 | 1,002 |
+| Mean retained trees per plot | 20.06 | 20.04 |
+| Sample mean DBH (cm) | 29.77 | 28.81 |
+| Sample SD of DBH (cm) | 10.10 | 7.81 |
+| Minimum DBH (cm) | 2.55 | 2.14 |
+| Maximum DBH (cm) | 61.93 | 52.30 |
 
 : Summary of the two separately simulated populations.
 
-![Distribution of the 1,000 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.](population-2/dbh-histogram-2.png){#fig-dbh-histogram-2}
+![Distribution of the 1,002 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.](population-2/dbh-histogram-2.png){#fig-dbh-histogram-2}
 
 **Population 2 supplementary files:**
 

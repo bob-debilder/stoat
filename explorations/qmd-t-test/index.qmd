@@ -8,7 +8,7 @@ toc: true
 
 ## The comparison
 
-We use the two independent simulated populations from [The Normal Distribution](../normal-dbh/index.qmd). Each population contains 50 plots with approximately 20 trees per plot. The initial tree diameters were drawn from normal distributions with means and standard deviations of 30 and 10 cm (Population 1) and 25 and 8 cm (Population 2), respectively. Negative diameters were deleted before calculating any summary.
+We use the two independent simulated populations from [The Normal Distribution](../normal-dbh/index.qmd). Each population contains 50 plots with approximately 20 trees per plot. The initial tree diameters were drawn from normal distributions with means and standard deviations of 30 and 10 cm (Population 1) and 29 and 8 cm (Population 2), respectively. Negative diameters were deleted before calculating any summary.
 
 For plot $i$, with $n_i$ retained trees, quadratic mean diameter (QMD) is
 
@@ -21,12 +21,12 @@ It is the diameter of a tree with the mean individual-tree basal area in the plo
 | Quantity | Population 1 | Population 2 |
 |:---|---:|---:|
 | Independent plots | 50 | 50 |
-| Retained trees | 1,003 | 1,000 |
-| Mean plot QMD (cm) | 31.27 | 25.92 |
-| SD of plot QMD (cm) | 2.35 | 1.73 |
+| Retained trees | 1,003 | 1,002 |
+| Mean plot QMD (cm) | 31.27 | 29.74 |
+| SD of plot QMD (cm) | 2.35 | 1.71 |
 | SE of mean plot QMD (cm) | 0.33 | 0.24 |
-| Range of plot QMD (cm) | 25.81–35.61 | 21.25–28.96 |
-| 95% CI for mean plot QMD (cm) | 30.60–31.94 | 25.43–26.41 |
+| Range of plot QMD (cm) | 25.81–35.61 | 25.13–32.82 |
+| 95% CI for mean plot QMD (cm) | 30.60–31.94 | 29.26–30.23 |
 
 ![Quadratic mean diameter for all 100 plots, grouped by population. Points represent individual plots, boxplots summarize their distributions, and diamonds with vertical bars show group means and their separate 95% t confidence intervals.](figures/plot-qmd-comparison.png){#fig-qmd-comparison}
 
@@ -44,20 +44,20 @@ t.test(qmd1, qmd2, var.equal = FALSE, alternative = "two.sided")
 
 | Test statistic | Result |
 |:---|---:|
-| Mean difference: Population 1 − Population 2 | 5.349 cm |
-| Standard error of difference | 0.412 cm |
-| Welch $t$ | 12.977 |
-| Degrees of freedom | 90.131 |
-| Two-sided $p$-value | $2.4511\times 10^{-22}$ |
-| 95% CI for mean difference | 4.531–6.168 cm |
+| Mean difference: Population 1 − Population 2 | 1.527 cm |
+| Standard error of difference | 0.411 cm |
+| Welch $t$ | 3.716 |
+| Degrees of freedom | 89.676 |
+| Two-sided $p$-value | $3.5112\times 10^{-4}$ |
+| 95% CI for mean difference | 0.710–2.343 cm |
 
-Population 1 has a substantially greater mean plot QMD than Population 2 in this simulation. We reject the null of equal expected plot QMD. This is unsurprising because we intentionally generated populations with different diameter distributions; it does not constitute evidence about two real forests.
+Population 1 has a greater mean plot QMD than Population 2, and we reject the null of equal expected plot QMD at the 5% level. The difference is much smaller than in the original 25 cm Population 2 scenario: a one-centimetre difference in generating arithmetic means, combined with different standard deviations, produces a QMD difference of about 1.53 cm in this sample. This is a simulation, not evidence about two real forests.
 
-For comparison, the untruncated tree-level population root-mean-square diameters are $\sqrt{30^2+10^2}=31.62$ cm and $\sqrt{25^2+8^2}=26.25$ cm. These are not exactly the expected finite-sample plot QMDs, because taking a square root is nonlinear and we removed negative values before calculation.
+For comparison, the untruncated tree-level population root-mean-square diameters are $\sqrt{30^2+10^2}=31.62$ cm and $\sqrt{29^2+8^2}=30.08$ cm. These are not exactly the expected finite-sample plot QMDs, because taking a square root is nonlinear and we removed negative values before calculation.
 
 ## Assumptions and alternative models
 
-The test treats plots as independent sampling units and relies on approximate normality of the sampling distribution of each sample mean, not on exact normality of individual DBH values. With 50 independent plots per group, Welch's test is a reasonable approximation here; neither paired testing nor a test treating 2,003 individual trees as independent plot replicates is appropriate for this question.
+The test treats plots as independent sampling units and relies on approximate normality of the sampling distribution of each sample mean, not on exact normality of individual DBH values. With 50 independent plots per group, Welch's test is a reasonable approximation here; neither paired testing nor a test treating 2,005 individual trees as independent plot replicates is appropriate for this question.
 
 ### An illustrative beta-regression test
 
@@ -67,13 +67,13 @@ $$Y_g\sim\operatorname{Beta}(m_g\phi_g,(1-m_g)\phi_g).$$
 
 The alternative model estimates a separate mean and precision for each population. The null model constrains the means to be equal but still allows separate precision parameters. The likelihood-ratio statistic is $2(\ell_{A}-\ell_0)$, approximately chi-square distributed with one degree of freedom under the null. This is a beta-regression analogue of the two-sample test; using different precisions is analogous to Welch's choice not to force equal variability. Because the scale is common, equality of scaled means implies equality of mean QMD in cm.
 
-Using 65 cm as an illustrative shared upper bound, the scaled beta fit estimates mean QMDs of **31.27 cm and 25.92 cm**, and the likelihood-ratio statistic is $89.99$ (1 df, $p\approx2.39\times10^{-21}$). We also examine two further bounds to illustrate sensitivity:
+Using 65 cm as an illustrative shared upper bound, the scaled beta fit estimates mean QMDs of **31.27 cm and 29.74 cm**, and the likelihood-ratio statistic is $13.08$ (1 df, $p\approx2.98\times10^{-4}$). We also examine two further bounds to illustrate sensitivity:
 
 | Fixed upper bound (cm) | LR statistic | Approximate $p$-value |
 |:---|---:|---:|
-| 45 | 82.61 | $9.98\times10^{-20}$ |
-| 65 | 89.99 | $2.39\times10^{-21}$ |
-| 100 | 92.73 | $6.00\times10^{-22}$ |
+| 45 | 12.98 | $3.15\times10^{-4}$ |
+| 65 | 13.08 | $2.98\times10^{-4}$ |
+| 100 | 13.06 | $3.02\times10^{-4}$ |
 
 All three reject equality of means, consistent with Welch's test. These are asymptotic, model-dependent likelihood-ratio tests on the same observations; the upper bounds are illustrative rather than biologically justified. We have not established that plot QMD is beta-distributed, so the beta tests are exploratory robustness comparisons, not preferred replacements for Welch here.
 
