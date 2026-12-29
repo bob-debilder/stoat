@@ -215,6 +215,7 @@ window.Quarto = {
   <li><a href="#variation-among-plots" id="toc-variation-among-plots" class="nav-link" data-scroll-target="#variation-among-plots">Variation among plots</a></li>
   <li><a href="#are-the-retained-diameters-actually-normal" id="toc-are-the-retained-diameters-actually-normal" class="nav-link" data-scroll-target="#are-the-retained-diameters-actually-normal">Are the retained diameters actually normal?</a></li>
   <li><a href="#reproduce-the-experiment" id="toc-reproduce-the-experiment" class="nav-link" data-scroll-target="#reproduce-the-experiment">Reproduce the experiment</a></li>
+  <li><a href="#a-second-population" id="toc-a-second-population" class="nav-link" data-scroll-target="#a-second-population">A second population</a></li>
   </ul>
 </nav>
     </div>
@@ -410,6 +411,94 @@ Figure&nbsp;3: Mean DBH for all 50 simulated plots. The pale vertical lines show
 <li><a href="simulate-dbh.R">Complete R simulation and plotting script (R)</a></li>
 </ul>
 <p>Run <code>Rscript simulate-dbh.R</code> in the script’s directory to recreate the data and figures using base R.</p>
+</section>
+<section id="a-second-population" class="level2">
+<h2 class="anchored" data-anchor-id="a-second-population">A second population</h2>
+<p>To provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from <span class="math inline">\(\mathcal{N}(25,8^2)\)</span> cm and use seed <code>20261230</code>. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.</p>
+<table class="caption-top table">
+<caption>Summary of the two separately simulated populations.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: right;">Population 1</th>
+<th style="text-align: right;">Population 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Generating mean (cm)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Generating SD (cm)</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plots</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Candidate trees</td>
+<td style="text-align: right;">1,004</td>
+<td style="text-align: right;">1,003</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Negative values deleted</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Retained trees</td>
+<td style="text-align: right;">1,003</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mean retained trees per plot</td>
+<td style="text-align: right;">20.06</td>
+<td style="text-align: right;">20.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sample mean DBH (cm)</td>
+<td style="text-align: right;">29.77</td>
+<td style="text-align: right;">24.86</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sample SD of DBH (cm)</td>
+<td style="text-align: right;">10.10</td>
+<td style="text-align: right;">7.73</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minimum DBH (cm)</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">1.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maximum DBH (cm)</td>
+<td style="text-align: right;">61.93</td>
+<td style="text-align: right;">48.30</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-dbh-histogram-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dbh-histogram-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="population-2/dbh-histogram-2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dbh-histogram-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Distribution of the 1,000 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.
+</figcaption>
+</figure>
+</div>
+<p><strong>Population 2 supplementary files:</strong></p>
+<ul>
+<li><a href="population-2/dbh-tree-data-2.csv">Tree-level measurements (CSV)</a></li>
+<li><a href="population-2/dbh-plot-summary-2.csv">Plot-level summaries (CSV)</a></li>
+<li><a href="population-2/simulate-dbh-2.R">Reproducible R simulation script (R)</a></li>
+</ul>
+<p>The files for population 1 above remain unchanged.</p>
 <p><strong>Related exploration:</strong> <a href="../../explorations/beta-dbh/index.html">The Beta Distribution: An alternative model for simulated tree diameters</a>.</p>
 <p><strong>Cite as:</strong> von Grindstein, I., and de Bilder, R. (2026). <em>The Normal Distribution: Simulated tree diameters across 50 forest plots</em>. STOAT. <a href="https://stoat.ca/explorations/normal-dbh/" class="uri">https://stoat.ca/explorations/normal-dbh/</a></p>
 

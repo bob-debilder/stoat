@@ -39,7 +39,7 @@
     "href": "index.html#a-laboratory-for-computational-curiosity.",
     "title": "STOAT",
     "section": "A laboratory for computational curiosity.",
-    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 08:35 UTC"
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 08:37 UTC"
   },
   {
     "objectID": "reproducibility/the-reproducible-desktop.html",
@@ -207,7 +207,14 @@
     "href": "explorations/normal-dbh/index.html#reproduce-the-experiment",
     "title": "The Normal Distribution",
     "section": "Reproduce the experiment",
-    "text": "Reproduce the experiment\nAll data and code are available below. The tree-level file contains only retained observations. The plot-level file includes all 50 plots, initial and retained tree counts, the number deleted, and means and standard deviations calculated from retained DBH values. Values in the files retain simulation precision; displayed summaries are rounded.\n\nTree-level measurements (CSV)\nPlot-level summaries (CSV)\nComplete R simulation and plotting script (R)\n\nRun Rscript simulate-dbh.R in the script’s directory to recreate the data and figures using base R.\nRelated exploration: The Beta Distribution: An alternative model for simulated tree diameters.\nCite as: von Grindstein, I., and de Bilder, R. (2026). The Normal Distribution: Simulated tree diameters across 50 forest plots. STOAT. https://stoat.ca/explorations/normal-dbh/"
+    "text": "Reproduce the experiment\nAll data and code are available below. The tree-level file contains only retained observations. The plot-level file includes all 50 plots, initial and retained tree counts, the number deleted, and means and standard deviations calculated from retained DBH values. Values in the files retain simulation precision; displayed summaries are rounded.\n\nTree-level measurements (CSV)\nPlot-level summaries (CSV)\nComplete R simulation and plotting script (R)\n\nRun Rscript simulate-dbh.R in the script’s directory to recreate the data and figures using base R."
+  },
+  {
+    "objectID": "explorations/normal-dbh/index.html#a-second-population",
+    "href": "explorations/normal-dbh/index.html#a-second-population",
+    "title": "The Normal Distribution",
+    "section": "A second population",
+    "text": "A second population\nTo provide an independent sample with a different DBH distribution, repeat the 50-plot simulation using the same Poisson tree-count model, but draw diameters from \\(\\mathcal{N}(25,8^2)\\) cm and use seed 20261230. As before, delete rather than replace negative values. Plot identifiers in the second file are local to that independent sample; the P01 in population 2 is not the same plot as P01 in population 1.\n\nSummary of the two separately simulated populations.\n\n\nQuantity\nPopulation 1\nPopulation 2\n\n\n\n\nGenerating mean (cm)\n30\n25\n\n\nGenerating SD (cm)\n10\n8\n\n\nPlots\n50\n50\n\n\nCandidate trees\n1,004\n1,003\n\n\nNegative values deleted\n1\n3\n\n\nRetained trees\n1,003\n1,000\n\n\nMean retained trees per plot\n20.06\n20.00\n\n\nSample mean DBH (cm)\n29.77\n24.86\n\n\nSample SD of DBH (cm)\n10.10\n7.73\n\n\nMinimum DBH (cm)\n2.55\n1.44\n\n\nMaximum DBH (cm)\n61.93\n48.30\n\n\n\n\n\n\n\n\n\nFigure 4: Distribution of the 1,000 retained diameters from the second population, plotted using the same 5 cm bin width as the original sample.\n\n\n\nPopulation 2 supplementary files:\n\nTree-level measurements (CSV)\nPlot-level summaries (CSV)\nReproducible R simulation script (R)\n\nThe files for population 1 above remain unchanged.\nRelated exploration: The Beta Distribution: An alternative model for simulated tree diameters.\nCite as: von Grindstein, I., and de Bilder, R. (2026). The Normal Distribution: Simulated tree diameters across 50 forest plots. STOAT. https://stoat.ca/explorations/normal-dbh/"
   },
   {
     "objectID": "explorations.html",
