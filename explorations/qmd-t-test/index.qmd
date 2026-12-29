@@ -1,0 +1,94 @@
+---
+title: "Comparing Quadratic Mean Diameters"
+subtitle: "A two-sample t-test on simulated forest plots"
+author: "Igor von Grindstein and Robbert de Bilder"
+date: 2026-12-29
+toc: true
+---
+
+## The comparison
+
+We use the two independent simulated populations from [The Normal Distribution](../normal-dbh/index.qmd). Each population contains 50 plots with approximately 20 trees per plot. The initial tree diameters were drawn from normal distributions with means and standard deviations of 30 and 10 cm (Population 1) and 25 and 8 cm (Population 2), respectively. Negative diameters were deleted before calculating any summary.
+
+For plot $i$, with $n_i$ retained trees, quadratic mean diameter (QMD) is
+
+$$D_{q,i}=\sqrt{\frac{1}{n_i}\sum_{j=1}^{n_i}d_{ij}^{2}}.$$
+
+It is the diameter of a tree with the mean individual-tree basal area in the plot. Larger trees receive more weight than they do in the arithmetic mean diameter because the diameters are squared. We calculate one QMD per plot, then compare the unweighted means of the 50 plot QMDs in each population. This differs from pooling all trees within a population and computing a single QMD. Matching plot identifiers across the two files do not indicate paired or repeated observations.
+
+## Plot-level summaries
+
+| Quantity | Population 1 | Population 2 |
+|:---|---:|---:|
+| Independent plots | 50 | 50 |
+| Retained trees | 1,003 | 1,000 |
+| Mean plot QMD (cm) | 31.27 | 25.92 |
+| SD of plot QMD (cm) | 2.35 | 1.73 |
+| SE of mean plot QMD (cm) | 0.33 | 0.24 |
+| Range of plot QMD (cm) | 25.81–35.61 | 21.25–28.96 |
+| 95% CI for mean plot QMD (cm) | 30.60–31.94 | 25.43–26.41 |
+
+![Quadratic mean diameter for all 100 plots, grouped by population. Points represent individual plots, boxplots summarize their distributions, and diamonds with vertical bars show group means and their separate 95% t confidence intervals.](figures/plot-qmd-comparison.png){#fig-qmd-comparison}
+
+## Welch's two-sample t-test
+
+We test the two-sided hypothesis $H_0:\mu_{q,1}=\mu_{q,2}$ against $H_A:\mu_{q,1}\ne\mu_{q,2}$, where $\mu_{q,g}$ denotes the expected plot-level QMD in population $g$. Welch's test does not require the two populations to have equal plot-QMD variances.
+
+$$t=\frac{\bar D_{q,1}-\bar D_{q,2}}{\sqrt{s_1^2/n_1+s_2^2/n_2}}.$$
+
+Here $n_1=n_2=50$ count plots, not trees, and $s_1$ and $s_2$ are the sample standard deviations of QMD across plots. The Welch–Satterthwaite approximation supplies the degrees of freedom. R's `t.test()` performs this analysis:
+
+```{.r}
+t.test(qmd1, qmd2, var.equal = FALSE, alternative = "two.sided")
+```
+
+| Test statistic | Result |
+|:---|---:|
+| Mean difference: Population 1 − Population 2 | 5.349 cm |
+| Standard error of difference | 0.412 cm |
+| Welch $t$ | 12.977 |
+| Degrees of freedom | 90.131 |
+| Two-sided $p$-value | $2.4511\times 10^{-22}$ |
+| 95% CI for mean difference | 4.531–6.168 cm |
+
+Population 1 has a substantially greater mean plot QMD than Population 2 in this simulation. We reject the null of equal expected plot QMD. This is unsurprising because we intentionally generated populations with different diameter distributions; it does not constitute evidence about two real forests.
+
+For comparison, the untruncated tree-level population root-mean-square diameters are $\sqrt{30^2+10^2}=31.62$ cm and $\sqrt{25^2+8^2}=26.25$ cm. These are not exactly the expected finite-sample plot QMDs, because taking a square root is nonlinear and we removed negative values before calculation.
+
+## Assumptions and alternative models
+
+The test treats plots as independent sampling units and relies on approximate normality of the sampling distribution of each sample mean, not on exact normality of individual DBH values. With 50 independent plots per group, Welch's test is a reasonable approximation here; neither paired testing nor a test treating 2,003 individual trees as independent plot replicates is appropriate for this question.
+
+### An illustrative beta-regression test
+
+Suppose instead that independent **plot QMDs themselves** follow a beta distribution on a common fixed interval $(0,U)$. Write $Y=D_q/U$ and parameterize the beta using mean $m$ and precision $\phi$:
+
+$$Y_g\sim\operatorname{Beta}(m_g\phi_g,(1-m_g)\phi_g).$$
+
+The alternative model estimates a separate mean and precision for each population. The null model constrains the means to be equal but still allows separate precision parameters. The likelihood-ratio statistic is $2(\ell_{A}-\ell_0)$, approximately chi-square distributed with one degree of freedom under the null. This is a beta-regression analogue of the two-sample test; using different precisions is analogous to Welch's choice not to force equal variability. Because the scale is common, equality of scaled means implies equality of mean QMD in cm.
+
+Using 65 cm as an illustrative shared upper bound, the scaled beta fit estimates mean QMDs of **31.27 cm and 25.92 cm**, and the likelihood-ratio statistic is $89.99$ (1 df, $p\approx2.39\times10^{-21}$). We also examine two further bounds to illustrate sensitivity:
+
+| Fixed upper bound (cm) | LR statistic | Approximate $p$-value |
+|:---|---:|---:|
+| 45 | 82.61 | $9.98\times10^{-20}$ |
+| 65 | 89.99 | $2.39\times10^{-21}$ |
+| 100 | 92.73 | $6.00\times10^{-22}$ |
+
+All three reject equality of means, consistent with Welch's test. These are asymptotic, model-dependent likelihood-ratio tests on the same observations; the upper bounds are illustrative rather than biologically justified. We have not established that plot QMD is beta-distributed, so the beta tests are exploratory robustness comparisons, not preferred replacements for Welch here.
+
+If **individual tree diameters**, instead of plot QMD, are beta-distributed, QMD need not be beta-distributed: it is the square root of an average of squares. A constrained beta likelihood comparing tree-level second moments or a plot-level resampling procedure could address related hypotheses, with the distinction between population root-mean-square diameter and expected finite-sample plot QMD kept explicit.
+
+## Reproduce the analysis
+
+- [Population 1 tree diameters (CSV)](../normal-dbh/dbh-tree-data.csv)
+- [Population 2 tree diameters (CSV)](../normal-dbh/population-2/dbh-tree-data-2.csv)
+- [QMD for each of the 100 plots (CSV)](plot-qmd.csv)
+- [Population summaries (CSV)](qmd-population-summary.csv)
+- [Welch test results (CSV)](qmd-t-test.csv)
+- [Illustrative beta likelihood-ratio test results (CSV)](qmd-beta-likelihood-ratio.csv)
+- [Complete R script](compare-qmd.R)
+
+Download the script and both tree-level CSVs into one directory, then run `Rscript compare-qmd.R` with base R.
+
+**Cite as:** von Grindstein, I., and de Bilder, R. (2026). *Comparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots*. STOAT. <https://stoat.ca/explorations/qmd-t-test/>

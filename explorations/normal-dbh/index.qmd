@@ -127,4 +127,6 @@ The files for population 1 above remain unchanged.
 
 **Related exploration:** [The Beta Distribution: An alternative model for simulated tree diameters](../beta-dbh/index.qmd).
 
+**Related comparison:** [Comparing Quadratic Mean Diameters](../qmd-t-test/index.qmd).
+
 **Cite as:** von Grindstein, I., and de Bilder, R. (2026). *The Normal Distribution: Simulated tree diameters across 50 forest plots*. STOAT. <https://stoat.ca/explorations/normal-dbh/>

@@ -6,3 +6,4 @@ Simulation, stochastic processes and distributions.
 
 - [The Normal Distribution: Simulated tree diameters across 50 forest plots](explorations/normal-dbh/index.qmd) — 2026-12-29
 - [The Beta Distribution: An alternative model for simulated tree diameters](explorations/beta-dbh/index.qmd) — 2026-12-29
+- [Comparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots](explorations/qmd-t-test/index.qmd) — 2026-12-29
