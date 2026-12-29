@@ -22,7 +22,7 @@ other-links:
 
 [All STOAT essays](https://stoat.ca/essays.html)
 
-*STOAT: Statistical Tools, Optimization and Theory*
+*STOAT: Statistical Tools, Optimization, and Theory*
 
 
 ## Introduction
