@@ -135,4 +135,6 @@ The realised demonstration contains 9,974 census trees, with mean DBH 29.93 cm a
 
 The scripts use base R. Download the original two DBH data files and analysis script to the same directory, and run `Rscript analyze-truncated-dbh.R`. Run `Rscript generate-artificial-population.R` to create the separate artificial forest and inventory demonstration; generation and sampling use distinct fixed seeds.
 
+**Interactive example:** [Interactive Forest Sampling](../interactive-sampling/index.qmd).
+
 **Cite as:** von Grindstein, I., and de Bilder, R. (2026). *Left-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations*. STOAT. <https://stoat.ca/explorations/truncated-dbh/>

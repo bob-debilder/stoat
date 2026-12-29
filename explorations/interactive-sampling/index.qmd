@@ -1,0 +1,49 @@
+---
+title: "Interactive Forest Sampling"
+subtitle: "Explore two artificial DBH populations and plot-level inference"
+date: 2026-12-29
+toc: false
+---
+
+Change the generating distributions, the sampling intensity, or the minimum diameter. Each simulated population contains an independent set of plots, with Poisson-distributed candidate tree counts and normal candidate diameters. Negative candidates are deleted, and only trees meeting the inventory threshold are measured. The same seed keeps the underlying random draws stable as parameters change; choose **New sample** for an independent draw.
+
+```{=html}
+<link rel="stylesheet" href="interactive.css">
+<div id="stoat-simulator">
+  <div class="sim-grid">
+    <fieldset><legend>Population 1</legend>
+      <div class="control"><div class="control-header"><label for="sim-mean1">Generating mean DBH</label><output id="sim-mean1-value" for="sim-mean1">30.0 cm</output></div><input id="sim-mean1" type="range" min="10" max="60" step="0.5" value="30"></div>
+      <div class="control"><div class="control-header"><label for="sim-sd1">Generating standard deviation</label><output id="sim-sd1-value" for="sim-sd1">10.0 cm</output></div><input id="sim-sd1" type="range" min="1" max="25" step="0.5" value="10"></div>
+    </fieldset>
+    <fieldset><legend>Population 2</legend>
+      <div class="control"><div class="control-header"><label for="sim-mean2">Generating mean DBH</label><output id="sim-mean2-value" for="sim-mean2">29.0 cm</output></div><input id="sim-mean2" type="range" min="10" max="60" step="0.5" value="29"></div>
+      <div class="control"><div class="control-header"><label for="sim-sd2">Generating standard deviation</label><output id="sim-sd2-value" for="sim-sd2">8.0 cm</output></div><input id="sim-sd2" type="range" min="1" max="25" step="0.5" value="8"></div>
+    </fieldset>
+  </div>
+  <fieldset><legend>Sampling design</legend><div class="sampling-grid">
+    <div class="control"><div class="control-header"><label for="sim-plots">Plots per population</label><output id="sim-plots-value" for="sim-plots">50</output></div><input id="sim-plots" type="range" min="5" max="200" step="1" value="50"></div>
+    <div class="control"><div class="control-header"><label for="sim-trees">Mean candidate trees per plot</label><output id="sim-trees-value" for="sim-trees">20</output></div><input id="sim-trees" type="range" min="1" max="80" step="1" value="20"></div>
+    <div class="control"><div class="control-header"><label for="sim-threshold">Minimum measured DBH</label><output id="sim-threshold-value" for="sim-threshold">9.1 cm</output></div><input id="sim-threshold" type="range" min="0" max="50" step="0.1" value="9.1"></div>
+  </div></fieldset>
+  <div class="sim-actions"><label class="seed-label" for="sim-seed">Random seed<input id="sim-seed" type="number" min="0" max="4294967295" step="1" value="20261229"></label><button class="primary" id="sim-resample" type="button">New sample</button><button id="sim-reset" type="button">Reset defaults</button></div>
+  <section class="sim-result" aria-live="polite" aria-atomic="true">
+    <h3>Welch test of mean plot QMD</h3>
+    <div class="sim-metrics"><div class="metric">Population 1 − Population 2<strong id="sim-qmd-diff">—</strong></div><div class="metric">Two-sided p-value<strong id="sim-p-value">—</strong></div><div class="metric">95% CI (cm)<strong id="sim-ci">—</strong></div></div>
+    <p class="test-line" id="sim-test-line">Calculating the sample…</p>
+  </section>
+  <table class="sim-table"><thead><tr><th scope="col">Sample quantity</th><th scope="col">Population 1</th><th scope="col">Population 2</th></tr></thead><tbody id="sim-table-body"></tbody></table>
+  <section class="chart-card"><h3>Measured DBH distributions</h3><div class="legend"><span class="legend-item"><span class="swatch"></span> Population 1</span><span class="legend-item"><span class="swatch p2"></span> Population 2</span></div><canvas id="sim-dbh-chart" role="img" aria-label="Histogram outlines comparing measured diameters by population"><p>Use the summary table or download the sample data to compare measured diameters.</p></canvas><p class="chart-caption">Density histograms with 5 cm classes. Dotted vertical line: minimum measured DBH.</p></section>
+  <section class="chart-card"><h3>Distribution of plot QMDs</h3><canvas id="sim-qmd-chart" role="img" aria-label="Individual plot quadratic mean diameters by population with group means"><p>Use the summary table or download the plot QMDs.</p></canvas><p class="chart-caption">One point per plot containing measured trees. Horizontal bars represent the mean of those plot QMDs.</p></section>
+  <div class="download-actions"><button id="sim-download-trees" type="button">Download measured trees (CSV)</button><button id="sim-download-plots" type="button">Download plot summaries (CSV)</button></div>
+  <noscript><p>JavaScript is required for the interactive simulation. The fixed-data explorations linked below remain available.</p></noscript>
+</div>
+<script type="module" src="sampling-ui.mjs"></script>
+```
+
+## What is being tested?
+
+The quadratic mean diameter in each nonempty measured plot is $D_q=\sqrt{\sum d_j^2/n}$. The two-sample Welch test compares the arithmetic mean of those plot-level QMDs across populations; it does not compare individual trees as independent plot replicates. A plot with no eligible trees has undefined QMD and is excluded from that test, but remains in the plot download. Thus the estimand is mean QMD among plots containing at least one eligible tree. With small or severely truncated samples, the Welch approximation may be unreliable.
+
+The browser uses its own deterministic pseudorandom number generator, rather than R's generator, so the default inputs match the current fixed-data experiment but the realised samples differ. Simulations and the CSV downloads are generated entirely in your browser. The default means are 30 and 29 cm, with standard deviations 10 and 8 cm.
+
+Related explorations: [The Normal Distribution](../normal-dbh/index.qmd), [Comparing Quadratic Mean Diameters](../qmd-t-test/index.qmd), and [Left-Truncated Diameter Distributions](../truncated-dbh/index.qmd).

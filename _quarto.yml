@@ -16,6 +16,8 @@ project:
     - explorations/qmd-t-test/*.R
     - explorations/truncated-dbh/*.csv
     - explorations/truncated-dbh/*.R
+    - explorations/interactive-sampling/*.mjs
+    - explorations/interactive-sampling/*.css
     - CNAME
 website:
   title: STOAT
