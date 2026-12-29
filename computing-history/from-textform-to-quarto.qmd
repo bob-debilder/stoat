@@ -104,7 +104,7 @@ My present preference for statistical computing is R.
 
 This is not intended as an indictment of Python, nor of the many other excellent programming languages available today. It reflects the nature of the problems that interest me and the accumulated experience of working with statistical software.
 
-And, of course, R's are super.
+And, of course, R is a pirate's favourite letter.
 
 R provides a particularly congenial environment for moving between data, statistical models, simulation, and visualization. These activities are not independent stages of an investigation so much as different ways of looking at the same problem.
 

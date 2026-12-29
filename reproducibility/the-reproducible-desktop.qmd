@@ -81,6 +81,21 @@ I see little reason to regard them as mutually exclusive.
 
 Base R provides a remarkably rich set of mathematical and statistical functions. The tidyverse provides a coherent collection of tools for organizing, transforming, and visualizing data.
 
+The `tidyverse` metapackage is particularly convenient for interactive work. Installing it brings together a collection of compatible packages, and `library(tidyverse)` attaches the nine core packages in a single command, saving a considerable amount of typing.
+
+```r
+if (!requireNamespace("tidyverse", quietly = TRUE)) {
+  install.packages("tidyverse",
+    repos = "https://cloud.r-project.org")
+}
+
+library(tidyverse)
+```
+
+The core packages are `ggplot2`, `dplyr`, `tidyr`, `readr`, `purrr`, `tibble`, `stringr`, `forcats`, and `lubridate`. Together they cover graphics, data manipulation, tidying, importing, functional programming, modern data frames, text processing, categorical variables, and dates and times. The [tidyverse package documentation](https://tidyverse.tidyverse.org/) describes these packages and the additional packages that are installed but not attached automatically.
+
+For interactive exploration, I find this convenience particularly appealing. In a reproducible analysis, however, I still prefer to declare precisely the packages upon which the project depends. Packages outside the tidyverse, such as `sf`, `terra`, and `gt`, must be installed separately when required.
+
 Among the packages that I consider particularly useful are:
 
 | Package | Purpose |
@@ -173,7 +188,7 @@ I see little merit in maintaining three independently edited versions of substan
 
 Quarto allows me to maintain a principal source and generate the appropriate publications from it.
 
-This does not mean that every document will look equally good in every output format without adjustment. A table suitable for a wide webpage may require redesign for an A4 sheet of paper. Nevertheless, the underlying principle of maintaining a common source is extremely valuable.
+This does not mean that every document will look equally good in every output format without adjustment. A table suitable for a wide webpage may require redesign for a Letter-sized sheet of paper. Nevertheless, the underlying principle of maintaining a common source is extremely valuable.
 
 ## 4. Pandoc: The remarkably useful intermediary
 
@@ -610,7 +625,7 @@ format:
     toc: true
   pdf:
     toc: true
-    papersize: a4
+    papersize: letter
 execute:
   echo: true
 ---
@@ -962,3 +977,5 @@ Quarto. *GitHub Pages*. <https://quarto.org/docs/publishing/github-pages.html>
 Tidyverse team. *ggplot2*. <https://ggplot2.tidyverse.org/>
 
 Tidyverse team. *tidyverse*. <https://www.tidyverse.org/>
+
+Tidyverse team. *Easily Install and Load the Tidyverse*. <https://tidyverse.tidyverse.org/>
