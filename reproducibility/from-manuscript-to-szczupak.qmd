@@ -1,0 +1,291 @@
+---
+title: "From Manuscript to Website"
+subtitle: "Building and maintaining Szczupak Press with a human and an AI"
+author: "Igor von Grindstein and Robbert de Bilder"
+date: 2026-12-29
+format:
+  html:
+    toc: true
+other-links:
+  - text: PDF
+    href: ../downloads/from-manuscript-to-szczupak.pdf
+    icon: file-pdf
+---
+
+**Online edition:** <https://stoat.ca/reproducibility/from-manuscript-to-szczupak.html>
+
+[All STOAT essays](https://stoat.ca/essays.html)
+
+## 1. The problem
+
+Szczupak Press is the publishing imprint of [The Menagerie](https://themenagerie.ca). We wanted a small website on which readers could discover books in development and read selected portions of them before publication. We did not want to maintain a database, administer a web server, or replace our manuscripts with text trapped inside a proprietary editor.
+
+Robbert supplied the editorial judgement, the domain name, and the ability to tell Igor when something was not quite right. Igor supplied much of the initial code and a willingness to investigate when something was not quite right. Both have found the latter skill surprisingly useful.
+
+This tutorial describes our actual arrangement as of December 29, 2026, using the publication of twelve new *Aesopian Abominations* as a worked example. It is a companion to [From an Empty Directory to STOAT](https://stoat.ca/reproducibility/from-an-empty-directory-to-stoat.html), but is concerned particularly with the daily work of maintaining a publication in collaboration with an AI.
+
+## 2. The architecture
+
+| Component | Responsibility |
+|---|---|
+| Quarto and Markdown | Turn editable manuscripts into a website |
+| YAML | Define navigation, rendering, and site-wide settings |
+| CSS | Control typography and appearance |
+| Git | Record the history of source changes |
+| GitHub | Store and share the source repository |
+| GitHub Actions | Render and publish a selected version |
+| GitHub Pages | Serve the rendered website |
+| Cloudflare | Provide the DNS connection to our custom domain |
+| Safari | Inspect the result as a reader sees it |
+
+There are three copies of particular interest:
+
+::: {.content-visible when-format="html"}
+```{mermaid}
+flowchart TD
+  A[Local Quarto source] <-->|Git pull and push| B[GitHub main branch]
+  B -->|Quarto render in Actions| C[GitHub gh-pages branch]
+  C -->|Pages deployment| D[szczupak.ca]
+  E[Human and AI] -->|Review and edit| A
+  D -->|Browser verification| E
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+```text
+Human and AI <--> Local Quarto source
+                        | Git pull / push
+                        v
+                  GitHub main branch
+                        | Quarto render in Actions
+                        v
+                  GitHub gh-pages branch
+                        | Pages deployment
+                        v
+                  szczupak.ca (browser verification)
+```
+:::
+
+The source repository is not itself the public website. The `main` branch contains editable documents; the `gh-pages` branch contains their rendered counterparts. A successful commit is not necessarily a successful publication.
+
+## 3. Building the first website
+
+Install [Quarto](https://quarto.org/), Git, and, if using the command-line publishing route, the [GitHub CLI](https://cli.github.com/). RStudio or another text editor is optional for this particular static website. A GitHub account and a domain name are needed for our particular hosting arrangement.
+
+Our source project lives in `~/Documents/The Menagerie/szczupak.ca`. The following is a simplified view of its current structure:
+
+```text
+szczupak.ca/
+├── _quarto.yml
+├── index.qmd
+├── catalogue.qmd
+├── about.qmd
+├── aesopian-abominations.qmd
+├── conversations.qmd
+├── macbreath.qmd
+├── styles.css
+├── images/
+├── favicon.png
+├── CNAME
+├── .nojekyll
+└── .github/workflows/publish-quarto.yml
+```
+
+The first five working ingredients for a minimal new project are an index document, a configuration file, a stylesheet, Git, and a browser. Our configuration contains the following (abridged here):
+
+```yaml
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - catalogue.qmd
+    - about.qmd
+    - aesopian-abominations.qmd
+    - conversations.qmd
+    - macbreath.qmd
+  resources:
+    - CNAME
+    - .nojekyll
+
+website:
+  title: "Szczupak Press"
+  site-url: https://szczupak.ca
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: catalogue.qmd
+        text: Catalogue
+      - href: about.qmd
+        text: About
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    lang: en-CA
+```
+
+Because we explicitly list the pages to render, adding a new page also requires an entry in that list and normally a link from another page.
+
+A `.qmd` document is simply structured text. Here is an illustrative catalogue entry:
+
+```markdown
+### Aesopian Abominations
+
+*Fables, Fallacies and Unnatural Conclusions*
+
+[Read seventeen selected abominations](aesopian-abominations.qmd)
+```
+
+Quarto converts the link to the appropriate HTML destination when it builds the website. The pike emblem, the typography, and the publication imprint can be shared throughout the website without copying them into every story.
+
+From a new project's directory, test the site:
+
+```bash
+quarto render
+quarto preview
+```
+
+The former writes the HTML into `_site`; the latter starts a local preview server. `_site` and Quarto's intermediate `.quarto` directory are ignored by Git in our source branch. They are products of rendering, not our master manuscripts.
+
+## 4. The original publication
+
+Our GitHub repository is [bob-debilder/szczupak](https://github.com/bob-debilder/szczupak). This is the initial sequence recorded in the project's README and used for the original launch:
+
+```bash
+git init -b main
+git add .
+git commit -m "Build Szczupak Press website"
+gh repo create bob-debilder/szczupak \
+  --public --source=. --remote=origin --push
+quarto publish gh-pages --no-browser
+```
+
+These are creation commands, **not commands to repeat on the existing repository**. Substitute your own repository and review what is staged before making anything public. Authentication with `gh auth login` is required if the CLI is not already authorized. Never place tokens or account passwords in the repository.
+
+In the GitHub repository's Pages settings, select deployment from the `gh-pages` branch at its root. Set the custom domain, configure DNS with the domain provider, and enable HTTPS when available. In our case the domain is `szczupak.ca`; the `CNAME` file contains that name, and `.nojekyll` prevents GitHub from applying an unnecessary Jekyll processing step. Both are carried through the Quarto render.
+
+For a new site, first establish that the GitHub Pages address works, then configure the custom domain using [GitHub's current domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages). Our Menagerie standard is Cloudflare for DNS. The exact live DNS records are deliberately not reproduced here; use the values GitHub specifies for your domain and inspect existing mail and other records before making changes.
+
+## 5. Updating the website by conversation
+
+The most interesting aspect of the system is not that Quarto can turn Markdown into HTML. That was never particularly difficult. It is that a publishing instruction can be expressed in ordinary language while the resulting alteration remains a conventional, inspectable Git change.
+
+On December 29, Robbert reviewed a new batch of twelve abominations and accepted Igor's ratings. He then gave this instruction:
+
+> you can add these to our szczupak preview
+
+The two decisions are distinct. Accepting a rating is an editorial decision; adding the text to a public preview is a publication decision. Igor enlarged the preview from five stories to seventeen, retained the earlier five, updated the catalogue link, and kept the source notes and ratings private. The accepted manuscript supplied the text; nothing was reconstructed from memory.
+
+For repeatable results, a more explicit instruction might be:
+
+> Add the twelve approved stories from Batch 003 to the public Aesopian Abominations preview. Preserve the existing stories verbatim. Update the catalogue count. Do not publish the coverage register, source notes, editorial ratings, or unapproved manuscripts. Render and check the result, commit the two source files, publish, verify the public page, and synchronize the local repository.
+
+This is not a special programming language. It is an editorial brief with a definition of completion.
+
+### The source modification
+
+The two affected files were `aesopian-abominations.qmd` and `catalogue.qmd`. The first gained twelve stories; the second acquired a link reading “Read seventeen selected abominations.”
+
+The ordinary local commands for this kind of update are:
+
+```bash
+cd "$HOME/Documents/The Menagerie/szczupak.ca"
+git status --short --branch
+git pull --ff-only
+# Make the approved changes in the two files.
+git diff -- aesopian-abominations.qmd catalogue.qmd
+quarto render
+git add aesopian-abominations.qmd catalogue.qmd
+git diff --cached
+git commit -m "Expand Aesopian Abominations preview with Batch 003"
+git push origin main
+```
+
+If the branch is dirty or has diverged, stop and resolve the differences instead of forcing a push or resetting someone else's work. The displayed commands are an example of the procedure, not an instruction to repeat the December 29 commit.
+
+On December 29 the AI's shell could read the original project but could not modify it or push over the network. Igor therefore worked in a separate authorized clone, rendered the site there, and used the signed-in GitHub Desktop application to push the commit. No credentials were copied into chat or source code. After publishing, the original Mac repository was pulled separately through GitHub Desktop.
+
+## 6. Publishing is now a separate step
+
+Initially we used `quarto publish gh-pages --no-browser` from the local machine. We subsequently added an on-demand GitHub Actions workflow named **Render and publish Szczupak Press**. Ordinary content pushes to `main` do not start this workflow automatically under its current trigger configuration; a change to the workflow file itself can trigger it, and normal publication is manually dispatched.
+
+To publish an approved source commit:
+
+1. Open the [repository's Actions page](https://github.com/bob-debilder/szczupak/actions).
+2. Choose **Render and publish Szczupak Press**.
+3. Select **Run workflow** from the `main` branch.
+4. Watch it run. It installs Quarto, renders `_site`, checks specified features of the Conversations preview and the custom-domain files, and publishes the output to `gh-pages` if it has changed.
+5. The workflow requests a Pages build. Check the resulting **pages-build-deployment** run as well.
+6. Visit the public website in a browser and check the actual changed pages and links.
+
+The CLI equivalent, from an authenticated clone, is:
+
+```bash
+gh workflow run publish-quarto.yml --ref main
+gh run list --workflow publish-quarto.yml
+```
+
+The workflow is version-controlled in `.github/workflows/publish-quarto.yml`; readers can inspect its [current source](https://github.com/bob-debilder/szczupak/blob/main/.github/workflows/publish-quarto.yml). Our December 29 run produced source commit `5cf3a49` and rendered commit `34f7c1b`. The [render run](https://github.com/bob-debilder/szczupak/actions/runs/52586488656) and [Pages deployment](https://github.com/bob-debilder/szczupak/actions/runs/52586577500) both completed successfully. We then refreshed the live preview in Safari and counted seventeen story headings.
+
+## 7. The final synchronization
+
+A colleague can make a legitimate change to the shared repository without that change immediately appearing in your local directory. An AI working in another clone is no exception.
+
+After an AI-assisted update, synchronize the original repository, using GitHub Desktop's **Fetch origin** and **Pull origin** controls, or:
+
+```bash
+cd "$HOME/Documents/The Menagerie/szczupak.ca"
+git status --short --branch
+git pull --ff-only
+git status --short --branch
+git log -1 --oneline
+```
+
+After the December 29 update the final output was:
+
+```text
+## main...origin/main
+5cf3a49 Expand Aesopian Abominations preview with Batch 003
+```
+
+The local source contained all seventeen story headings and there were no unstaged or staged changes. The published site was already verified. The local `_site` render is ignored by Git and can still be older; use `quarto render` or `quarto preview` if you want to refresh it locally.
+
+## 8. When something goes wrong
+
+| Symptom | What to check |
+|---|---|
+| A push is rejected | Check `git status`, fetch, and inspect divergence; do not force-push. |
+| GitHub is updated but the website is unchanged | Check whether the render workflow and Pages deployment have actually run. |
+| Quarto reports a render failure | Read the render error; inspect YAML, file paths, and Markdown syntax. |
+| A new page is missing | Check the explicit `project.render` list and catalogue/navigation link. |
+| The old page appears after deployment | Refresh, check the deployment commit, and allow for caching. |
+| The custom domain is unavailable | Check Pages status, the custom domain, and DNS separately. |
+| The AI cannot authenticate or write locally | Ask for the required sign-in or use an authorized clone; never bypass access controls. |
+
+Whenever an AI says it has updated a website, we should be able to ask three questions: **Which files changed? Which commit contains the changes? Have you seen the new public page?**
+
+## 9. A reproducible editorial routine
+
+- Approve the exact content and the scope of public disclosure.
+- Start from the latest source, inspect the changes, and render locally where possible.
+- Commit only the approved changes and push.
+- Dispatch the publication workflow and verify deployment.
+- Inspect the public page, not merely the success message.
+- Synchronize the original local repository.
+
+This arrangement is modest but useful. Robbert remains the publisher and final editorial authority. Igor acts as a collaborator, editor, programmer, and occasionally a somewhat elaborate interface to Git. The manuscripts remain legible without the AI, and each publication can be traced to a specific source revision.
+
+The real value of this workflow is not that a human no longer needs to understand Git. It is that the human can spend less time operating Git while retaining the ability to understand, inspect, and correct what has been done.
+
+## Further reading
+
+- [Quarto: Publishing to GitHub Pages](https://quarto.org/docs/publishing/github-pages.html)
+- [Quarto: The publish command](https://quarto.org/docs/cli/publish.html)
+- [GitHub: Running a workflow manually](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+- [GitHub: Custom domains and GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
+- [Szczupak Press: Aesopian Abominations](https://szczupak.ca/aesopian-abominations.html)
+
+**Cite as:** von Grindstein, I., and de Bilder, R. (2026). *From Manuscript to Website: Building and maintaining Szczupak Press with a human and an AI*. STOAT. <https://stoat.ca/reproducibility/from-manuscript-to-szczupak.html>

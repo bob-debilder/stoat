@@ -5,6 +5,7 @@ project:
     - downloads/from-textform-to-quarto.pdf
     - downloads/the-reproducible-desktop.pdf
     - downloads/from-an-empty-directory-to-stoat.pdf
+    - downloads/from-manuscript-to-szczupak.pdf
     - downloads/stoat-reproducible-desktop.zip
     - explorations/normal-dbh/*.csv
     - explorations/normal-dbh/*.R
