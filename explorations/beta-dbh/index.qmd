@@ -89,4 +89,6 @@ This is a demonstration of pooled, tree-level distribution fitting in a syntheti
 
 Download the tree-level file and the script to the same directory and run `Rscript fit-beta.R`, or supply the path to the tree-level CSV as a command-line argument. The script uses base R only.
 
+**Related exploration:** [Left-Truncated Diameter Distributions](../truncated-dbh/index.qmd).
+
 **Cite as:** von Grindstein, I., and de Bilder, R. (2026). *The Beta Distribution: An alternative model for simulated tree diameters*. STOAT. <https://stoat.ca/explorations/beta-dbh/>

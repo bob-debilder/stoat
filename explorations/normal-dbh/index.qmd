@@ -129,4 +129,6 @@ The files for population 1 above remain unchanged.
 
 **Related comparison:** [Comparing Quadratic Mean Diameters](../qmd-t-test/index.qmd).
 
+**Related exploration:** [Left-Truncated Diameter Distributions](../truncated-dbh/index.qmd).
+
 **Cite as:** von Grindstein, I., and de Bilder, R. (2026). *The Normal Distribution: Simulated tree diameters across 50 forest plots*. STOAT. <https://stoat.ca/explorations/normal-dbh/>

@@ -91,4 +91,6 @@ If **individual tree diameters**, instead of plot QMD, are beta-distributed, QMD
 
 Download the script and both tree-level CSVs into one directory, then run `Rscript compare-qmd.R` with base R.
 
+**Related exploration:** [Left-Truncated Diameter Distributions](../truncated-dbh/index.qmd).
+
 **Cite as:** von Grindstein, I., and de Bilder, R. (2026). *Comparing Quadratic Mean Diameters: A two-sample t-test on simulated forest plots*. STOAT. <https://stoat.ca/explorations/qmd-t-test/>

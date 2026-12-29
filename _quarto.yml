@@ -14,6 +14,8 @@ project:
     - explorations/normal-dbh/population-2/*.R
     - explorations/qmd-t-test/*.csv
     - explorations/qmd-t-test/*.R
+    - explorations/truncated-dbh/*.csv
+    - explorations/truncated-dbh/*.R
     - CNAME
 website:
   title: STOAT

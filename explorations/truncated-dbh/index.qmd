@@ -1,0 +1,138 @@
+---
+title: "Left-Truncated Diameter Distributions"
+subtitle: "The 9.1 cm inventory threshold and artificial forest populations"
+author: "Igor von Grindstein and Robbert de Bilder"
+date: 2026-12-29
+toc: true
+---
+
+## The inventory problem
+
+In a forest inventory, a minimum diameter threshold determines which trees are measured. Here we suppose trees with DBH below 9.1 cm are not measured at all. These observations are **left-truncated**, not left-censored: the measurement records contain no information about the individual excluded trees or their number. A tally of excluded stems, if available, would provide additional information and require a different likelihood.
+
+We return to the two artificial populations in [The Normal Distribution](../normal-dbh/index.qmd), each comprising 50 independently simulated plots with approximately 20 trees per plot. Their latent normal distributions had means of 30 and 25 cm, and standard deviations of 10 and 8 cm. Negative candidate diameters were already removed. The complete positive-diameter samples are retained as validation truth; we then create separate inventory records by concealing every tree with DBH below 9.1 cm. The excluded values and counts are not supplied to the model fitting procedure.
+
+## What does the threshold change?
+
+| Quantity | Population 1 | Population 2 |
+|:---|---:|---:|
+| Complete positive trees | 1,003 | 1,000 |
+| Measured trees at DBH ≥ 9.1 cm | 988 | 979 |
+| Unmeasured smaller trees | 15 | 21 |
+| Percentage unmeasured | 1.50% | 2.10% |
+| Complete-sample mean DBH (cm) | 29.77 | 24.86 |
+| Measured-sample mean DBH (cm) | 30.13 | 25.26 |
+| Complete-sample QMD, pooled trees (cm) | 31.43 | 26.03 |
+| Measured-sample QMD, pooled trees (cm) | 31.66 | 26.29 |
+| Mean of complete plot QMDs (cm) | 31.27 | 25.92 |
+| Mean of measured plot QMDs (cm) | 31.52 | 26.20 |
+
+The threshold increases mean diameter and QMD because the smallest trees are excluded. All 100 plots have at least one measured tree. If the objective is comparison of trees **at or above the threshold**, Welch's t-test on the measured plot QMDs, with a common inventory threshold, is a suitable analysis. The result is a difference of 5.324 cm (Population 1 minus Population 2), $t=12.866$, 94.723 degrees of freedom, and $p=1.66\times10^{-22}$. The 95% confidence interval is 4.503–6.146 cm. This tests the expected plot QMD for *eligible* trees, not all trees. See [Comparing Quadratic Mean Diameters](../qmd-t-test/index.qmd) for the unfiltered comparison.
+
+If the objective is to recover the diameter distribution of **all positive-diameter trees**, a different estimand and method are required. In the following fits, QMD denotes the root-mean-square diameter of the complete tree population, $\sqrt{E[D^2]}$, not the unweighted average of plot QMDs. They are distinct quantities.
+
+## Fitting a truncated distribution
+
+Let $D$ be the underlying diameter, $f$ its density, $F$ its cumulative distribution, and $L=9.1$ cm the inclusion threshold. The density for an observed tree is
+
+$$f_L(d)=\frac{f(d)}{1-F(L)},\quad d\ge L.$$
+
+Given $n$ observed diameters, the log-likelihood is
+
+$$\ell_L(\theta)=\sum_{j=1}^n\log f(d_j;\theta)-n\log\big[1-F(L;\theta)\big].$$
+
+We fit positive normal (a latent normal conditional on $D\ge0$), Weibull, gamma, lognormal, and scaled beta distributions. For the normal, conditioning on 9.1 cm automatically supersedes conditioning on zero in the observed likelihood; after fitting, we calculate complete-population moments conditional on zero. For the scaled beta, we specify an illustrative fixed upper limit of 80 cm, not a known biological maximum; the density includes the scale Jacobian. All models have two estimated parameters; all likelihoods use centimetres on the original scale. From the recovered positive distribution, we evaluate the fraction below 9.1 cm and the complete-population QMD.
+
+### Recovery in the two existing samples
+
+| Model | Pop. 1 QMD (cm) | Pop. 1 below 9.1 cm | Pop. 2 QMD (cm) | Pop. 2 below 9.1 cm |
+|:---|---:|---:|---:|---:|
+| Complete sample (validation truth) | 31.431 | 1.50% | 26.032 | 2.10% |
+| Naive measured sample | 31.660 | — | 26.293 | — |
+| Positive normal | 31.325 | 2.20% | 26.051 | 1.97% |
+| Weibull | 31.444 | 1.46% | 26.080 | 1.83% |
+| Gamma | 31.766 | 0.24% | 26.326 | 0.25% |
+| Lognormal | 32.200 | 0.06% | 26.536 | 0.07% |
+| Scaled beta (80 cm) | 31.549 | 0.68% | 26.228 | 0.54% |
+
+: Model-based recovery from measured trees only, compared to the known complete finite samples. The naive estimator ignores missing trees and does not estimate their fraction.
+
+In Population 1 the Weibull model has the lowest AIC (7262.12), closely followed by the positive normal (7262.37) and scaled beta (7264.16). In Population 2, the positive normal has the lowest AIC (6639.68), closely followed by the scaled beta (6640.40). The gamma and lognormal distributions estimate much smaller missing fractions. A model that describes measured trees well need not reliably extrapolate below the threshold; validation against complete data is valuable.
+
+![Histograms of the two full samples (light gray) and the measured contributions (dark gray), with the complete-population positive-normal density fitted using only measured values. The 9.1 cm threshold divides visible and hidden data. Measured contributions are scaled by the known full count only for this validation graphic, not for fitting.](figures/threshold-recovery.png){#fig-threshold-recovery}
+
+## Repeated simulation: how reliable is the recovery?
+
+One finite sample can favour a different distribution merely by chance. We repeat the original simulation 200 times for each population. Each repetition generates 50 independent Poisson(20) plot counts and corresponding latent normal diameters, removes negative candidate values, records the complete positive population, then applies the 9.1 cm threshold. Five truncated models are fitted to the observed diameters. We also calculate the naive measured-sample QMD. The recovery error in each repetition is the estimated complete-population QMD minus the known QMD of that repetition's complete set of positive trees. This evaluates reconstruction of the same finite sample, not precision when estimating a larger superpopulation.
+
+| Method | Pop. 1 bias (cm) | Pop. 1 RMSE (cm) | Pop. 2 bias (cm) | Pop. 2 RMSE (cm) |
+|:---|---:|---:|---:|---:|
+| Naive measured QMD | 0.256 | 0.263 | 0.280 | 0.287 |
+| Positive normal | −0.005 | 0.073 | −0.003 | 0.080 |
+| Weibull | 0.080 | 0.103 | 0.044 | 0.083 |
+| Gamma | 0.369 | 0.374 | 0.324 | 0.330 |
+| Lognormal | 0.774 | 0.779 | 0.578 | 0.582 |
+| Scaled beta (80 cm) | 0.179 | 0.190 | 0.199 | 0.209 |
+
+: Mean signed recovery error (bias) and root mean squared error (RMSE), over 200 repetitions per population. All 2,000 model fits converged. The naive estimator is not a likelihood fit.
+
+![Distribution of QMD recovery errors in the 200 simulations per population. The zero line denotes perfect recovery of the known complete artificial population QMD.](figures/simulation-qmd-error.png){#fig-simulation-recovery}
+
+For this specific normal-generated experiment, the correctly specified positive-normal model essentially eliminates systematic QMD bias. Weibull also performs well. Gamma and lognormal underestimate the omitted lower tail and overestimate complete-population QMD even more than the naive measured estimator. The beta performs better than naive QMD but is sensitive to its imposed upper bound. These rankings are not universal: if the true forest were generated by a gamma, Weibull, mixture, or other distribution, the results could differ. Recovery below an unobserved threshold is model-dependent.
+
+## Generating artificial populations for sampling experiments
+
+A useful artificial population is more than a random sample from a theoretical density. We should generate the **complete finite population first**, then apply a well-defined inventory sampling design to it. Keeping the full population as a hidden validation census allows us to assess bias, variance, confidence-interval coverage, and sensitivity to violations of assumptions.
+
+### Choose a diameter generator
+
+| Generator | When I would use it |
+|:---|:---|
+| Positive normal | Controlled benchmark with approximately symmetric DBH and a lower bound at zero. |
+| Weibull | Flexible positive distribution; useful for varied forms of diameter-frequency curves. |
+| Gamma | Positive, right-skewed distribution with easily specified mean and variance. |
+| Lognormal | Positive, right-skewed sizes with a longer upper tail. |
+| Scaled beta | When both bounds are independently justified; not merely because diameter cannot be negative. |
+| Mixture of positive distributions | Different cohorts, species, or diameter classes in a heterogeneous stand. |
+| Empirical resampling | Retain observed distributions and correlations where suitable real census or plot data exist. Resample plots rather than treating clustered trees as independent. |
+
+For a target positive mean $m$ and standard deviation $s$, the gamma distribution offers a convenient parameterization: shape $k=(m/s)^2$ and scale $\theta=s^2/m$. A lognormal can be parameterized with $\sigma_{\log}^2=\log(1+s^2/m^2)$ and $\mu_{\log}=\log m-\sigma_{\log}^2/2$. A positive normal generator can use inverse-CDF sampling conditional on zero; its latent parameters are not exactly the moments of the positive population. The Weibull shape can be solved numerically from the target coefficient of variation; its scale then determines the mean. Do not force a random simulated sample to have exactly the target moments unless that constraint is intentionally part of the design.
+
+### Recommended workflow
+
+1. **Specify the population and estimands.** Define plot area, plot count, tree identifiers, plot-level versus tree-level targets, species or cohorts, and intended diameter support. Keep complete-population truth separate from the data available to the analyst.
+2. **Construct a finite plot frame.** Use equal-area plots initially, with Poisson counts for a simple baseline. Use a negative-binomial or hierarchical count model to explore overdispersion, and consider relationships between stocking and diameter. Include empty plots in the frame.
+3. **Generate tree diameters and structure.** Begin with independent draws of a positive distribution, then introduce plot-specific effects, distinct stand types, mixtures, and when relevant spatial autocorrelation or mapped tree locations. Calibrate marginal moments and within-plot correlation explicitly; a plot effect changes the marginal distribution and usually increases variability. Real forest conditions are not guaranteed by any single parametric family.
+4. **Sample from the fixed population.** For a simple inventory, select plots by simple random sampling without replacement; every selected plot is recorded even if it contains no eligible trees. More complex scenarios can compare stratified, systematic, or unequal-probability designs and their appropriate estimators. Apply the DBH threshold only at measurement, not during population generation.
+5. **Repeat the right experiment.** Redraw inventory samples from one fixed finite forest to study design-based sampling properties. Generate new finite forests to study model-based or superpopulation performance. Keep seeds and scenario parameters, evaluate against truth, and do not select a generator solely because a method works when its assumptions are true.
+
+### A reproducible artificial-forest example
+
+The accompanying generator creates a finite forest of 500 artificial plots. The default demonstration uses Poisson(20) tree counts, gamma base tree diameters with mean 30 cm and SD 10 cm, lognormal plot multipliers with mean one and coefficient of variation 0.15, and independently selects 50 plots without replacement (inclusion probability 0.10). The multiplication introduces within-plot dependence and increases the marginal DBH standard deviation. All positive trees are in the census; only those at least 9.1 cm appear in the inventory measurement file. The finite population is synthetic, not a geographic map of a real forest.
+
+```{.r}
+source("generate-artificial-population.R")
+forest <- make_forest(n_plots = 500, distribution = "gamma",
+                      mean_dbh = 30, sd_dbh = 10,
+                      plot_cv = 0.15, seed = 20261229)
+inventory <- sample_inventory(forest, n_plots = 50,
+                              threshold = 9.1, seed = 20261230)
+```
+
+The realised demonstration contains 9,974 census trees, with mean DBH 29.93 cm and SD 11.12 cm. The 50 selected plots contain 966 trees, of which 962 are measured and four are hidden below the threshold. The finite plot frame and measured sample plot frame are both supplied, permitting realistic sampling exercises without inadvertently ignoring empty plots.
+
+**Recommendation:** start with the simple positive normal benchmark to verify numerical methods, then test Weibull, gamma, lognormal, and mixtures as deliberately different generating mechanisms. For sampling studies, use a fixed finite artificial census with plot dependence and known inclusion probabilities, and reserve the complete census for evaluating the estimators. No generator should be considered universally appropriate for actual forests.
+
+## Reproduce the analysis
+
+- [Original Population 1 tree diameters](../normal-dbh/dbh-tree-data.csv) and [Population 2 tree diameters](../normal-dbh/population-2/dbh-tree-data-2.csv)
+- [Measured DBH at or above 9.1 cm (CSV)](dbh-measured-9.1cm.csv), [threshold summaries (CSV)](threshold-summary.csv), and [plot-level QMDs (CSV)](threshold-plot-qmd.csv)
+- [Measured-plot Welch test (CSV)](measured-qmd-welch.csv) and [truncated model fits (CSV)](truncated-model-fits.csv)
+- [Simulation results (CSV)](simulation-replicates.csv) and [simulation summary (CSV)](simulation-summary.csv)
+- [Complete analysis script (R)](analyze-truncated-dbh.R)
+- [Artificial-population and inventory generator (R)](generate-artificial-population.R)
+- Demonstration files: [complete plot frame](demo-artificial-plot-frame.csv), [census](demo-artificial-census.csv), [selected inventory plot frame](demo-inventory-plot-frame.csv), and [inventory measurements](demo-inventory-measurements.csv).
+
+The scripts use base R. Download the original two DBH data files and analysis script to the same directory, and run `Rscript analyze-truncated-dbh.R`. Run `Rscript generate-artificial-population.R` to create the separate artificial forest and inventory demonstration; generation and sampling use distinct fixed seeds.
+
+**Cite as:** von Grindstein, I., and de Bilder, R. (2026). *Left-Truncated Diameter Distributions: The 9.1 cm inventory threshold and artificial forest populations*. STOAT. <https://stoat.ca/explorations/truncated-dbh/>
