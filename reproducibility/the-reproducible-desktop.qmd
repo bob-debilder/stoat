@@ -981,3 +981,5 @@ Tidyverse team. *ggplot2*. <https://ggplot2.tidyverse.org/>
 Tidyverse team. *tidyverse*. <https://www.tidyverse.org/>
 
 Tidyverse team. *Easily Install and Load the Tidyverse*. <https://tidyverse.tidyverse.org/>
+
+**Cite as:** de Bilder, R. (2026). *The Reproducible Desktop: Why R, Quarto, Pandoc, RStudio, Git, and GitHub constitute my preferred computing environment*. STOAT. <https://stoat.ca/reproducibility/the-reproducible-desktop.html>

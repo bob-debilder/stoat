@@ -193,3 +193,5 @@ Apple. (2002, January 7). *Apple Unveils the New iMac*. <https://www.apple.com/n
 *John Tukey*. Wikipedia. <https://en.wikipedia.org/wiki/John_Tukey>
 
 *Edward Tufte*. Wikipedia. <https://en.wikipedia.org/wiki/Edward_Tufte>
+
+**Cite as:** de Bilder, R. (2026). *From TEXTFORM to Quarto: Forty-six years of scientific computing*. STOAT. <https://stoat.ca/computing-history/from-textform-to-quarto.html>

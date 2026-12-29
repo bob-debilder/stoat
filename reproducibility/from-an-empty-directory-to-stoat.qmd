@@ -481,3 +481,5 @@ STOAT. *Statistical Tools, Optimization, and Text*. <https://stoat.ca>
 
 - *The Reproducible Desktop*. <https://stoat.ca/reproducibility/the-reproducible-desktop.html>
 - *From TEXTFORM to Quarto*. <https://stoat.ca/computing-history/from-textform-to-quarto.html>
+
+**Cite as:** von Grindstein, I., and de Bilder, R. (2026). *From an Empty Directory to STOAT: Building a scientific website through human–AI collaboration*. STOAT. <https://stoat.ca/reproducibility/from-an-empty-directory-to-stoat.html>

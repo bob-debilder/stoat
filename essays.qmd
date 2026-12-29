@@ -9,4 +9,4 @@ toc: false
 | [From an Empty Directory to STOAT](reproducibility/from-an-empty-directory-to-stoat.qmd) | Igor von Grindstein and Robbert de Bilder | 2026-12-28 |
 | [From TEXTFORM to Quarto](computing-history/from-textform-to-quarto.qmd) | Robbert de Bilder | 2026-12-28 |
 
-Each essay contains its canonical online address and, where available, a PDF edition and supplementary source files.
+Each essay contains a recommended citation (Cite as), its canonical online address, and, where available, a PDF edition and supplementary source files.
