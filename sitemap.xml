@@ -2,74 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://stoat.ca/text-processing.html</loc>
-    <lastmod>2026-12-29T02:17:57.026Z</lastmod>
+    <lastmod>2026-12-29T18:42:01.859Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/programming.html</loc>
-    <lastmod>2026-12-29T02:17:57.024Z</lastmod>
+    <lastmod>2026-12-29T18:42:01.858Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/index.html</loc>
-    <lastmod>2026-12-29T08:19:08.046Z</lastmod>
+    <lastmod>2026-12-29T18:44:59.238Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/reproducibility/the-reproducible-desktop.html</loc>
-    <lastmod>2026-12-29T08:23:32.602Z</lastmod>
+    <lastmod>2026-12-29T18:44:59.239Z</lastmod>
   </url>
   <url>
-    <loc>https://stoat.ca/probability.html</loc>
-    <lastmod>2026-12-29T09:02:09.099Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/explorations/truncated-dbh/index.html</loc>
-    <lastmod>2026-12-29T09:02:09.101Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/explorations/normal-dbh/index.html</loc>
-    <lastmod>2026-12-29T09:02:09.100Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/explorations/beta-dbh/index.html</loc>
-    <lastmod>2026-12-29T08:53:15.877Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/computing-history/from-textform-to-quarto.html</loc>
-    <lastmod>2026-12-29T08:23:32.599Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/computing-history.html</loc>
-    <lastmod>2026-12-29T02:17:57.021Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/explorations.html</loc>
-    <lastmod>2026-12-29T09:02:09.098Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/explorations/interactive-sampling/index.html</loc>
-    <lastmod>2026-12-29T09:02:09.046Z</lastmod>
-  </url>
-  <url>
-    <loc>https://stoat.ca/explorations/qmd-t-test/index.html</loc>
-    <lastmod>2026-12-29T09:02:09.101Z</lastmod>
+    <loc>https://stoat.ca/reproducibility/from-manuscript-to-szczupak.html</loc>
+    <lastmod>2026-12-29T18:45:25.882Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/reproducibility.html</loc>
-    <lastmod>2026-12-29T02:17:57.024Z</lastmod>
+    <lastmod>2026-12-29T18:44:59.304Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/explorations/qmd-t-test/index.html</loc>
+    <lastmod>2026-12-29T18:44:59.232Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/explorations/interactive-sampling/index.html</loc>
+    <lastmod>2026-12-29T18:44:59.228Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/explorations.html</loc>
+    <lastmod>2026-12-29T18:44:59.226Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/computing-history.html</loc>
+    <lastmod>2026-12-29T18:42:01.856Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/computing-history/from-textform-to-quarto.html</loc>
+    <lastmod>2026-12-29T18:44:59.222Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/explorations/beta-dbh/index.html</loc>
+    <lastmod>2026-12-29T18:44:59.228Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/explorations/normal-dbh/index.html</loc>
+    <lastmod>2026-12-29T18:44:59.230Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/explorations/truncated-dbh/index.html</loc>
+    <lastmod>2026-12-29T18:44:59.236Z</lastmod>
+  </url>
+  <url>
+    <loc>https://stoat.ca/probability.html</loc>
+    <lastmod>2026-12-29T18:44:59.238Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/reproducibility/from-an-empty-directory-to-stoat.html</loc>
-    <lastmod>2026-12-29T08:23:32.604Z</lastmod>
+    <lastmod>2026-12-29T18:44:59.239Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/essays.html</loc>
-    <lastmod>2026-12-29T08:23:32.607Z</lastmod>
+    <lastmod>2026-12-29T18:44:59.304Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/optimization.html</loc>
-    <lastmod>2026-12-29T02:17:57.024Z</lastmod>
+    <lastmod>2026-12-29T18:42:01.858Z</lastmod>
   </url>
   <url>
     <loc>https://stoat.ca/visualization.html</loc>
-    <lastmod>2026-12-29T09:02:09.099Z</lastmod>
+    <lastmod>2026-12-29T18:44:59.239Z</lastmod>
   </url>
 </urlset>
