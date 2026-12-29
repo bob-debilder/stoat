@@ -23,7 +23,7 @@ On December 28, 2026, a human and an artificial intelligence set out to construc
 
 The human owned a domain name, had considerable experience with scientific computing, and possessed reasonably definite opinions about how scientific information ought to be presented. The artificial intelligence possessed a considerable quantity of information about software development, an enthusiasm for generating configuration files, and an occasionally unjustified confidence that everything would work on the first attempt.
 
-The result of their collaboration was STOAT — Statistical Tools, Optimization, and Theory.
+The result of their collaboration was STOAT — originally Statistical Tools, Optimization, and Theory, now Statistical Tools, Optimization, and Text.
 
 The purpose of this essay is to describe how we constructed the website, why we selected particular technologies, what went wrong, and what we learned in the process.
 
@@ -475,7 +475,7 @@ Quarto. *Publishing to GitHub Pages*. <https://quarto.org/docs/publishing/github
 
 STOAT. *Source repository*. <https://github.com/bob-debilder/stoat>
 
-STOAT. *Statistical Tools, Optimization, and Theory*. <https://stoat.ca>
+STOAT. *Statistical Tools, Optimization, and Text*. <https://stoat.ca>
 
 ## Related STOAT essays
 
