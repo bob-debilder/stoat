@@ -32,21 +32,21 @@
     "href": "index.html",
     "title": "STOAT",
     "section": "",
-    "text": "Stoat in its white winter coat with a black-tipped tail\n\n\n\n\n\nStatistical Tools, Optimization and Theory\nStatistical and Programming Explorations"
+    "text": "Stoat in its white winter coat with a black-tipped tail\n\n\n\n\n\nStatistical Tools, Optimization, and Theory\nStatistical and Programming Explorations"
   },
   {
     "objectID": "index.html#a-laboratory-for-computational-curiosity.",
     "href": "index.html#a-laboratory-for-computational-curiosity.",
     "title": "STOAT",
     "section": "A laboratory for computational curiosity.",
-    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 01:04 UTC"
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 02:19 UTC"
   },
   {
     "objectID": "reproducibility/the-reproducible-desktop.html",
     "href": "reproducibility/the-reproducible-desktop.html",
     "title": "The Reproducible Desktop",
     "section": "",
-    "text": "Online edition: https://stoat.ca/reproducibility/the-reproducible-desktop.html\nRevision date: 2026-12-28\nAll STOAT essays\nSTOAT: Statistical Tools, Optimization and Theory"
+    "text": "Online edition: https://stoat.ca/reproducibility/the-reproducible-desktop.html\nRevision date: 2026-12-28\nAll STOAT essays\nSTOAT: Statistical Tools, Optimization, and Theory"
   },
   {
     "objectID": "reproducibility/the-reproducible-desktop.html#introduction",
@@ -312,7 +312,7 @@
     "href": "reproducibility/from-an-empty-directory-to-stoat.html#introduction",
     "title": "From an Empty Directory to STOAT",
     "section": "1. Introduction",
-    "text": "1. Introduction\nOn December 28, 2026, a human and an artificial intelligence set out to construct a website devoted to statistical and programming explorations.\nThe human owned a domain name, had considerable experience with scientific computing, and possessed reasonably definite opinions about how scientific information ought to be presented. The artificial intelligence possessed a considerable quantity of information about software development, an enthusiasm for generating configuration files, and an occasionally unjustified confidence that everything would work on the first attempt.\nThe result of their collaboration was STOAT — Statistical Tools, Optimization and Theory.\nThe purpose of this essay is to describe how we constructed the website, why we selected particular technologies, what went wrong, and what we learned in the process.\nIt is not a description of the theoretically perfect way to construct a website. It is a description of how we actually constructed one."
+    "text": "1. Introduction\nOn December 28, 2026, a human and an artificial intelligence set out to construct a website devoted to statistical and programming explorations.\nThe human owned a domain name, had considerable experience with scientific computing, and possessed reasonably definite opinions about how scientific information ought to be presented. The artificial intelligence possessed a considerable quantity of information about software development, an enthusiasm for generating configuration files, and an occasionally unjustified confidence that everything would work on the first attempt.\nThe result of their collaboration was STOAT — Statistical Tools, Optimization, and Theory.\nThe purpose of this essay is to describe how we constructed the website, why we selected particular technologies, what went wrong, and what we learned in the process.\nIt is not a description of the theoretically perfect way to construct a website. It is a description of how we actually constructed one."
   },
   {
     "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#what-we-wanted-to-build",
@@ -424,7 +424,7 @@
     "href": "reproducibility/from-an-empty-directory-to-stoat.html#bibliography-and-online-resources",
     "title": "From an Empty Directory to STOAT",
     "section": "Bibliography and online resources",
-    "text": "Bibliography and online resources\nChacon, S., and Straub, B. Pro Git, second edition. https://git-scm.com/book/en/v2\nGitHub. Configuring a publishing source for your GitHub Pages site. https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site\nGitHub. Managing a custom domain for your GitHub Pages site. https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site\nGitHub. GitHub CLI manual. https://cli.github.com/manual/\nPandoc. Pandoc User’s Guide. https://pandoc.org/MANUAL.html\nQuarto. Creating a website. https://quarto.org/docs/websites/\nQuarto. Publishing to GitHub Pages. https://quarto.org/docs/publishing/github-pages.html\nSTOAT. Source repository. https://github.com/bob-debilder/stoat\nSTOAT. Statistical Tools, Optimization and Theory. https://stoat.ca"
+    "text": "Bibliography and online resources\nChacon, S., and Straub, B. Pro Git, second edition. https://git-scm.com/book/en/v2\nGitHub. Configuring a publishing source for your GitHub Pages site. https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site\nGitHub. Managing a custom domain for your GitHub Pages site. https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site\nGitHub. GitHub CLI manual. https://cli.github.com/manual/\nPandoc. Pandoc User’s Guide. https://pandoc.org/MANUAL.html\nQuarto. Creating a website. https://quarto.org/docs/websites/\nQuarto. Publishing to GitHub Pages. https://quarto.org/docs/publishing/github-pages.html\nSTOAT. Source repository. https://github.com/bob-debilder/stoat\nSTOAT. Statistical Tools, Optimization, and Theory. https://stoat.ca"
   },
   {
     "objectID": "reproducibility/from-an-empty-directory-to-stoat.html#related-stoat-essays",
