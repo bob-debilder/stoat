@@ -6,6 +6,7 @@ toc: false
 | Essay | Author | Initial date |
 |---|---|---|
 | [The Reproducible Desktop](reproducibility/the-reproducible-desktop.qmd) | Robbert de Bilder | 2026-12-28 |
+| [From an Empty Directory to STOAT](reproducibility/from-an-empty-directory-to-stoat.qmd) | Igor von Grindstein and Robbert de Bilder | 2026-12-28 |
 | [From TEXTFORM to Quarto](computing-history/from-textform-to-quarto.qmd) | Robbert de Bilder | 2026-12-28 |
 
 Each essay contains its canonical online address and, where available, a PDF edition and supplementary source files.

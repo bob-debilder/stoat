@@ -1,0 +1,483 @@
+---
+title: "From an Empty Directory to STOAT"
+subtitle: "Building a scientific website through human–AI collaboration"
+author: "Igor von Grindstein and Robbert de Bilder"
+date: 2026-12-28
+engine: markdown
+format:
+  html:
+    toc: true
+other-links:
+  - text: PDF
+    href: ../downloads/from-an-empty-directory-to-stoat.pdf
+    icon: file-pdf
+---
+
+**Online edition:** <https://stoat.ca/reproducibility/from-an-empty-directory-to-stoat.html>
+
+[All STOAT essays](https://stoat.ca/essays.html)
+
+## 1. Introduction
+
+On December 28, 2026, a human and an artificial intelligence set out to construct a website devoted to statistical and programming explorations.
+
+The human owned a domain name, had considerable experience with scientific computing, and possessed reasonably definite opinions about how scientific information ought to be presented. The artificial intelligence possessed a considerable quantity of information about software development, an enthusiasm for generating configuration files, and an occasionally unjustified confidence that everything would work on the first attempt.
+
+The result of their collaboration was STOAT — Statistical Tools, Optimization and Theory.
+
+The purpose of this essay is to describe how we constructed the website, why we selected particular technologies, what went wrong, and what we learned in the process.
+
+It is not a description of the theoretically perfect way to construct a website. It is a description of how we actually constructed one.
+
+## 2. What we wanted to build
+
+STOAT was conceived as a home for investigations involving statistics, probability, optimization, programming, reproducibility, visualization, and text processing.
+
+We also wanted a place for essays reflecting upon the history of computing and the intellectual traditions underlying modern computational science.
+
+Several requirements emerged during development:
+
+- Scientific documents should be readable in an ordinary web browser.
+- Essays should also be available as downloadable PDFs.
+- Mathematical notation should be properly rendered.
+- Statistical examples should be reproducible.
+- Source code and supplementary materials should be accessible.
+- Publications should have permanent online addresses.
+- Changes should be recorded through version control.
+- The website should be relatively inexpensive and straightforward to maintain.
+
+We did not require a database, a content management system, or a conventional web server under our direct administration.
+
+Consequently, a static website was an attractive solution.
+
+## 3. Choosing the technology
+
+We selected a combination of tools that Robbert already used, or wished to use more extensively.
+
+| Technology | Function |
+|---|---|
+| Quarto | Website construction and scientific publishing |
+| Markdown | Structured writing |
+| YAML | Project and document configuration |
+| Pandoc | Document conversion |
+| R | Statistical analysis and computational examples |
+| RStudio | Interactive development and writing |
+| CSS | Visual presentation |
+| Git | Version control |
+| GitHub | Remote repository hosting |
+| GitHub Pages | Website hosting |
+| Cloudflare | DNS management |
+
+One attraction of this arrangement is that the intellectual content of the website is largely independent of its visual presentation and hosting service.
+
+An essay written in Markdown does not cease to be useful if a particular web hosting company disappears. Its content can be converted to another format, moved to another server, or incorporated into a book.
+
+We regard this independence as an important characteristic of a sustainable scientific publishing system.
+
+## 4. Creating the website
+
+A Quarto website consists principally of a collection of documents and a project configuration file.
+
+A simplified example of the STOAT directory structure is:
+
+```text
+stoat.ca/
+├── _quarto.yml
+├── index.qmd
+├── essays.qmd
+├── probability.qmd
+├── optimization.qmd
+├── programming.qmd
+├── reproducibility.qmd
+├── visualization.qmd
+├── text-processing.qmd
+├── computing-history/
+│   └── from-textform-to-quarto.qmd
+├── reproducibility/
+│   └── the-reproducible-desktop.qmd
+├── downloads/
+├── styles.css
+├── CNAME
+└── publish.sh
+```
+
+The `.qmd` files contain the source documents. The `_quarto.yml` file describes the project as a whole.
+
+A minimal illustrative configuration would be:
+
+```yaml
+project:
+  type: website
+
+website:
+  title: "STOAT"
+  site-url: https://stoat.ca
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: programming.qmd
+        text: Programming
+      - href: essays.qmd
+        text: Essays
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+```
+
+This relatively small file establishes the project type, the website's identity, its navigation, and its general visual appearance.
+
+The entire website can subsequently be generated with:
+
+```bash
+quarto render
+```
+
+Quarto converts the source documents into interconnected HTML pages and places the resulting website in an output directory, normally `_site`.
+
+During development, we found the following command especially useful:
+
+```bash
+quarto preview
+```
+
+This starts a local web server and allows us to inspect the website before making it publicly accessible.
+
+## 5. A stoat becomes an ermine
+
+A website devoted to statistical computing does not strictly require a mascot.
+
+Nevertheless, STOAT acquired one.
+
+We initially considered an illustration of a stoat, then decided that a stoat in its white winter coat would be particularly suitable. An empty square temporarily occupied the intended location of the illustration while we developed the rest of the website.
+
+This seemingly minor episode illustrates a useful principle of collaborative development: unresolved aesthetic decisions need not prevent progress on the functional components of a project.
+
+The illustration could be added independently of the mathematical and computational content.
+
+## 6. Git and GitHub
+
+Once we had created the initial files, we placed the project under Git version control.
+
+A typical sequence for a new project is:
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial STOAT website"
+```
+
+The first commit establishes a recoverable starting point.
+
+Subsequent changes can be inspected with:
+
+```bash
+git status
+git diff
+```
+
+The history of the project can be examined with:
+
+```bash
+git log --oneline
+```
+
+We subsequently connected the local repository to GitHub:
+
+<https://github.com/bob-debilder/stoat>
+
+This gave us a remotely stored copy of the committed source material and a history of its development.
+
+Creating a GitHub repository and connecting an existing local repository are related but distinct operations. We were reminded of this distinction rather early in the project.
+
+Our initial publication attempt reported that the local Git repository had no remote named `origin`. An attempt to create the GitHub repository subsequently failed because a repository with the requested name already existed.
+
+The appropriate response was not to create another repository, but to establish the connection to the existing one after verifying its identity and history.
+
+For an existing local repository, the relevant command is:
+
+```bash
+git remote -v
+```
+
+If no remote has been configured, and the remote repository is the intended destination, it can be added with:
+
+```bash
+git remote add origin \
+  https://github.com/bob-debilder/stoat.git
+```
+
+One should inspect any existing remote history before pushing, especially if the repository already contains files.
+
+## 7. Authentication is not the same as configuration
+
+We also encountered an HTTP 401 authentication error from the GitHub command-line application.
+
+This was an authentication problem, not a Quarto problem and not a defect in our website.
+
+The GitHub CLI provides commands for examining and establishing authentication:
+
+```bash
+gh auth status
+gh auth login
+```
+
+This experience reinforced the importance of identifying which component of a system has actually failed.
+
+Changing HTML, reinstalling R, or modifying a Quarto configuration file would not have corrected invalid GitHub credentials.
+
+A good diagnostic procedure begins by establishing what is known to work.
+
+## 8. Publishing the website
+
+We selected GitHub Pages as the hosting service and Quarto's `gh-pages` publication method.
+
+```bash
+quarto publish gh-pages
+```
+
+Our arrangement uses two branches for different purposes:
+
+| Branch | Contents |
+|---|---|
+| `main` | Editable source documents and project configuration |
+| `gh-pages` | Rendered website ready for public distribution |
+
+This separation is particularly useful.
+
+The source repository contains the intellectual and computational material from which the website is constructed. The publication branch contains the finished product.
+
+One might compare the distinction to that between the manuscript of a book and its printed edition.
+
+An ordinary publication cycle therefore consists of editing the source, inspecting the changes, committing them, pushing the source commit, and publishing the rendered website.
+
+We eventually incorporated the publication procedure into a shell script named `publish.sh`.
+
+## 9. Giving the website its own address
+
+A GitHub Pages website can initially be accessed through a GitHub-provided address.
+
+We wanted STOAT to have its own identity:
+
+<https://stoat.ca>
+
+There are two separate components involved in connecting a custom domain:
+
+1. DNS must direct requests for the domain to the appropriate hosting infrastructure.
+2. The hosting service must associate that domain with the correct website.
+
+The domain's DNS records were managed through Cloudflare.
+
+We used standard diagnostic commands to examine the existing configuration:
+
+```bash
+dig +short NS stoat.ca
+dig +short A stoat.ca
+dig +short AAAA stoat.ca
+```
+
+These commands respectively examine the authoritative name servers, IPv4 addresses, and IPv6 addresses associated with the domain.
+
+Our original configuration returned Cloudflare proxy addresses, and visitors were seeing a registrar's parking page rather than STOAT.
+
+After correcting the DNS configuration, we encountered a different problem:
+
+> 404 — There isn't a GitHub Pages site here
+
+Although this might initially appear discouraging, it represented useful diagnostic progress. We were no longer being served the registrar's parking page.
+
+## 10. The website that had been published but was not there
+
+Quarto had reported:
+
+```text
+[✓] Published to https://stoat.ca
+```
+
+Git had successfully pushed the generated files to the `gh-pages` branch.
+
+Nevertheless, the browser continued to display an error.
+
+The explanation was eventually discovered in the GitHub Pages repository settings. GitHub had been configured to publish from the `main` branch, whereas Quarto was placing the generated website in `gh-pages`.
+
+The appropriate configuration for our method was:
+
+| Setting | Value |
+|---|---|
+| Publishing source | Deploy from a branch |
+| Branch | `gh-pages` |
+| Directory | `/ (root)` |
+| Custom domain | `stoat.ca` |
+| HTTPS | Enabled |
+
+After correcting the publishing branch, the DNS check succeeded, and STOAT became accessible.
+
+This was perhaps the most educational mistake in the entire development process.
+
+Every individual command can execute successfully while the overall system remains incorrectly configured.
+
+## 11. Publishing scientific essays
+
+STOAT is intended to be more than a collection of ordinary webpages.
+
+Scientific essays benefit from mathematical typesetting, properly structured tables, executable examples, citations, bibliographies, and downloadable editions.
+
+Quarto provides a common writing environment for these requirements.
+
+For example:
+
+```yaml
+---
+title: "An Example Scientific Essay"
+author: "Robbert de Bilder"
+date: 2026-12-28
+format:
+  html:
+    toc: true
+  pdf:
+    papersize: letter
+---
+```
+
+The intention is that HTML and PDF editions should derive from the same intellectual content.
+
+We also established that each essay should contain its permanent online address, making it possible for a reader of a downloaded PDF to return to the corresponding webpage.
+
+Bibliographies should contain complete URLs where appropriate. Revision dates should reflect actual committed changes rather than merely the date on which a document happens to be rendered.
+
+## 12. Keeping examples reproducible
+
+A website containing statistical examples is considerably more useful if its readers can reproduce them.
+
+We established a convention that R programs should check whether their required packages are available.
+
+A simple example is:
+
+```r
+required <- c("ggplot2", "dplyr")
+
+missing <- required[
+  !vapply(required, requireNamespace,
+          logical(1), quietly = TRUE)
+]
+
+if (length(missing)) {
+  install.packages(
+    missing,
+    repos = "https://cloud.r-project.org"
+  )
+}
+```
+
+For projects that depend upon particular package versions, an environment recorded through `renv` provides additional protection against changes in software dependencies.
+
+An important distinction must also be maintained between an essay that *describes* a computational procedure and a Quarto document that *executes* that procedure.
+
+We discovered this when Quarto attempted to evaluate an illustrative R expression embedded in an explanatory essay. The expression referred to an object that did not exist in the essay's execution environment.
+
+The solution was to treat the essay as a Markdown document containing examples and to provide the executable analysis separately.
+
+## 13. When were the contents last changed?
+
+Robbert introduced a publication convention for the websites belonging to The Menagerie.
+
+Each website should display an unobtrusive timestamp on its landing page indicating the most recent actual change to its published content.
+
+A website should not claim to have been updated merely because its existing contents have been rendered again.
+
+Our approach was to record a cryptographic hash representing the relevant source content and to associate a publication timestamp with changes to that content.
+
+The STOAT Git history consequently contains commits recording the publication timestamp.
+
+This provides a more meaningful interpretation of the expression *updated on*.
+
+## 14. Dividing the work between a human and an AI
+
+The construction of STOAT involved a division of responsibilities.
+
+Robbert established the intellectual purpose of the website, selected its content, made aesthetic and editorial decisions, evaluated previews, and operated the local development environment.
+
+Igor proposed the architecture, prepared source documents and configuration changes, generated explanatory material, and assisted in interpreting errors.
+
+Neither participant was infallible.
+
+The artificial intelligence could prepare a convincing update package without being able to establish that the package had been installed on Robbert's computer. Conversely, Robbert could successfully publish a repository without realizing that GitHub Pages was configured to serve a different branch.
+
+The most productive exchanges frequently began when Robbert returned the actual output of a command.
+
+An error message is considerably more informative than the statement that something does not work.
+
+It also constrains the AI's reasoning by specifying what actually happened rather than what might have happened.
+
+## 15. A recommended workflow
+
+For the continuing development of STOAT, we have adopted a deliberately straightforward procedure.
+
+1. Identify and discuss the proposed change.
+2. Prepare the source files.
+3. Install the changes in the local project.
+4. Inspect the website with `quarto preview`.
+5. Check the relevant PDF and supplementary files.
+6. Examine the changes with `git status` and `git diff`.
+7. Commit the approved changes.
+8. Record revision dates where appropriate.
+9. Push the source repository.
+10. Publish the rendered website.
+11. Inspect the publicly accessible website.
+
+The final step is important.
+
+A successful publication message is encouraging, but it is not a substitute for inspecting the published result.
+
+## 16. What we learned
+
+Our experience suggests several general principles for the construction of scientific websites.
+
+- Prefer open and portable document formats.
+- Separate source material from generated output.
+- Keep a recoverable history of changes.
+- Automate repetitive operations, but understand what the automation does.
+- Make computational dependencies explicit.
+- Inspect local previews before publishing.
+- Treat DNS, authentication, rendering, and hosting as separate diagnostic problems.
+- Never confuse a successful command with a successful overall outcome.
+
+Perhaps the most interesting lesson concerns human–AI collaboration itself.
+
+The artificial intelligence substantially reduced the amount of typing involved in constructing the website. The human supplied purpose, judgement, criticism, and continuity.
+
+Neither participant needed to understand every detail simultaneously. Both, however, benefited from an increasingly accurate understanding of how the components fitted together.
+
+The resulting website is not simply a product of artificial intelligence.
+
+It is a product of conversation, experimentation, correction, and accumulated human experience.
+
+And it has an ermine.
+
+## Bibliography and online resources
+
+Chacon, S., and Straub, B. *Pro Git*, second edition. <https://git-scm.com/book/en/v2>
+
+GitHub. *Configuring a publishing source for your GitHub Pages site*. <https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site>
+
+GitHub. *Managing a custom domain for your GitHub Pages site*. <https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site>
+
+GitHub. *GitHub CLI manual*. <https://cli.github.com/manual/>
+
+Pandoc. *Pandoc User's Guide*. <https://pandoc.org/MANUAL.html>
+
+Quarto. *Creating a website*. <https://quarto.org/docs/websites/>
+
+Quarto. *Publishing to GitHub Pages*. <https://quarto.org/docs/publishing/github-pages.html>
+
+STOAT. *Source repository*. <https://github.com/bob-debilder/stoat>
+
+STOAT. *Statistical Tools, Optimization and Theory*. <https://stoat.ca>
+
+## Related STOAT essays
+
+- *The Reproducible Desktop*. <https://stoat.ca/reproducibility/the-reproducible-desktop.html>
+- *From TEXTFORM to Quarto*. <https://stoat.ca/computing-history/from-textform-to-quarto.html>

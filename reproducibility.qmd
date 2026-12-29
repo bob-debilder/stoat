@@ -7,3 +7,4 @@ Quarto, Git and transparent computational workflows.
 ## Essays
 
 - [The Reproducible Desktop](reproducibility/the-reproducible-desktop.qmd) — Robbert de Bilder, December 28, 2026.
+- [From an Empty Directory to STOAT](reproducibility/from-an-empty-directory-to-stoat.qmd) — Igor von Grindstein and Robbert de Bilder, December 28, 2026.
