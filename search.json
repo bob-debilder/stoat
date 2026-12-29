@@ -39,7 +39,7 @@
     "href": "index.html#a-laboratory-for-computational-curiosity.",
     "title": "STOAT",
     "section": "A laboratory for computational curiosity.",
-    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 08:23 UTC"
+    "text": "A laboratory for computational curiosity.\nSTOAT explores statistics, mathematics and programming through reproducible experiments. Some investigations address practical problems. Others begin with little more than an interesting question and an unreasonable willingness to pursue it.\nWe value transparent methods, elegant code, informative graphics and the freedom to discover that our original assumptions were wrong.\nExplore · Compute · Question · Repeat\n\nUpdated on: 2026-12-29 08:29 UTC"
   },
   {
     "objectID": "reproducibility/the-reproducible-desktop.html",
@@ -158,28 +158,56 @@
     "href": "probability.html",
     "title": "Probability",
     "section": "",
-    "text": "Simulation, stochastic processes and distributions.\nNo entries published yet."
+    "text": "Simulation, stochastic processes and distributions.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29"
   },
   {
-    "objectID": "explorations.html",
-    "href": "explorations.html",
-    "title": "Explorations",
+    "objectID": "explorations/normal-dbh/index.html",
+    "href": "explorations/normal-dbh/index.html",
+    "title": "The Normal Distribution",
     "section": "",
-    "text": "Statistical investigations and computational experiments.\nNo entries published yet."
+    "text": "Diameter at breast height (DBH) is a familiar forest measurement. For this exploration, we simulate DBH in centimetres for trees in 50 hypothetical forest plots. These are synthetic observations, not measurements from a real forest.\nWe assume there are about 20 trees per plot, with independent tree diameters drawn from a normal distribution with mean 30 cm and standard deviation 10 cm. Since a real tree cannot have a negative diameter, we delete any candidate tree with a negative simulated DBH. Deleted trees are not replaced."
   },
   {
-    "objectID": "computing-history.html",
-    "href": "computing-history.html",
-    "title": "Computing History",
+    "objectID": "explorations/normal-dbh/index.html#the-experiment",
+    "href": "explorations/normal-dbh/index.html#the-experiment",
+    "title": "The Normal Distribution",
     "section": "",
-    "text": "Historical software, programming languages and personal recollections."
+    "text": "Diameter at breast height (DBH) is a familiar forest measurement. For this exploration, we simulate DBH in centimetres for trees in 50 hypothetical forest plots. These are synthetic observations, not measurements from a real forest.\nWe assume there are about 20 trees per plot, with independent tree diameters drawn from a normal distribution with mean 30 cm and standard deviation 10 cm. Since a real tree cannot have a negative diameter, we delete any candidate tree with a negative simulated DBH. Deleted trees are not replaced."
   },
   {
-    "objectID": "computing-history.html#essays",
-    "href": "computing-history.html#essays",
-    "title": "Computing History",
-    "section": "Essays",
-    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
+    "objectID": "explorations/normal-dbh/index.html#simulation-design",
+    "href": "explorations/normal-dbh/index.html#simulation-design",
+    "title": "The Normal Distribution",
+    "section": "Simulation design",
+    "text": "Simulation design\nFor plot \\(i=1,\\ldots,50\\), independently generate the initial tree count\n\\[N_i \\sim \\operatorname{Poisson}(20).\\]\nFor each candidate tree \\(j\\) within that plot, generate\n\\[D_{ij} \\sim \\mathcal{N}(30,10^2),\\]\nwhere the second parameter is the variance, in square centimetres. Retain a record if \\(D_{ij}\\geq 0\\). All trees share the same generating distribution; no plot effects, spatial autocorrelation, or measurement error are simulated. Tree IDs are unique within their plot and are not renumbered after deletion.\nThe experiment uses R’s set.seed(20261229) for reproducibility. The core calculation is:\nset.seed(20261229)\nn &lt;- rpois(50, lambda = 20)\ndbh &lt;- rnorm(sum(n), mean = 30, sd = 10)\nkeep &lt;- dbh &gt;= 0\nThe complete script also assigns plot and tree identifiers, creates plot summaries, and produces the figures."
+  },
+  {
+    "objectID": "explorations/normal-dbh/index.html#results",
+    "href": "explorations/normal-dbh/index.html#results",
+    "title": "The Normal Distribution",
+    "section": "Results",
+    "text": "Results\n\nSummary of one reproducible simulation.\n\n\nQuantity\nValue\n\n\n\n\nNumber of plots\n50\n\n\nCandidate trees\n1,004\n\n\nDeleted negative DBH values\n1\n\n\nRetained trees\n1,003\n\n\nMean retained tree count per plot\n20.06\n\n\nRange of retained tree counts per plot\n10–30\n\n\nMean DBH\n29.77 cm\n\n\nSample standard deviation of DBH\n10.10 cm\n\n\nMinimum DBH\n2.55 cm\n\n\nMaximum DBH\n61.93 cm\n\n\n\nThe single deleted tree occurred in plot P09. The sampling unit for the distribution analysis is the individual retained tree; the plot summaries preserve the grouping of measurements.\n\n\n\n\n\n\nFigure 1: Histogram of the 1,003 retained tree diameters, using 5 cm classes, with the generating normal density overlaid. The vertical dotted line indicates the deletion threshold at zero; the dashed line indicates the sample mean.\n\n\n\nDespite the finite sample and deletion of a negative value, the distribution closely resembles the generating bell-shaped normal curve.\n\n\n\n\n\n\nFigure 2: Normal quantile–quantile plot of the retained diameters against the generating normal distribution. The dashed line is the identity line.\n\n\n\nThe Q–Q plot shows close agreement over most of the distribution, with some deviations in the tails. The very lowest theoretical quantiles can be negative, but the corresponding retained observations cannot be."
+  },
+  {
+    "objectID": "explorations/normal-dbh/index.html#variation-among-plots",
+    "href": "explorations/normal-dbh/index.html#variation-among-plots",
+    "title": "The Normal Distribution",
+    "section": "Variation among plots",
+    "text": "Variation among plots\nThe plot means range from 23.12 to 33.57 cm. Even though the tree-level parameters are identical across plots, means fluctuate because the number of trees is finite and varies from plot to plot. Under the untruncated normal model, the standard deviation of a mean of \\(n\\) independent trees is \\(10/\\sqrt{n}\\) cm: about 2.24 cm when \\(n=20\\).\n\n\n\n\n\n\nFigure 3: Mean DBH for all 50 simulated plots. The pale vertical lines show a pointwise approximate 95% sampling band under the original normal model, using each plot’s retained tree count; they are not confidence intervals estimated from the measurements. The dashed line is the generating mean of 30 cm."
+  },
+  {
+    "objectID": "explorations/normal-dbh/index.html#are-the-retained-diameters-actually-normal",
+    "href": "explorations/normal-dbh/index.html#are-the-retained-diameters-actually-normal",
+    "title": "The Normal Distribution",
+    "section": "Are the retained diameters actually normal?",
+    "text": "Are the retained diameters actually normal?\nStrictly speaking, no. A normal random variable can take any real value. Deleting values below zero produces a left-truncated normal distribution, not an ordinary normal distribution. For the parameters chosen here,\n\\[P(D&lt;0)=\\Phi\\left(\\frac{0-30}{10}\\right)=\\Phi(-3)\\approx 0.001350,\\]\nwhere \\(\\Phi\\) is the standard normal cumulative distribution function. About 0.135% of candidate diameters are expected to be negative: approximately 1.35 deletions per 1,000 candidate trees.\nThe theoretical effect of truncation at zero is small because zero lies three standard deviations below the generating mean.\n\n\n\n\n\n\n\n\n\nStatistic\nGenerating normal\nTruncated normal\nSimulated retained sample\n\n\n\n\nMean (cm)\n30.000\n30.044\n29.766\n\n\nStandard deviation (cm)\n10.000\n9.933\n10.097\n\n\n\nThe retained sample can differ from either theoretical distribution because of ordinary sampling variation. The discrepancy in this simulation should not be interpreted as evidence of an underlying forest process. Real forests need not follow a normal DBH distribution, and tree size within a plot need not be independent."
+  },
+  {
+    "objectID": "explorations/normal-dbh/index.html#reproduce-the-experiment",
+    "href": "explorations/normal-dbh/index.html#reproduce-the-experiment",
+    "title": "The Normal Distribution",
+    "section": "Reproduce the experiment",
+    "text": "Reproduce the experiment\nAll data and code are available below. The tree-level file contains only retained observations. The plot-level file includes all 50 plots, initial and retained tree counts, the number deleted, and means and standard deviations calculated from retained DBH values. Values in the files retain simulation precision; displayed summaries are rounded.\n\nTree-level measurements (CSV)\nPlot-level summaries (CSV)\nComplete R simulation and plotting script (R)\n\nRun Rscript simulate-dbh.R in the script’s directory to recreate the data and figures using base R.\nCite as: von Grindstein, I., and de Bilder, R. (2026). The Normal Distribution: Simulated tree diameters across 50 forest plots. STOAT. https://stoat.ca/explorations/normal-dbh/"
   },
   {
     "objectID": "computing-history/from-textform-to-quarto.html",
@@ -285,6 +313,27 @@
     "title": "From TEXTFORM to Quarto",
     "section": "Bibliography and online resources",
     "text": "Bibliography and online resources\nApple. (2002, January 7). Apple Unveils the New iMac. https://www.apple.com/newsroom/2002/01/07Apple-Unveils-the-New-iMac/\nRichard E. Bellman. Wikipedia. https://en.wikipedia.org/wiki/Richard_E._Bellman\nGeorge Dantzig. Wikipedia. https://en.wikipedia.org/wiki/George_Dantzig\nDonald Knuth. Wikipedia. https://en.wikipedia.org/wiki/Donald_Knuth\nJohn Tukey. Wikipedia. https://en.wikipedia.org/wiki/John_Tukey\nEdward Tufte. Wikipedia. https://en.wikipedia.org/wiki/Edward_Tufte\nCite as: de Bilder, R. (2026). From TEXTFORM to Quarto: Forty-six years of scientific computing. STOAT. https://stoat.ca/computing-history/from-textform-to-quarto.html"
+  },
+  {
+    "objectID": "computing-history.html",
+    "href": "computing-history.html",
+    "title": "Computing History",
+    "section": "",
+    "text": "Historical software, programming languages and personal recollections."
+  },
+  {
+    "objectID": "computing-history.html#essays",
+    "href": "computing-history.html#essays",
+    "title": "Computing History",
+    "section": "Essays",
+    "text": "Essays\n\nFrom TEXTFORM to Quarto: Forty-six years of scientific computing — Robbert de Bilder, December 28, 2026."
+  },
+  {
+    "objectID": "explorations.html",
+    "href": "explorations.html",
+    "title": "Explorations",
+    "section": "",
+    "text": "Statistical investigations and computational experiments.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29"
   },
   {
     "objectID": "reproducibility.html",
@@ -431,7 +480,7 @@
     "href": "reproducibility/from-an-empty-directory-to-stoat.html#related-stoat-essays",
     "title": "From an Empty Directory to STOAT",
     "section": "Related STOAT essays",
-    "text": "Related STOAT essays\n\nThe Reproducible Desktop. https://stoat.ca/reproducibility/the-reproducible-desktop.html\nFrom TEXTFORM to Quarto. https://stoat.ca/computing-history/from-textform-to-quarto.html\nCite as: von Grindstein, I., and de Bilder, R. (2026). From an Empty Directory to STOAT: Building a scientific website through human–AI collaboration. STOAT. https://stoat.ca/reproducibility/from-an-empty-directory-to-stoat.html"
+    "text": "Related STOAT essays\n\nThe Reproducible Desktop. https://stoat.ca/reproducibility/the-reproducible-desktop.html\nFrom TEXTFORM to Quarto. https://stoat.ca/computing-history/from-textform-to-quarto.html\n\nCite as: von Grindstein, I., and de Bilder, R. (2026). From an Empty Directory to STOAT: Building a scientific website through human–AI collaboration. STOAT. https://stoat.ca/reproducibility/from-an-empty-directory-to-stoat.html"
   },
   {
     "objectID": "essays.html",
@@ -452,6 +501,6 @@
     "href": "visualization.html",
     "title": "Visualization",
     "section": "",
-    "text": "Statistical graphics and graphical experiments.\nNo entries published yet."
+    "text": "Statistical graphics and graphical experiments.\n\nThe Normal Distribution: Simulated tree diameters across 50 forest plots — 2026-12-29"
   }
 ]
